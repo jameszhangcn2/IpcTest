@@ -1,0 +1,33 @@
+- project: F2U
+  page: F2UPage01
+  roi: icon_01
+  picture: captures/F2U/F2UPage01/icon_01.png
+  bbox:
+  - 370
+  - 245
+  - 426
+  - 284
+  template_th: 0.7
+  sift_ratio: 0.75
+- project: 139EL
+  page: homePage01
+  roi: icon_01
+  picture: captures/139EL/homePage01/icon_01.png
+  bbox:
+  - 595
+  - 397
+  - 668
+  - 428
+  template_th: 0.7
+  sift_ratio: 0.75
+- project: 139EL
+  page: homePage01
+  roi: icon_02
+  picture: captures/139EL/homePage01/icon_02.png
+  bbox:
+  - 465
+  - 104
+  - 699
+  - 435
+  template_th: 0.7
+  sift_ratio: 0.75

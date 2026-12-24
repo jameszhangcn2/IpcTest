@@ -1,0 +1,21 @@
+projects:
+  139EL:
+    canoe_cfg: ../canoe/Stellantis139PandaSimulator20261116/CAN simulator_20261116-v16.cfg
+    case_dir: ../testcases/139EL
+    channels:
+      BHCAN:
+        dbc: ../canoe/Stellantis139PandaSimulator20261116/DBC/P139EL_BH_CAN_R3_(6_03_2024)_E(2A)_plusCR18841.dbc
+        channel_no: 0
+        baudrate: 125000
+      CCAN:
+        dbc: ../canoe/Stellantis139PandaSimulator20261116/DBC/P139EL_C1_CAN_R3_(9_10_2024)_E(2A)_plusCR19433.dbc
+        channel_no: 1
+        baudrate: 500000
+  F2U:
+    canoe_cfg: ../canoe/StellantisF2UD121simulator20261211/Configuration_V12-autotest.cfg
+    case_dir: ../testcases/F2U
+    channels:
+      INFOCAN:
+        dbc: ../canoe/StellantisF2UD121simulator20261211/DBC/SC_SEAR2_HSN1_CRU_V_DBC_12/SC_SEAR2_HSN1_CRU_V_12.dbc
+        channel_no: 0
+        baudrate: 500000

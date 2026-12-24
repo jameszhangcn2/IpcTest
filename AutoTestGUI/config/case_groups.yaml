@@ -1,0 +1,25 @@
+groups:
+  - name: "IPC 仪表"
+    disabled: false
+    remark: "图标、指针、HMI 视觉检测"
+    cases:
+      - path: "testcases/ipc/test_icon_check.py"
+        desc: "图标点亮检查"
+      - path: "testcases/ipc/test_page_match_both.py"
+        desc: "页面匹配"
+  - name: "AVAS 声学告警"
+    disabled: true
+    remark: "硬件版本未就绪，暂时禁用"
+    cases:
+      - path: "testcases/avas/test_avas_on.py"
+        desc: "AVAS 启动"
+      - path: "testcases/avas/test_avas_freq.py"
+        desc: "频率校验"
+  - name: "Diagnostic 诊断"
+    disabled: false
+    remark: "DID、DTC、会话服务"
+    cases:
+      - path: "testcases/diag/test_did_read.py"
+        desc: "DID 读取"
+      - path: "testcases/diag/test_dtc_clear.py"
+        desc: "DTC 清除"

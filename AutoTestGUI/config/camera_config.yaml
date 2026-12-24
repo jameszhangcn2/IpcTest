@@ -1,0 +1,10 @@
+photo_camera_index: 1
+video_camera_index: 3
+photo_resolution: 1280x720
+video_resolution: 640x480
+roi:
+  x: 232
+  y: 222
+  w: 822
+  h: 350
+algorithm: opencv_template
