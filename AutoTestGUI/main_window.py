@@ -15,14 +15,16 @@ from run_controller import TestRunner
 from datetime import datetime
 from report_generator import generate_html_report
 from roi_calib_panel import RoiCalibWidget
-# watchdog 文件监控
 from watchdog.observers import Observer
 from watchdog.events import FileSystemEventHandler
+from case_status_panel import CaseStatusPanel
 
-# --------------------------全局异常捕获钩子--------------------------
+LANG_CONFIG_PATH = "config/lang_setting.json"
+I18N_FOLDER = "i18n"
+
 def global_except_hook(exc_type, exc_value, exc_traceback):
     import traceback
-    err_msg = "====未捕获异常====\n" + "".join(traceback.format_exception(exc_type, exc_value, exc_traceback))
+    err_msg = "====Uncaught Exception====\n" + "".join(traceback.format_exception(exc_type, exc_value, exc_traceback))
     print(err_msg)
     try:
         if 'win' in globals() and hasattr(win, "txt_log"):
@@ -30,18 +32,15 @@ def global_except_hook(exc_type, exc_value, exc_traceback):
     except Exception:
         pass
 sys.excepthook = global_except_hook
-# -------------------------------------------------------------------
 
 
 class CaseDirMonitorHandler(FileSystemEventHandler):
-    """watchdog事件处理器，运行在子线程，发送Qt信号，不直接操作UI"""
     def __init__(self, sig_refresh):
         super().__init__()
         self.sig_refresh = sig_refresh
         self._debounce_timer = None
 
     def on_any_event(self, event):
-        # 只关注文件夹变更 / *.py脚本变更；忽略临时文件
         if event.is_directory or (event.src_path and event.src_path.lower().endswith(".py")):
             if self._debounce_timer is not None:
                 try:
@@ -54,16 +53,16 @@ class CaseDirMonitorHandler(FileSystemEventHandler):
 
 
 class ProjectCaseTree(QTreeWidget):
-    """
-    三层树：项目 -> Module子文件夹 -> test_*.py
-    使用标志位区分用户/代码修改，解决复选框勾选震荡
-    """
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setColumnCount(1)
-        self.setHeaderLabels(["测试用例"])
+        self._header_label_key = "test_case_title"
+        self.setHeaderLabels(["test_case_title"])
         self._is_program_change = False
         self.itemChanged.connect(self._on_item_check_changed)
+
+    def update_header_text(self, text):
+        self.setHeaderLabels([text])
 
     def reload_all_cases(self, proj_dict):
         self.clear()
@@ -170,7 +169,6 @@ class ProjectCaseTree(QTreeWidget):
             self._is_program_change = False
 
     def reset_case_color(self):
-        """重置所有用例文字颜色为默认黑色"""
         it = QTreeWidgetItemIterator(self)
         while it.value():
             item = it.value()
@@ -179,7 +177,6 @@ class ProjectCaseTree(QTreeWidget):
             it += 1
 
     def set_case_result_color(self, case_full_path: str, is_pass: bool):
-        """根据用例全路径设置叶子节点颜色：成功绿色，失败红色；关闭重绘防抖动"""
         self.setUpdatesEnabled(False)
         it = QTreeWidgetItemIterator(self)
         while it.value():
@@ -196,6 +193,16 @@ class ProjectCaseTree(QTreeWidget):
 
 
 class NoEditColumnTreeWidget(QTreeWidget):
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.col_name_key = "tbl_name"
+        self.col_path_key = "tbl_file_path"
+        self.col_ch_key = "label_channel_no"
+        self.col_baud_key = "tbl_baud"
+
+    def update_headers(self, name_txt, path_txt, ch_txt, baud_txt):
+        self.setHeaderLabels([name_txt, path_txt, ch_txt, baud_txt])
+
     def mouseDoubleClickEvent(self, event):
         index = self.indexAt(event.pos())
         if index.isValid():
@@ -216,7 +223,7 @@ class RunnerThread(QThread):
     sig_log = pyqtSignal(str)
     sig_case_start = pyqtSignal(str)
     sig_case_done = pyqtSignal(str, bool, float)
-    sig_pause = pyqtSignal()  # 失败暂停信号
+    sig_pause = pyqtSignal()
 
     def __init__(self, runner, run_args):
         super().__init__()
@@ -322,6 +329,7 @@ class ROIPreviewLabel(QLabel):
 class CameraManager(QWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
+        self.main_win = parent
         self.camera_config_file = "config/camera_config.yaml"
         self.all_cam_indices = []
         self.cam_name_map = {}
@@ -333,11 +341,45 @@ class CameraManager(QWidget):
         self.video_out_path = ""
         self.rec_cap = None
         self.rec_timer = None
+
+        self.gb_scan = None
+        self.btn_scan = None
+        self.lab_cam_list = None
+        self.gb_sel = None
+        self.lbl_photo_cam = None
+        self.cbo_photo_cam = None
+        self.lbl_video_cam = None
+        self.cbo_video_cam = None
+        self.gb_param = None
+        self.lbl_photo_res = None
+        self.cbo_photo_res = None
+        self.lbl_video_res = None
+        self.cbo_video_res = None
+        self.lbl_roi = None
+        self.edt_roi_x = None
+        self.edt_roi_y = None
+        self.edt_roi_w = None
+        self.edt_roi_h = None
+        self.lbl_algo = None
+        self.cbo_algo = None
+        self.gb_preview = None
+        self.lab_preview = None
+        self.btn_start_preview = None
+        self.btn_stop_preview = None
+        self.btn_capture = None
+        self.btn_rec_start = None
+        self.btn_rec_stop = None
+        self.btn_save_cfg = None
+        self.btn_load_cfg = None
+
         self._build_ui()
         self.scan_cameras()
         self.load_camera_config()
         os.makedirs("camera_captures", exist_ok=True)
         os.makedirs("camera_records", exist_ok=True)
+
+    def tr(self, key):
+        return self.main_win.tr_text(key)
 
     @staticmethod
     def parse_res(s: str):
@@ -349,64 +391,73 @@ class CameraManager(QWidget):
 
     def _build_ui(self):
         layout = QVBoxLayout(self)
-        gb_scan = QGroupBox("摄像头列表")
-        scan_layout = QHBoxLayout(gb_scan)
-        self.btn_scan = QPushButton("重新扫描摄像头")
-        self.lab_cam_list = QLabel("等待扫描")
+        self.gb_scan = QGroupBox("")
+        scan_layout = QHBoxLayout(self.gb_scan)
+        self.btn_scan = QPushButton("")
+        self.lab_cam_list = QLabel("")
         scan_layout.addWidget(self.btn_scan)
         scan_layout.addWidget(self.lab_cam_list)
         self.btn_scan.clicked.connect(self.scan_cameras)
-        gb_sel = QGroupBox("选择摄像头")
-        sel_layout = QHBoxLayout(gb_sel)
-        sel_layout.addWidget(QLabel("拍照摄像头："))
+
+        self.gb_sel = QGroupBox("")
+        sel_layout = QHBoxLayout(self.gb_sel)
+        self.lbl_photo_cam = QLabel("")
         self.cbo_photo_cam = QComboBox()
+        sel_layout.addWidget(self.lbl_photo_cam)
         sel_layout.addWidget(self.cbo_photo_cam)
-        sel_layout.addWidget(QLabel("录像摄像头："))
+        self.lbl_video_cam = QLabel("")
         self.cbo_video_cam = QComboBox()
+        sel_layout.addWidget(self.lbl_video_cam)
         sel_layout.addWidget(self.cbo_video_cam)
-        gb_param = QGroupBox("视觉检测参数")
-        param_layout = QVBoxLayout(gb_param)
+
+        self.gb_param = QGroupBox("")
+        param_layout = QVBoxLayout(self.gb_param)
         res_layout = QHBoxLayout()
-        res_layout.addWidget(QLabel("拍照分辨率："))
+        self.lbl_photo_res = QLabel("")
         self.cbo_photo_res = QComboBox()
         self.cbo_photo_res.addItems(["640x480", "1280x720", "1920x1080", "自定义"])
+        res_layout.addWidget(self.lbl_photo_res)
         res_layout.addWidget(self.cbo_photo_res)
-        res_layout.addWidget(QLabel("录像分辨率："))
+        self.lbl_video_res = QLabel("")
         self.cbo_video_res = QComboBox()
         self.cbo_video_res.addItems(["640x480", "1280x720", "1920x1080", "自定义"])
+        res_layout.addWidget(self.lbl_video_res)
         res_layout.addWidget(self.cbo_video_res)
         roi_layout = QHBoxLayout()
-        roi_layout.addWidget(QLabel("ROI x,y,w,h："))
+        self.lbl_roi = QLabel("")
         self.edt_roi_x = QLineEdit("0")
         self.edt_roi_y = QLineEdit("0")
         self.edt_roi_w = QLineEdit("640")
         self.edt_roi_h = QLineEdit("480")
+        roi_layout.addWidget(self.lbl_roi)
         roi_layout.addWidget(self.edt_roi_x)
         roi_layout.addWidget(self.edt_roi_y)
         roi_layout.addWidget(self.edt_roi_w)
         roi_layout.addWidget(self.edt_roi_h)
         algo_layout = QHBoxLayout()
-        algo_layout.addWidget(QLabel("匹配算法："))
+        self.lbl_algo = QLabel("")
         self.cbo_algo = QComboBox()
         self.cbo_algo.addItems(["opencv_template", "sift"])
+        algo_layout.addWidget(self.lbl_algo)
         algo_layout.addWidget(self.cbo_algo)
         param_layout.addLayout(res_layout)
         param_layout.addLayout(roi_layout)
         param_layout.addLayout(algo_layout)
-        gb_preview = QGroupBox("预览（鼠标拖拽框选 ROI，自动映射原图分辨率）")
-        prev_layout = QVBoxLayout(gb_preview)
+
+        self.gb_preview = QGroupBox("")
+        prev_layout = QVBoxLayout(self.gb_preview)
         self.lab_preview = ROIPreviewLabel()
         self.lab_preview.setFixedSize(640, 360)
         self.lab_preview.roi_callback = self.on_roi_selected
         prev_layout.addWidget(self.lab_preview)
         btn_layout = QHBoxLayout()
-        self.btn_start_preview = QPushButton("开启预览")
-        self.btn_stop_preview = QPushButton("关闭预览")
-        self.btn_capture = QPushButton("拍照")
-        self.btn_rec_start = QPushButton("开始录像")
-        self.btn_rec_stop = QPushButton("停止录像")
-        self.btn_save_cfg = QPushButton("保存摄像头配置")
-        self.btn_load_cfg = QPushButton("加载摄像头配置")
+        self.btn_start_preview = QPushButton("")
+        self.btn_stop_preview = QPushButton("")
+        self.btn_capture = QPushButton("")
+        self.btn_rec_start = QPushButton("")
+        self.btn_rec_stop = QPushButton("")
+        self.btn_save_cfg = QPushButton("")
+        self.btn_load_cfg = QPushButton("")
         self.btn_rec_stop.setEnabled(False)
         btn_layout.addWidget(self.btn_start_preview)
         btn_layout.addWidget(self.btn_stop_preview)
@@ -422,12 +473,33 @@ class CameraManager(QWidget):
         self.btn_rec_stop.clicked.connect(self.stop_record)
         self.btn_save_cfg.clicked.connect(self.save_camera_config)
         self.btn_load_cfg.clicked.connect(self.load_camera_config)
-        layout.addWidget(gb_scan)
-        layout.addWidget(gb_sel)
-        layout.addWidget(gb_param)
-        layout.addWidget(gb_preview)
+
+        layout.addWidget(self.gb_scan)
+        layout.addWidget(self.gb_sel)
+        layout.addWidget(self.gb_param)
+        layout.addWidget(self.gb_preview)
         layout.addLayout(btn_layout)
         layout.addStretch()
+
+    def retranslate_ui(self):
+        self.gb_scan.setTitle(self.tr("group_camera_list"))
+        self.btn_scan.setText(self.tr("btn_scan_cam"))
+        self.gb_sel.setTitle("")
+        self.lbl_photo_cam.setText(self.tr("label_photo_cam"))
+        self.lbl_video_cam.setText(self.tr("label_video_cam"))
+        self.gb_param.setTitle(self.tr("group_camera_param"))
+        self.lbl_photo_res.setText(self.tr("label_photo_res"))
+        self.lbl_video_res.setText(self.tr("label_video_res"))
+        self.lbl_roi.setText(self.tr("label_roi"))
+        self.lbl_algo.setText(self.tr("label_algo"))
+        self.gb_preview.setTitle(self.tr("group_preview"))
+        self.btn_start_preview.setText(self.tr("btn_start_preview"))
+        self.btn_stop_preview.setText(self.tr("btn_stop_preview"))
+        self.btn_capture.setText(self.tr("btn_capture"))
+        self.btn_rec_start.setText(self.tr("btn_rec_start"))
+        self.btn_rec_stop.setText(self.tr("btn_rec_stop"))
+        self.btn_save_cfg.setText(self.tr("btn_save_cfg"))
+        self.btn_load_cfg.setText(self.tr("btn_load_cfg"))
 
     def on_roi_selected(self, x, y, w, h):
         self.edt_roi_x.setText(str(x))
@@ -462,7 +534,7 @@ class CameraManager(QWidget):
         for i in self.all_cam_indices:
             self.cbo_photo_cam.addItem(f"{i} | {self.cam_name_map[i]}", i)
             self.cbo_video_cam.addItem(f"{i} | {self.cam_name_map[i]}", i)
-        self.lab_cam_list.setText(f"检测到摄像头索引：{self.all_cam_indices}")
+        self.lab_cam_list.setText(f"{self.tr('cam_detected_prefix')}：{self.all_cam_indices}")
 
     def get_selected_photo_idx(self):
         return self.cbo_photo_cam.currentData()
@@ -473,7 +545,7 @@ class CameraManager(QWidget):
     def start_preview(self):
         idx = self.get_selected_photo_idx()
         if idx is None:
-            QMessageBox.warning(self, "提示", "请先选择拍照摄像头")
+            QMessageBox.warning(self, self.tr("msg_info"), self.tr("msg_no_project"))
             return
         self.stop_preview()
         try:
@@ -483,7 +555,7 @@ class CameraManager(QWidget):
             self.cap_prev.set(cv2.CAP_PROP_FRAME_WIDTH, pw)
             self.cap_prev.set(cv2.CAP_PROP_FRAME_HEIGHT, ph)
             if not self.cap_prev.isOpened():
-                QMessageBox.warning(self, "错误", "无法打开预览摄像头")
+                QMessageBox.warning(self, self.tr("msg_error"), "无法打开预览摄像头")
                 self.cap_prev = None
                 return
             real_w = int(self.cap_prev.get(cv2.CAP_PROP_FRAME_WIDTH))
@@ -491,7 +563,7 @@ class CameraManager(QWidget):
             print(f"[ROI Calib] Camera actual resolution: {real_w} x {real_h}")
             self.timer.start(30)
         except Exception as e:
-            QMessageBox.warning(self, "异常", f"打开摄像头失败：{str(e)}")
+            QMessageBox.warning(self, self.tr("msg_error"), f"打开摄像头失败：{str(e)}")
 
     def update_preview(self):
         if self.cap_prev is None or not self.cap_prev.isOpened():
@@ -523,7 +595,7 @@ class CameraManager(QWidget):
     def do_capture(self):
         idx = self.get_selected_photo_idx()
         if idx is None:
-            QMessageBox.warning(self, "提示", "请先选择拍照摄像头")
+            QMessageBox.warning(self, self.tr("msg_info"), self.tr("msg_no_project"))
             return
         cap = None
         try:
@@ -536,18 +608,18 @@ class CameraManager(QWidget):
                 cap.set(cv2.CAP_PROP_FRAME_WIDTH, pw)
                 cap.set(cv2.CAP_PROP_FRAME_HEIGHT, ph)
                 if not cap.isOpened():
-                    QMessageBox.warning(self, "错误", "打开拍照摄像头失败")
+                    QMessageBox.warning(self, self.tr("msg_error"), "打开拍照摄像头失败")
                     return
             ret, frame = cap.read()
             if not ret:
-                QMessageBox.warning(self, "错误", "读取图像失败")
+                QMessageBox.warning(self, self.tr("msg_error"), "读取图像失败")
                 return
             ts = QDateTime.currentDateTime().toString("yyyyMMdd_HHmmss")
             fname = os.path.join("camera_captures", f"cap_{ts}.jpg")
             cv2.imwrite(fname, frame)
-            QMessageBox.information(self, "拍照成功", f"保存路径：{fname}")
+            QMessageBox.information(self, self.tr("msg_ok"), f"保存路径：{fname}")
         except Exception as e:
-            QMessageBox.warning(self, "异常", f"拍照失败：{str(e)}")
+            QMessageBox.warning(self, self.tr("msg_error"), f"拍照失败：{str(e)}")
         finally:
             if cap is not None and cap is not self.cap_prev:
                 cap.release()
@@ -555,7 +627,7 @@ class CameraManager(QWidget):
     def start_record(self):
         idx = self.get_selected_video_idx()
         if idx is None:
-            QMessageBox.warning(self, "提示", "请先选择录像摄像头")
+            QMessageBox.warning(self, self.tr("msg_info"), self.tr("msg_no_project"))
             return
         if self.recording:
             return
@@ -566,7 +638,7 @@ class CameraManager(QWidget):
             self.rec_cap.set(cv2.CAP_PROP_FRAME_WIDTH, vw)
             self.rec_cap.set(cv2.CAP_PROP_FRAME_HEIGHT, vh)
             if not self.rec_cap.isOpened():
-                QMessageBox.warning(self, "错误", "录像摄像头打开失败")
+                QMessageBox.warning(self, self.tr("msg_error"), "录像摄像头打开失败")
                 return
             w = int(self.rec_cap.get(cv2.CAP_PROP_FRAME_WIDTH))
             h = int(self.rec_cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
@@ -585,9 +657,9 @@ class CameraManager(QWidget):
             self.rec_timer = QTimer()
             self.rec_timer.timeout.connect(self._record_frame)
             self.rec_timer.start(int(1000 / fps))
-            QMessageBox.information(self, "开始录像", f"保存至：{self.video_out_path}")
+            QMessageBox.information(self, self.tr("msg_info"), f"保存至：{self.video_out_path}")
         except Exception as e:
-            QMessageBox.warning(self, "异常", f"启动录像失败：{str(e)}")
+            QMessageBox.warning(self, self.tr("msg_error"), f"启动录像失败：{str(e)}")
 
     def _record_frame(self):
         if not self.recording or self.video_writer is None or self.rec_cap is None:
@@ -615,9 +687,9 @@ class CameraManager(QWidget):
             self.btn_rec_start.setEnabled(True)
             self.btn_rec_stop.setEnabled(False)
             self.cbo_video_cam.setEnabled(True)
-            QMessageBox.information(self, "录像结束", f"视频保存：{self.video_out_path}")
+            QMessageBox.information(self, self.tr("msg_info"), f"视频保存：{self.video_out_path}")
         except Exception as e:
-            QMessageBox.warning(self, "异常", f"停止录像异常：{str(e)}")
+            QMessageBox.warning(self, self.tr("msg_error"), f"停止录像异常：{str(e)}")
 
     def save_camera_config(self):
         try:
@@ -632,9 +704,9 @@ class CameraManager(QWidget):
             }
             with open(self.camera_config_file, "w", encoding="utf‑8") as f:
                 yaml.dump(data, f, sort_keys=False, allow_unicode=True)
-            QMessageBox.information(self, "保存成功", f"已保存到 {self.camera_config_file}")
+            QMessageBox.information(self, self.tr("msg_save_ok"), f"已保存到 {self.camera_config_file}")
         except Exception as e:
-            QMessageBox.warning(self, "保存失败", str(e))
+            QMessageBox.warning(self, self.tr("msg_warn"), str(e))
 
     def load_camera_config(self):
         if not os.path.exists(self.camera_config_file):
@@ -664,7 +736,7 @@ class CameraManager(QWidget):
             algo = data.get("algorithm", "opencv_template")
             self.cbo_algo.setCurrentText(algo)
         except Exception as e:
-            QMessageBox.warning(self, "加载配置失败", str(e))
+            QMessageBox.warning(self, self.tr("msg_warn"), str(e))
 
     def closeEvent(self, event):
         self.stop_preview()
@@ -675,6 +747,7 @@ class CameraManager(QWidget):
 
 class MainWindow(QMainWindow):
     sig_refresh_case_tree = pyqtSignal()
+    sig_language_changed = pyqtSignal()
 
     def __init__(self):
         super().__init__()
@@ -692,26 +765,106 @@ class MainWindow(QMainWindow):
         self.runner = TestRunner()
         self.run_thread = None
         self._current_edit_item = None
-        # =========三态状态机 idle / running / paused =========
         self._run_state = "idle"
-        # 进度相关变量
         self._total_task_count = 0
         self._finished_task_count = 0
-        # --------新增：测试运行标记，运行中禁止watchdog自动刷新用例树--------
         self._is_running_test = False
-        # --------UI节流缓冲--------
         self._log_buffer = []
         self._ui_flush_pending = False
 
-        # watchdog 文件监控
+        self.lang_code = "zh"
+        self.lang_data = {}
+        self._load_lang_setting()
+        self._load_lang_dict(self.lang_code)
+
         self.observer = Observer()
         self.monitor_handler = CaseDirMonitorHandler(self.sig_refresh_case_tree)
         self.sig_refresh_case_tree.connect(self.refresh_case_tree)
+
+        self.lbl_lang = None
+        self.cbo_language = None
+        self.tab_widget = None
+        self.tab_run = None
+        self.tab_canoe_cfg = None
+        self.tab_camera = None
+        self.roi_calib = None
+
+        self.gb_case = None
+        self.tree_cases = None
+        self.btn_select_all = None
+        self.btn_clear_sel = None
+        self.lbl_preset = None
+        self.cbo_preset = None
+        self.btn_save_preset = None
+        self.btn_load_preset = None
+
+        self.gb_runtime = None
+        self.lbl_sel_proj = None
+        self.cbo_select_project = None
+        self.lbl_run_times = None
+        self.spin_run_times = None
+        self.btn_start = None
+        self.btn_stop = None
+        self.chk_pause_fail = None
+        self.btn_resume = None
+        self.btn_export_html_report = None
+        self.progress_bar = None
+        self.label_progress_text = None
+        self.gb_log = None
+        self.txt_log = None
+
+        self.gb_canoe_tree = None
+        self.tree_project = None
+        self.btn_add_project = None
+        self.btn_add_channel = None
+        self.btn_del_item = None
+        self.btn_save_ch = None
+        self.btn_refresh_ch = None
+        self.panel_gb = None
+        self.lbl_file_tip = None
+        self.le_file_path = None
+        self.btn_browse_file = None
+        self.lbl_case_dir = None
+        self.le_case_dir = None
+        self.btn_browse_case_dir = None
+        self.lbl_ch_no = None
+        self.le_ch_no = None
+        self.lbl_baud = None
+        self.le_baud = None
+        self.btn_apply_panel = None
+
+        self.tab_case_status = None
+        self._run_start_datetime: Optional[datetime] = None
+
         self._init_ui()
+        self.sig_language_changed.emit()
         self.load_canoe_config()
         self.load_presets()
         self.restart_file_monitor()
         self._update_ui_run_buttons()
+
+    def _load_lang_setting(self):
+        if os.path.exists(LANG_CONFIG_PATH):
+            try:
+                with open(LANG_CONFIG_PATH, "r", encoding="utf-8") as f:
+                    d = json.load(f)
+                    self.lang_code = d.get("lang", "zh")
+            except Exception:
+                self.lang_code = "zh"
+
+    def _save_lang_setting(self):
+        os.makedirs("config", exist_ok=True)
+        with open(LANG_CONFIG_PATH, "w", encoding="utf‑8") as f:
+            json.dump({"lang": self.lang_code}, f, ensure_ascii=False, indent=2)
+
+    def _load_lang_dict(self, code: str):
+        fname = f"lang_{code}.json"
+        path = os.path.join(I18N_FOLDER, fname)
+        with open(path, "r", encoding="utf‑8") as f:
+            self.lang_data = json.load(f)
+
+    def tr_text(self, key: str) -> str:
+        return self.lang_data.get(key, key)
 
     def restart_file_monitor(self):
         self.observer.unschedule_all()
@@ -731,7 +884,6 @@ class MainWindow(QMainWindow):
             print(f"watchdog 启动警告:{e}")
 
     def refresh_case_tree(self):
-        # 如果正在跑测试，watchdog触发的自动刷新直接跳过，不重载用例树
         if self._is_running_test:
             return
         proj_dict = self.canoe_cfg.get("projects", {})
@@ -750,24 +902,105 @@ class MainWindow(QMainWindow):
         central = QWidget()
         self.setCentralWidget(central)
         main_layout = QVBoxLayout(central)
+
+        top_bar_layout = QHBoxLayout()
+        top_bar_layout.addStretch()
+        self.lbl_lang = QLabel("")
+        self.cbo_language = QComboBox()
+        self.cbo_language.addItem("", "zh")
+        self.cbo_language.addItem("", "en")
+        idx = 0 if self.lang_code == "zh" else 1
+        self.cbo_language.setCurrentIndex(idx)
+        self.cbo_language.currentIndexChanged.connect(self._on_language_switch)
+        top_bar_layout.addWidget(self.lbl_lang)
+        top_bar_layout.addWidget(self.cbo_language)
+        main_layout.addLayout(top_bar_layout)
+
         self.tab_widget = QTabWidget()
         self.tab_run = QWidget()
         self.tab_canoe_cfg = QWidget()
-        self.tab_camera = CameraManager()
+        self.tab_camera = CameraManager(self)
         self.roi_calib = RoiCalibWidget()
-        self.tab_widget.addTab(self.tab_run, "测试执行")
-        self.tab_widget.addTab(self.tab_canoe_cfg, "CANOE配置")
-        self.tab_widget.addTab(self.tab_camera, "摄像头管理")
-        self.tab_widget.addTab(self.roi_calib, "ROI管理")
+        self.roi_calib.set_main_window(self)
+        self.tab_case_status = CaseStatusPanel()
+        self.tab_case_status.main_win = self
+        self.tab_case_status.sig_request_export.connect(self.export_html_report)
+        self.tab_widget.addTab(self.tab_run, "")
+        self.tab_widget.addTab(self.tab_case_status, "")
+        self.tab_widget.addTab(self.tab_canoe_cfg, "")
+        self.tab_widget.addTab(self.tab_camera, "")
+        self.tab_widget.addTab(self.roi_calib, "")
         self.tab_widget.currentChanged.connect(self.on_tab_changed)
+        self.sig_language_changed.connect(self.tab_camera.retranslate_ui)
+        self.sig_language_changed.connect(self.roi_calib.retranslate_ui)
+        self.sig_language_changed.connect(self.tab_case_status.retranslate_ui)
+
         self._build_run_tab()
         self._build_canoe_cfg_tab()
         main_layout.addWidget(self.tab_widget)
+        self.retranslate_all_main_ui()
+
+    def _on_language_switch(self):
+        self.lang_code = self.cbo_language.currentData()
+        self._load_lang_dict(self.lang_code)
+        self._save_lang_setting()
+        self.retranslate_all_main_ui()
+        self.sig_language_changed.emit()
+
+    def retranslate_all_main_ui(self):
+        self.setWindowTitle(self.tr_text("window_title"))
+        self.tab_widget.setTabText(0, self.tr_text("tab_test_run"))
+        self.tab_widget.setTabText(1, self.tr_text("tab_case_status"))
+        self.tab_widget.setTabText(2, self.tr_text("tab_canoe_cfg"))
+        self.tab_widget.setTabText(3, self.tr_text("tab_camera"))
+        self.tab_widget.setTabText(4, self.tr_text("tab_roi"))
+        self.lbl_lang.setText(self.tr_text("combo_language"))
+        self.cbo_language.setItemText(0, self.tr_text("lang_chinese"))
+        self.cbo_language.setItemText(1, self.tr_text("lang_english"))
+        self.tree_cases.update_header_text(self.tr_text("test_case_title"))
+
+        self.gb_case.setTitle(self.tr_text("group_case_select"))
+        self.btn_select_all.setText(self.tr_text("btn_select_all"))
+        self.btn_clear_sel.setText(self.tr_text("btn_clear_sel"))
+        self.lbl_preset.setText(self.tr_text("label_preset"))
+        self.btn_save_preset.setText(self.tr_text("btn_save_preset"))
+        self.btn_load_preset.setText(self.tr_text("btn_load_preset"))
+
+        self.gb_runtime.setTitle(self.tr_text("group_runtime"))
+        self.lbl_sel_proj.setText(self.tr_text("label_select_project"))
+        self.lbl_run_times.setText(self.tr_text("label_run_times"))
+        self.btn_start.setText(self.tr_text("btn_start"))
+        self.btn_stop.setText(self.tr_text("btn_stop"))
+        self.chk_pause_fail.setText(self.tr_text("chk_pause_fail"))
+        self.btn_resume.setText(self.tr_text("btn_resume"))
+        self.btn_export_html_report.setText(self.tr_text("btn_export_html"))
+        self.gb_log.setTitle(self.tr_text("group_log"))
+
+        self.gb_canoe_tree.setTitle(self.tr_text("group_canoe_tree"))
+        self.btn_add_project.setText(self.tr_text("btn_add_proj"))
+        self.btn_add_channel.setText(self.tr_text("btn_add_channel"))
+        self.btn_del_item.setText(self.tr_text("btn_del_item"))
+        self.btn_save_ch.setText(self.tr_text("btn_save_canoe_cfg"))
+        self.btn_refresh_ch.setText(self.tr_text("btn_refresh_list"))
+        self.panel_gb.setTitle(self.tr_text("group_edit_panel"))
+        self.lbl_file_tip.setText(self.tr_text("label_canoe_cfg"))
+        self.lbl_case_dir.setText(self.tr_text("label_testcase_dir"))
+        self.btn_browse_file.setText(self.tr_text("btn_browse_file"))
+        self.btn_browse_case_dir.setText(self.tr_text("btn_browse_folder"))
+        self.lbl_ch_no.setText(self.tr_text("label_channel_no"))
+        self.lbl_baud.setText(self.tr_text("label_baudrate"))
+        self.btn_apply_panel.setText(self.tr_text("btn_apply_change"))
+
+        self.tree_project.update_headers(
+            self.tr_text("tbl_name"),
+            self.tr_text("tbl_file_path"),
+            self.tr_text("label_channel_no"),
+            self.tr_text("tbl_baud")
+        )
 
     def on_tab_changed(self, index):
-        """切换tab，切到ROI管理页时刷新项目列表"""
         tab_text = self.tab_widget.tabText(index)
-        if tab_text == "ROI管理":
+        if tab_text == self.tr_text("tab_roi"):
             proj_dict = self.canoe_cfg.get("projects", {})
             self.roi_calib.refresh_project_list(list(proj_dict.keys()))
 
@@ -776,55 +1009,57 @@ class MainWindow(QMainWindow):
         splitter = QSplitter(Qt.Horizontal)
         left_widget = QWidget()
         left_layout = QVBoxLayout(left_widget)
-        gb_case = QGroupBox("测试用例选择（按项目→Module分组）")
-        case_layout = QVBoxLayout(gb_case)
+        self.gb_case = QGroupBox("")
+        case_layout = QVBoxLayout(self.gb_case)
         self.tree_cases = ProjectCaseTree()
         btn_bar = QHBoxLayout()
-        self.btn_select_all = QPushButton("全选可用")
-        self.btn_clear_sel = QPushButton("清空选择")
+        self.btn_select_all = QPushButton("")
+        self.btn_clear_sel = QPushButton("")
         self.btn_select_all.clicked.connect(self.tree_cases.select_all_enabled)
         self.btn_clear_sel.clicked.connect(self.tree_cases.clear_all_selection)
         btn_bar.addWidget(self.btn_select_all)
         btn_bar.addWidget(self.btn_clear_sel)
         preset_bar = QHBoxLayout()
+        self.lbl_preset = QLabel("")
         self.cbo_preset = QComboBox()
-        self.btn_save_preset = QPushButton("保存勾选预设")
-        self.btn_load_preset = QPushButton("加载预设")
+        self.btn_save_preset = QPushButton("")
+        self.btn_load_preset = QPushButton("")
         self.btn_save_preset.clicked.connect(self.save_check_preset)
         self.btn_load_preset.clicked.connect(self.load_selected_preset)
-        preset_bar.addWidget(QLabel("预设："))
+        preset_bar.addWidget(self.lbl_preset)
         preset_bar.addWidget(self.cbo_preset)
         preset_bar.addWidget(self.btn_save_preset)
         preset_bar.addWidget(self.btn_load_preset)
         case_layout.addLayout(preset_bar)
         case_layout.addWidget(self.tree_cases)
         case_layout.addLayout(btn_bar)
-        left_layout.addWidget(gb_case)
+        left_layout.addWidget(self.gb_case)
         right_widget = QWidget()
         right_layout = QVBoxLayout(right_widget)
-        gb_runtime = QGroupBox("运行选择")
-        rt_layout = QVBoxLayout(gb_runtime)
+        self.gb_runtime = QGroupBox("")
+        rt_layout = QVBoxLayout(self.gb_runtime)
         row_sel_ch = QHBoxLayout()
-        row_sel_ch.addWidget(QLabel("选择项目："))
+        self.lbl_sel_proj = QLabel("")
         self.cbo_select_project = QComboBox()
+        row_sel_ch.addWidget(self.lbl_sel_proj)
         row_sel_ch.addWidget(self.cbo_select_project)
         rt_layout.addLayout(row_sel_ch)
 
-        # 新增执行次数
         row_repeat = QHBoxLayout()
-        row_repeat.addWidget(QLabel("执行次数："))
+        self.lbl_run_times = QLabel("")
         self.spin_run_times = QSpinBox()
         self.spin_run_times.setRange(1, 9999)
         self.spin_run_times.setValue(1)
+        row_repeat.addWidget(self.lbl_run_times)
         row_repeat.addWidget(self.spin_run_times)
         rt_layout.addLayout(row_repeat)
 
         ctrl_bar = QHBoxLayout()
-        self.btn_start = QPushButton("开始测试")
-        self.btn_stop = QPushButton("停止")
-        self.chk_pause_fail = QCheckBox("失败暂停保留现场")
-        self.btn_resume = QPushButton("继续测试")
-        self.btn_export_html_report = QPushButton("导出HTML报告")
+        self.btn_start = QPushButton("")
+        self.btn_stop = QPushButton("")
+        self.chk_pause_fail = QCheckBox("")
+        self.btn_resume = QPushButton("")
+        self.btn_export_html_report = QPushButton("")
         ctrl_bar.addWidget(self.btn_start)
         ctrl_bar.addWidget(self.btn_stop)
         ctrl_bar.addWidget(self.chk_pause_fail)
@@ -836,24 +1071,23 @@ class MainWindow(QMainWindow):
         self.btn_resume.clicked.connect(self.resume_test)
         self.btn_export_html_report.clicked.connect(self.export_html_report)
 
-        # 进度条+进度文本
         progress_bar_layout = QHBoxLayout()
         self.progress_bar = QProgressBar()
         self.progress_bar.setRange(0, 100)
-        self.label_progress_text = QLabel("进度：0/0 (0%)")
+        self.label_progress_text = QLabel("")
         progress_bar_layout.addWidget(self.progress_bar)
         progress_bar_layout.addWidget(self.label_progress_text)
 
-        gb_log = QGroupBox("运行日志")
-        log_layout = QVBoxLayout(gb_log)
+        self.gb_log = QGroupBox("")
+        log_layout = QVBoxLayout(self.gb_log)
         self.txt_log = QTextEdit()
         self.txt_log.setReadOnly(True)
         log_layout.addWidget(self.txt_log)
 
-        right_layout.addWidget(gb_runtime)
+        right_layout.addWidget(self.gb_runtime)
         right_layout.addLayout(ctrl_bar)
         right_layout.addLayout(progress_bar_layout)
-        right_layout.addWidget(gb_log)
+        right_layout.addWidget(self.gb_log)
         splitter.addWidget(left_widget)
         splitter.addWidget(right_widget)
         splitter.setStretchFactor(0, 1)
@@ -861,23 +1095,21 @@ class MainWindow(QMainWindow):
         layout.addWidget(splitter)
 
     def _update_progress_ui(self):
-        """更新进度条与进度文本"""
         if self._total_task_count <= 0:
             pct = 0
         else:
             pct = int(100 * self._finished_task_count / self._total_task_count)
         self.progress_bar.setValue(pct)
-        self.label_progress_text.setText(f"进度：{self._finished_task_count}/{self._total_task_count} ({pct}%)")
+        fmt = self.tr_text("label_progress")
+        self.label_progress_text.setText(fmt.format(self._finished_task_count, self._total_task_count, pct))
 
     def _safe_append_log(self, text):
-        """日志加入内存缓冲区，不直接操作UI控件"""
         self._log_buffer.append(text)
         if not self._ui_flush_pending:
             self._ui_flush_pending = True
             QTimer.singleShot(50, self._flush_ui_buffer)
 
     def _flush_ui_buffer(self):
-        """50ms定时器回调：批量输出日志+刷新进度，避免高频信号卡顿"""
         try:
             for line in self._log_buffer:
                 self.txt_log.append(line)
@@ -892,22 +1124,22 @@ class MainWindow(QMainWindow):
 
     def _build_canoe_cfg_tab(self):
         layout = QVBoxLayout(self.tab_canoe_cfg)
-        gb = QGroupBox("项目树形配置：一级=项目（CANoe cfg + Testcase目录）；二级=Channel")
-        g_layout = QVBoxLayout(gb)
+        self.gb_canoe_tree = QGroupBox("")
+        g_layout = QVBoxLayout(self.gb_canoe_tree)
         self.tree_project = NoEditColumnTreeWidget()
         self.tree_project.setColumnCount(4)
-        self.tree_project.setHeaderLabels(["名称", "文件路径", "Channel号", "波特率"])
+        self.tree_project.setHeaderLabels(["", "", "", ""])
         self.tree_project.header().setSectionResizeMode(0, QHeaderView.ResizeToContents)
         self.tree_project.header().setSectionResizeMode(1, QHeaderView.Stretch)
         self.tree_project.header().setSectionResizeMode(2, QHeaderView.ResizeToContents)
         self.tree_project.header().setSectionResizeMode(3, QHeaderView.ResizeToContents)
         self.tree_project.itemSelectionChanged.connect(self._on_tree_sel_changed)
         btn_layout = QHBoxLayout()
-        self.btn_add_project = QPushButton("新增项目")
-        self.btn_add_channel = QPushButton("选中项目下新增Channel")
-        self.btn_del_item = QPushButton("删除选中(项目/Channel)")
-        self.btn_save_ch = QPushButton("保存配置到canoe_config.yaml")
-        self.btn_refresh_ch = QPushButton("刷新列表")
+        self.btn_add_project = QPushButton("")
+        self.btn_add_channel = QPushButton("")
+        self.btn_del_item = QPushButton("")
+        self.btn_save_ch = QPushButton("")
+        self.btn_refresh_ch = QPushButton("")
         self.btn_add_project.clicked.connect(self._add_new_project)
         self.btn_add_channel.clicked.connect(self._add_channel_under_selected_project)
         self.btn_del_item.clicked.connect(self._delete_selected_tree_item)
@@ -924,51 +1156,53 @@ class MainWindow(QMainWindow):
         line = QFrame()
         line.setFrameShape(QFrame.HLine)
         g_layout.addWidget(line)
-        panel_gb = QGroupBox("编辑面板：选中项目编辑CANoe cfg、Testcase目录；选中Channel编辑DBC")
-        panel_layout = QVBoxLayout(panel_gb)
+        self.panel_gb = QGroupBox("")
+        panel_layout = QVBoxLayout(self.panel_gb)
         row_file = QHBoxLayout()
-        self.lbl_file_tip = QLabel("CANoe工程cfg:")
+        self.lbl_file_tip = QLabel("")
         self.le_file_path = QLineEdit()
-        self.btn_browse_file = QPushButton("浏览文件")
+        self.btn_browse_file = QPushButton("")
         self.btn_browse_file.clicked.connect(self._on_browse_file)
         row_file.addWidget(self.lbl_file_tip)
         row_file.addWidget(self.le_file_path)
         row_file.addWidget(self.btn_browse_file)
         panel_layout.addLayout(row_file)
         row_case_dir = QHBoxLayout()
-        self.lbl_case_dir = QLabel("Testcase目录:")
+        self.lbl_case_dir = QLabel("")
         self.le_case_dir = QLineEdit()
-        self.btn_browse_case_dir = QPushButton("浏览文件夹")
+        self.btn_browse_case_dir = QPushButton("")
         self.btn_browse_case_dir.clicked.connect(self._on_browse_case_dir)
         row_case_dir.addWidget(self.lbl_case_dir)
         row_case_dir.addWidget(self.le_case_dir)
         row_case_dir.addWidget(self.btn_browse_case_dir)
         panel_layout.addLayout(row_case_dir)
         row_ch_no = QHBoxLayout()
-        row_ch_no.addWidget(QLabel("Channel号:"))
+        self.lbl_ch_no = QLabel("")
         self.le_ch_no = QLineEdit("0")
+        row_ch_no.addWidget(self.lbl_ch_no)
         row_ch_no.addWidget(self.le_ch_no)
         row_ch_no.addStretch()
         panel_layout.addLayout(row_ch_no)
         row_baud = QHBoxLayout()
-        row_baud.addWidget(QLabel("波特率:"))
+        self.lbl_baud = QLabel("")
         self.le_baud = QLineEdit("500000")
+        row_baud.addWidget(self.lbl_baud)
         row_baud.addWidget(self.le_baud)
         row_baud.addStretch()
         panel_layout.addLayout(row_baud)
         row_apply = QHBoxLayout()
-        self.btn_apply_panel = QPushButton("应用修改到选中节点")
+        self.btn_apply_panel = QPushButton("")
         self.btn_apply_panel.clicked.connect(self._apply_panel_change)
         row_apply.addStretch()
         row_apply.addWidget(self.btn_apply_panel)
         panel_layout.addLayout(row_apply)
-        g_layout.addWidget(panel_gb)
-        layout.addWidget(gb)
+        g_layout.addWidget(self.panel_gb)
+        layout.addWidget(self.gb_canoe_tree)
         layout.addStretch()
         self._set_panel_enable(False, False)
 
     def _set_panel_enable(self, enable: bool, is_project_node: bool = False):
-        self.lbl_file_tip.setText("CANoe工程cfg:" if is_project_node else "DBC文件:")
+        self.lbl_file_tip.setText(self.tr_text("label_canoe_cfg") if is_project_node else self.tr_text("label_dbc_file"))
         self.le_file_path.setEnabled(enable)
         self.btn_browse_file.setEnabled(enable)
         self.lbl_case_dir.setEnabled(enable and is_project_node)
@@ -1046,7 +1280,7 @@ class MainWindow(QMainWindow):
     def _apply_panel_change(self):
         item = self._current_edit_item
         if item is None:
-            QMessageBox.warning(self, "提示", "请先选中项目或者Channel节点")
+            QMessageBox.warning(self, self.tr_text("msg_info"), self.tr_text("msg_info"))
             return
         ud = item.data(0, Qt.UserRole)
         cfg_val = self.le_file_path.text().strip()
@@ -1057,9 +1291,9 @@ class MainWindow(QMainWindow):
             item.setText(1, cfg_val)
             item.setData(0, Qt.UserRole, ud)
             if not cfg_val:
-                QMessageBox.warning(self, "警告", "当前项目CANoe cfg为空！")
+                QMessageBox.warning(self, self.tr_text("msg_warn"), "当前项目CANoe cfg为空！")
             if not case_val:
-                QMessageBox.warning(self, "警告", "当前项目Testcase目录为空！")
+                QMessageBox.warning(self, self.tr_text("msg_warn"), "当前项目Testcase目录为空！")
         else:
             dbc_val = self.le_file_path.text().strip()
             ch_no = self.le_ch_no.text().strip()
@@ -1071,7 +1305,7 @@ class MainWindow(QMainWindow):
             item.setText(2, ch_no)
             item.setText(3, baud)
             item.setData(0, Qt.UserRole, ud)
-        QMessageBox.information(self, "完成", "面板修改已经写入树形内存！记得点击【保存配置到canoe_config.yaml】持久化到文件")
+        QMessageBox.information(self, self.tr_text("msg_ok"), "面板修改已经写入树形内存！记得点击【保存配置到canoe_config.yaml】持久化到文件")
 
     def _fill_project_tree(self):
         self.tree_project.clear()
@@ -1120,11 +1354,11 @@ class MainWindow(QMainWindow):
     def _add_channel_under_selected_project(self):
         cur_item = self.tree_project.currentItem()
         if cur_item is None:
-            QMessageBox.warning(self, "提示", "请选中一级【项目】节点")
+            QMessageBox.warning(self, self.tr_text("msg_info"), "请选中一级【项目】节点")
             return
         ud = cur_item.data(0, Qt.UserRole)
         if not ud or ud["type"] != "project":
-            QMessageBox.warning(self, "提示", "请选中项目节点，不是Channel")
+            QMessageBox.warning(self, self.tr_text("msg_info"), "请选中项目节点，不是Channel")
             return
         ch_name, ok = QInputDialog.getText(self, "新增Channel", "输入Channel名称")
         if not ok or not ch_name.strip():
@@ -1138,7 +1372,7 @@ class MainWindow(QMainWindow):
     def _delete_selected_tree_item(self):
         item = self.tree_project.currentItem()
         if item is None:
-            QMessageBox.warning(self, "提示", "请选中节点")
+            QMessageBox.warning(self, self.tr_text("msg_info"), "请选中节点")
             return
         ud = item.data(0, Qt.UserRole)
         if ud["type"] == "project":
@@ -1196,17 +1430,17 @@ class MainWindow(QMainWindow):
             out_projects[p_name] = proj_dict
         if len(warn_msg_list) > 0:
             warn_text = "\n".join(warn_msg_list)
-            res = QMessageBox.question(self, "保存警告", f"检测到以下配置为空，仍然要保存吗？\n{warn_text}", QMessageBox.Yes | QMessageBox.No)
+            res = QMessageBox.question(self, self.tr_text("msg_warn"), f"检测到以下配置为空，仍然要保存吗？\n{warn_text}", QMessageBox.Yes | QMessageBox.No)
             if res == QMessageBox.No:
                 return
         save_data = {"projects": out_projects}
         try:
             with open(self.canoe_config_path, "w", encoding="utf‑8") as f:
                 yaml.dump(save_data, f, sort_keys=False, allow_unicode=True)
-            QMessageBox.information(self, "保存成功", f"已保存 {self.canoe_config_path}")
+            QMessageBox.information(self, self.tr_text("msg_save_ok"), f"已保存 {self.canoe_config_path}")
             self.load_canoe_config()
         except Exception as e:
-            QMessageBox.critical(self, "保存异常", str(e))
+            QMessageBox.critical(self, self.tr_text("msg_error"), str(e))
 
     def load_canoe_config(self):
         if not os.path.exists(self.canoe_config_path):
@@ -1221,7 +1455,7 @@ class MainWindow(QMainWindow):
             self._fill_project_tree()
             self.restart_file_monitor()
         except Exception as e:
-            QMessageBox.critical(self, "加载canoe配置失败", str(e))
+            QMessageBox.critical(self, self.tr_text("msg_error"), str(e))
 
     def get_selected_cases(self):
         return self.tree_cases.get_checked_case_list()
@@ -1269,11 +1503,9 @@ class MainWindow(QMainWindow):
             with open(self.preset_file, "w", encoding="utf‑8") as f:
                 json.dump(self.presets, f, ensure_ascii=False, indent=2)
         except Exception as e:
-            QMessageBox.critical(self, "保存预设失败", str(e))
+            QMessageBox.critical(self, self.tr_text("msg_error"), str(e))
 
-    # ===================== 【唯一入口】统一更新运行按钮状态 =====================
     def _update_ui_run_buttons(self):
-        """三态：idle / running / paused"""
         state = self._run_state
         print("[DEBUG] _update_ui_run_buttons, state =", self._run_state)
         if state == "idle":
@@ -1296,21 +1528,20 @@ class MainWindow(QMainWindow):
     def start_test(self):
         base_cases = self.get_selected_cases()
         if not base_cases:
-            QMessageBox.warning(self, "提示", "请勾选至少一条测试用例")
+            QMessageBox.warning(self, self.tr_text("msg_info"), self.tr_text("msg_no_case"))
             return
         if self.run_thread is not None and self.run_thread.isRunning():
-            QMessageBox.warning(self, "提示", "正在运行测试，请先停止")
+            QMessageBox.warning(self, self.tr_text("msg_warn"), self.tr_text("msg_running"))
             return
         selected_proj = self.cbo_select_project.currentText()
         if not selected_proj:
-            QMessageBox.warning(self, "提示", "请选择项目")
+            QMessageBox.warning(self, self.tr_text("msg_info"), self.tr_text("msg_no_project"))
             return
         run_times = self.spin_run_times.value()
         case_list = []
         for _ in range(run_times):
             case_list.extend(base_cases)
 
-        # 重置UI、缓冲
         self.tree_cases.reset_case_color()
         self._total_task_count = len(case_list)
         self._finished_task_count = 0
@@ -1319,14 +1550,21 @@ class MainWindow(QMainWindow):
         self._ui_flush_pending = False
         self.txt_log.clear()
 
-        # =========标记：开始测试，禁止watchdog自动刷新用例树=========
         self._is_running_test = True
-
+        self._run_start_datetime = datetime.now()
+        
         run_args = {
             "case_list": case_list,
             "selected_project": selected_proj,
             "log_dir": "testlogs",
         }
+        # 新增：初始化实时状态面板 + 实时Excel元数据
+        meta = {
+            "selected_project": selected_proj,
+            "run_start": self._run_start_datetime.strftime("%Y‑%m‑%d %H:%M:%S"),
+            "total_cases": len(case_list)
+        }
+        self.tab_case_status.start_new_run(len(case_list), meta)
         self._run_state = "running"
         self._update_ui_run_buttons()
         self.run_thread = RunnerThread(self.runner, run_args)
@@ -1340,8 +1578,9 @@ class MainWindow(QMainWindow):
     def stop_test(self):
         self.runner.stop()
         self._run_state = "idle"
-        # 停止测试，立刻恢复watchdog刷新
         self._is_running_test = False
+        # 如果有正在运行，标记为STOPPED
+        self.tab_case_status.finalize_report()
         self._update_ui_run_buttons()
 
     def resume_test(self):
@@ -1351,10 +1590,15 @@ class MainWindow(QMainWindow):
 
     def _on_case_start_ui(self, path):
         self._safe_append_log(f"\n>>> 开始：{path}")
+        # 新增转发
+        case_name = os.path.basename(path)
+        self.tab_case_status.on_case_start(path, case_name, datetime.now())
 
     def _on_case_result_ui(self, path, passed, duration):
         self._finished_task_count += 1
         self.tree_cases.set_case_result_color(path, passed)
+        # 新增转发
+        self.tab_case_status.on_case_done(path, datetime.now(), duration, passed)
         if passed:
             self._safe_append_log(f"<<< 完成：{path} ✅  ({duration:.2f}s)")
         else:
@@ -1363,17 +1607,16 @@ class MainWindow(QMainWindow):
     def _on_test_paused_ui(self):
         self._run_state = "paused"
         self._update_ui_run_buttons()
-        print("[DEBUG] _on_test_paused_ui called")
 
     def _on_run_finish_ui(self):
-        print("[DEBUG] _on_run_finished trigger, current state:", self._run_state)
         if self._run_state == "paused":
             return
         self._run_state = "idle"
         self._update_ui_run_buttons()
         self.run_thread = None
-        # =========测试结束，恢复允许watchdog自动刷新用例树=========
         self._is_running_test = False
+        # 完成实时excel收尾保存
+        self.tab_case_status.finalize_report()
         self.export_html_report(auto=True)
 
     def _build_report_meta(self):
@@ -1391,7 +1634,7 @@ class MainWindow(QMainWindow):
             results = self.runner.load_saved_results()
         if not results:
             if not auto:
-                QMessageBox.warning(self, "提示", "暂无测试结果，无法导出报告")
+                QMessageBox.warning(self, self.tr_text("msg_info"), self.tr_text("msg_no_result"))
             return
         out_path = None
         if not auto:
@@ -1403,13 +1646,15 @@ class MainWindow(QMainWindow):
         try:
             report_file = generate_html_report(results, self._build_report_meta(), out_path)
         except Exception as e:
-            QMessageBox.critical(self, "报告生成失败", str(e))
+            QMessageBox.critical(self, self.tr_text("msg_error"), str(e))
             return
         passed_cnt = sum(1 for r in results if r["status"] == "PASS")
         fail_cnt = len(results) - passed_cnt
         self._safe_append_log(f"\n【HTML报告】已生成 {report_file} | 通过:{passed_cnt} 失败:{fail_cnt}")
         if not auto:
-            ans = QMessageBox.question(self, "报告保存完成", f"报告路径:\n{report_file}\n\n是否打开报告？", QMessageBox.Yes | QMessageBox.No)
+            ans = QMessageBox.question(self, self.tr_text("msg_ok"),
+                                        f"报告路径:\n{report_file}\n\n是否打开报告？",
+                                        QMessageBox.Yes | QMessageBox.No)
             if ans == QMessageBox.Yes:
                 QDesktopServices.openUrl(QUrl.fromLocalFile(report_file))
 
@@ -1418,7 +1663,6 @@ class MainWindow(QMainWindow):
         self.tab_camera.stop_preview()
         if self.tab_camera.recording:
             self.tab_camera.stop_record()
-        # 清空UI缓冲
         self._log_buffer.clear()
         self._ui_flush_pending = False
         if hasattr(self, "monitor_handler") and self.monitor_handler._debounce_timer:
@@ -1426,6 +1670,8 @@ class MainWindow(QMainWindow):
                 self.monitor_handler._debounce_timer.cancel()
             except Exception:
                 pass
+        if hasattr(self, "tab_case_status"):
+            self.tab_case_status.finalize_report()
         self.observer.stop()
         self.observer.join()
         event.accept()

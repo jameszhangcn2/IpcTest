@@ -92,7 +92,7 @@ def copy_file(src: Path, dst: Path):
 out_root = Path("dist") / "AutoTestGUI"
 
 # 文件夹列表
-folders = ["config", "canoe", "testcases", "utils", "captures"]
+folders = ["config", "canoe", "testcases", "utils", "captures", "i18n"]
 for name in folders:
     copy_folder(Path(name), out_root / name)
 
