@@ -1,0 +1,2825 @@
+VERSION ""
+
+
+NS_ : 
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: ACM BCM DIAG_TEST IPC RRM RRSM TBM
+
+
+BO_ 1985 ARCH_INFO: 4 BCM
+ SG_ VehicleArchitectureInfo : 7|5@0+ (1,0) [0|31] "" Vector__XXX
+BO_ 1884 BCM_IGNITION_ON_COUNTER: 2 BCM
+ SG_ IgnitionOnCounter : 7|16@0+ (1,0) [0|65535] "-" ACM
+BO_ 1506 BODY11: 4 BCM
+ SG_ LockUnlockVehicleSts : 10|3@0+ (1,0) [0|7] "-" Vector__XXX
+BO_ 746 BODY8: 4 BCM
+ SG_ ParkingLightsSts : 31|1@0+ (1,0) [0|1] "" IPC
+BO_ 1327 BSG_IPC_INFO: 4 BCM
+ SG_ BSG_Power : 4|10@0+ (20,-6500) [-6500|13960] "W" RRM,RRSM
+ SG_ BSG_States : 7|3@0+ (1,0) [0|4] "" IPC,RRM,RRSM
+ SG_ SOC_Li : 10|8@0+ (0.5,0) [0|127] "%" Vector__XXX
+BO_ 2651930624 CFG_DATA_CODE_REQUEST: 6 BCM
+ SG_ Digit_01 : 47|4@0+ (1,0) [0|15] "" ACM
+ SG_ Digit_02 : 35|4@0+ (1,0) [0|15] "" ACM
+ SG_ Digit_03 : 39|4@0+ (1,0) [0|15] "" ACM
+ SG_ Digit_04 : 27|4@0+ (1,0) [0|15] "" ACM
+ SG_ Digit_05 : 31|4@0+ (1,0) [0|15] "" ACM
+ SG_ Digit_06 : 19|4@0+ (1,0) [0|15] "" ACM
+ SG_ Digit_07 : 23|4@0+ (1,0) [0|15] "" ACM
+ SG_ Digit_08 : 11|4@0+ (1,0) [0|15] "" ACM
+ SG_ Digit_09 : 15|4@0+ (1,0) [0|15] "" ACM
+ SG_ Digit_10 : 3|4@0+ (1,0) [0|15] "" ACM
+ SG_ Digit_11 : 7|4@0+ (1,0) [0|15] "" ACM
+BO_ 2651930634 CFG_DATA_CODE_RSP_CLIMATE: 6 ACM
+ SG_ Digit_01_CLM : 47|4@0+ (1,0) [0|15] "-" BCM
+ SG_ Digit_02_CLM : 35|4@0+ (1,0) [0|15] "-" BCM
+ SG_ Digit_03_CLM : 39|4@0+ (1,0) [0|15] "-" BCM
+ SG_ Digit_04_CLM : 27|4@0+ (1,0) [0|15] "-" BCM
+ SG_ Digit_05_CLM : 31|4@0+ (1,0) [0|15] "-" BCM
+ SG_ Digit_06_CLM : 19|4@0+ (1,0) [0|15] "-" BCM
+ SG_ Digit_07_CLM : 23|4@0+ (1,0) [0|15] "-" BCM
+ SG_ Digit_08_CLM : 11|4@0+ (1,0) [0|15] "-" BCM
+ SG_ Digit_09_CLM : 15|4@0+ (1,0) [0|15] "-" BCM
+ SG_ Digit_10_CLM : 3|4@0+ (1,0) [0|15] "-" BCM
+ SG_ Digit_11_CLM : 7|4@0+ (1,0) [0|15] "-" BCM
+BO_ 224 CLUSTER5: 4 IPC
+ SG_ DisplayedSpeedSign : 7|8@0+ (1,0) [0|255] "-" Vector__XXX
+BO_ 1522 CS: 8 TBM
+ SG_ SLI_CS_CONFIDENCE_LEVEL : 30|7@0+ (1,0) [0|127] "-" BCM,IPC
+ SG_ SLI_CS_COUNTRY_CODE : 11|10@0+ (1,0) [0|1023] "-" BCM,IPC
+ SG_ SLI_CS_ROAD_TYPE : 15|4@0+ (1,0) [0|15] "-" BCM
+ SG_ SLI_CS_SPEED_LIMIT : 7|8@0+ (1,0) [0|255] "km/h" BCM
+BO_ 2564554481 DIAGNOSTIC_REQ_FUNC_BH_C2: 8 DIAG_TEST
+ SG_ N_PDU : 7|64@0+ (1,0) [0|0] "" ACM
+BO_ 2564462833 DIAGNOSTIC_REQUEST_CLIMATE: 8 DIAG_TEST
+ SG_ N_PDU : 7|64@0+ (1,0) [0|0] "" ACM
+BO_ 2564485528 DIAGNOSTIC_RESPONSE_CLIMATE: 8 ACM
+ SG_ N_PDU : 7|64@0+ (1,0) [0|0] "" DIAG_TEST
+BO_ 852 EXTERNAL_LIGHTS: 4 BCM
+ SG_ AHBFeature : 19|1@0+ (1,0) [0|1] "-" IPC
+ SG_ AlertLightsON : 31|1@0+ (1,0) [0|1] "-" IPC
+ SG_ DRLFault : 6|1@0+ (1,0) [0|1] "-" IPC
+ SG_ FollowMeHomeReqSts : 28|1@0+ (1,0) [0|1] "-" IPC
+ SG_ FrontFogLightSts : 4|1@0+ (1,0) [0|1] "-" IPC
+ SG_ HighBeamSts : 2|1@0+ (1,0) [0|1] "-" IPC
+ SG_ L_TurnLightActivationSts : 17|1@0+ (1,0) [0|1] "-" Vector__XXX
+ SG_ LHParkingLightSts : 1|1@0+ (1,0) [0|1] "-" IPC
+ SG_ LHTurnLightFault : 0|1@0+ (1,0) [0|1] "-" IPC
+ SG_ LHTurnSignalSts : 15|1@0+ (1,0) [0|1] "-" IPC
+ SG_ LowBeamFault : 29|1@0+ (1,0) [0|1] "-" IPC
+ SG_ LowBeamSts : 14|1@0+ (1,0) [0|1] "-" IPC
+ SG_ ParkingLightFault : 13|1@0+ (1,0) [0|1] "-" IPC
+ SG_ PlateLightFault : 12|1@0+ (1,0) [0|1] "-" IPC
+ SG_ R_TurnLightActivationSts : 16|1@0+ (1,0) [0|1] "-" Vector__XXX
+ SG_ RearFogLightFault : 11|1@0+ (1,0) [0|1] "-" IPC
+ SG_ RearFogLightSts : 10|1@0+ (1,0) [0|1] "-" IPC
+ SG_ ReverseGearLightFault : 9|1@0+ (1,0) [0|1] "-" IPC
+ SG_ RHeatedWindowSts : 8|1@0+ (1,0) [0|1] "-" Vector__XXX
+ SG_ RHParkingLightSts : 23|1@0+ (1,0) [0|1] "-" IPC
+ SG_ RHTurnLightFault : 22|1@0+ (1,0) [0|1] "-" IPC
+ SG_ RHTurnSignalSts : 21|1@0+ (1,0) [0|1] "-" IPC
+ SG_ StopLightFault : 20|1@0+ (1,0) [0|1] "-" IPC
+ SG_ StopLightSts : 18|1@0+ (1,0) [0|1] "-" Vector__XXX
+BO_ 1270 HAPTIC1: 8 BCM
+ SG_ AHBFault : 42|1@0+ (1,0) [0|1] "" IPC
+ SG_ DisplaySts : 40|8@0+ (1,0) [0|255] "-" IPC
+ SG_ LDW_CameraBlinded : 47|1@0+ (1,0) [0|1] "" IPC
+ SG_ LDW_CameraBlocked : 29|1@0+ (1,0) [0|1] "" IPC
+ SG_ SensorBlinded : 41|1@0+ (1,0) [0|1] "" IPC
+BO_ 1442 HAPTIC2: 8 BCM
+ SG_ HandsOffSts : 7|4@0+ (1,0) [0|15] "-" IPC
+BO_ 2147588337 HP_DIAGNOSTIC_REQUEST_CLIMATE: 8 DIAG_TEST
+ SG_ N_PDU : 7|64@0+ (1,0) [0|0] "" ACM
+BO_ 1468 IPC_VEHICLE_SETUP: 8 IPC
+ SG_ AutoHighBeamEnable : 21|1@0+ (1,0) [0|1] "-" BCM
+ SG_ AutomaticResetTripB : 37|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ BackLightLevel : 60|3@0+ (1,0) [0|7] "" BCM
+ SG_ ConsumptionUnit : 15|3@0+ (1,0) [0|7] "-" Vector__XXX
+ SG_ CorneringEnable : 18|1@0+ (1,0) [0|1] "-" BCM
+ SG_ DistanceUnit : 10|1@0+ (1,0) [0|1] "-" Vector__XXX
+ SG_ ExternalLightSensorLevel : 9|2@0+ (1,0) [0|3] "-" BCM
+ SG_ HourMode : 23|1@0+ (1,0) [0|1] "-" Vector__XXX
+ SG_ LanguageSelection : 7|8@0+ (1,0) [0|255] "-" RRSM,TBM
+ SG_ PamChimeVolumeRear : 41|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ RainSensorLevel : 22|1@0+ (1,0) [0|1] "-" BCM
+ SG_ SpeedLockDoorEnable : 20|1@0+ (1,0) [0|1] "-" BCM
+ SG_ TemperatureUnit : 19|1@0+ (1,0) [0|1] "-" ACM,RRM
+BO_ 1486 IPC_VEHICLE_SETUP2: 8 IPC
+ SG_ FlashLightWLock : 6|1@0+ (1,0) [0|1] "-" BCM
+ SG_ FSFCWPlusActivationMode : 23|2@0+ (1,0) [0|3] "-" Vector__XXX
+ SG_ FSFCWPlusSetting : 10|3@0+ (1,0) [0|7] "-" Vector__XXX
+ SG_ LDW_Intensity : 14|2@0+ (1,0) [0|3] "-" BCM
+ SG_ LDW_Sensibility : 0|2@0+ (1,0) [0|3] "-" BCM
+ SG_ TSREnable : 36|1@0+ (1,0) [0|1] "" BCM
+BO_ 1294 IPC_VEHICLE_SETUP3: 8 IPC
+ SG_ Drowsy_Driver_Alert : 59|1@0+ (1,0) [0|1] "" BCM
+ SG_ Speed_Unit : 0|1@0+ (1,0) [0|1] "" Vector__XXX
+BO_ 1485 IPC_VEHICLE_SETUP4: 8 IPC
+ SG_ CountryCode_Selection : 40|10@0+ (1,0) [0|1023] "-" BCM
+ SG_ GreetingLightsLevel : 39|2@0+ (1,0) [0|3] "-" BCM
+ SG_ New_Spd_Zone_Ind : 0|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ Traffic_Sign_Warn : 3|2@0+ (1,0) [0|3] "" BCM
+BO_ 2654208000 NWM_BCM: 6 BCM
+ SG_ ActiveLoadMaster : 10|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ D_ES_BCM : 15|2@0+ (1,0) [0|3] "-" ACM,IPC,RRM,TBM
+ SG_ EOL_BCM : 11|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ GenericFailSts_BCM : 12|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ Node0 : 40|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ Node1 : 41|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ Node10 : 34|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ Node11 : 35|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ Node12 : 36|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ Node13 : 37|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ Node14 : 38|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ Node15 : 39|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ Node16 : 24|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ Node17 : 25|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ Node18 : 26|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ Node19 : 27|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ Node2 : 42|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ Node20 : 28|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ Node21 : 29|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ Node22 : 30|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ Node23 : 31|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ Node24 : 16|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ Node25 : 17|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ Node26 : 18|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ Node27 : 19|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ Node28 : 20|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ Node29 : 21|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ Node3 : 43|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ Node30 : 22|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ Node31 : 23|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ Node4 : 44|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ Node5 : 45|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ Node6 : 46|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ Node7 : 47|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ Node8 : 32|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ Node9 : 33|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ P_ES : 13|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM,TBM
+ SG_ SystemCommand : 9|2@0+ (1,0) [0|3] "-" ACM,IPC,RRM,TBM
+ SG_ Zero_byte_BCM : 7|8@0+ (1,0) [0|0] "-" ACM,IPC,RRM,TBM
+BO_ 2654208010 NWM_CLIMATE: 2 ACM
+ SG_ ActiveLoadSlave_Climate : 10|1@0+ (1,0) [0|1] "-" BCM
+ SG_ CurrentFailSts_Climate : 13|1@0+ (1,0) [0|1] "-" BCM
+ SG_ D_ES_Climate : 15|2@0+ (1,0) [0|3] "-" Vector__XXX
+ SG_ EOL_Climate : 11|1@0+ (1,0) [0|1] "-" BCM
+ SG_ GenericFailSts_Climate : 12|1@0+ (1,0) [0|1] "-" BCM
+ SG_ SystemStatus_Climate : 9|2@0+ (1,0) [0|3] "-" BCM
+ SG_ Zero_byte_Climate : 7|8@0+ (1,0) [0|0] "-" BCM
+BO_ 2654208003 NWM_IPC: 2 IPC
+ SG_ ActiveLoadSlave_IPC : 10|1@0+ (1,0) [0|1] "-" BCM
+ SG_ CurrentFailSts_IPC : 13|1@0+ (1,0) [0|1] "-" BCM
+ SG_ D_ES_IPC : 15|2@0+ (1,0) [0|3] "-" Vector__XXX
+ SG_ EOL_IPC : 11|1@0+ (1,0) [0|1] "-" BCM
+ SG_ GenericFailSts_IPC : 12|1@0+ (1,0) [0|1] "-" BCM
+ SG_ SystemStatus_IPC : 9|2@0+ (1,0) [0|3] "-" BCM
+ SG_ Zero_byte_IPC : 7|8@0+ (1,0) [0|0] "-" BCM
+BO_ 2654208005 NWM_RRM: 2 RRM
+ SG_ ActiveLoadSlave_RRM : 10|1@0+ (1,0) [0|1] "-" BCM
+ SG_ CurrentFailSts_RRM : 13|1@0+ (1,0) [0|1] "-" BCM
+ SG_ D_ES_RRM : 15|2@0+ (1,0) [0|3] "-" Vector__XXX
+ SG_ EOL_RRM : 11|1@0+ (1,0) [0|1] "-" BCM
+ SG_ GenericFailSts_RRM : 12|1@0+ (1,0) [0|1] "-" BCM
+ SG_ SystemStatus_RRM : 9|2@0+ (1,0) [0|3] "-" BCM
+ SG_ Zero_byte_RRM : 7|8@0+ (1,0) [0|0] "-" BCM
+BO_ 2654208035 NWM_TBM: 2 TBM
+ SG_ ActiveLoadSlave_TBM : 10|1@0+ (1,0) [0|1] "-" BCM
+ SG_ CurrentFailSts_TBM : 13|1@0+ (1,0) [0|1] "-" BCM
+ SG_ D_ES_TBM : 15|2@0+ (1,0) [0|3] "-" Vector__XXX
+ SG_ EOL_TBM : 11|1@0+ (1,0) [0|1] "-" BCM
+ SG_ GenericFailSts_TBM : 12|1@0+ (1,0) [0|1] "-" BCM
+ SG_ SystemStatus_TBM : 9|2@0+ (1,0) [0|3] "-" BCM
+ SG_ Zero_byte_TBM : 7|8@0+ (1,0) [0|0] "-" BCM
+BO_ 950 PARK_INFO: 6 BCM
+ SG_ Alert_CHR : 5|3@0+ (1,0) [0|7] "-" IPC
+ SG_ Alert_LHR : 2|3@0+ (1,0) [0|7] "-" IPC
+ SG_ Alert_RHR : 15|3@0+ (1,0) [0|7] "-" IPC
+ SG_ ChimeActivation_LHR : 38|1@0+ (1,0) [0|1] "-" IPC
+ SG_ ChimeActivation_RHR : 39|1@0+ (1,0) [0|1] "-" IPC
+ SG_ ChimeRepetitionRate_Rear : 43|4@0+ (1,0) [0|15] "Hz" IPC
+ SG_ ChimeType_Rear : 35|2@0+ (1,0) [0|3] "-" Vector__XXX
+ SG_ DisplayActivation : 6|1@0+ (1,0) [0|1] "-" IPC
+BO_ 148 RADIO_CODE_REQUEST: 3 RRM
+ SG_ RadioCode : 15|16@0+ (1,0) [0|65535] "-" BCM
+ SG_ RadioCodeReq : 1|2@0+ (1,0) [0|3] "-" BCM
+BO_ 150 RADIO_CODE_RESPONSE: 3 BCM
+ SG_ RadioCode : 15|16@0+ (1,0) [0|65535] "-" RRM
+ SG_ RadioCodeRsp : 1|2@0+ (1,0) [0|3] "-" RRM
+BO_ 196 RADIO_CONFIGURATION: 4 BCM
+ SG_ Driver_Side : 18|1@0+ (1,0) [0|1] "" RRM,RRSM
+BO_ 1890 SERVICEINFO2: 6 IPC
+ SG_ DaysToService : 22|9@0+ (1,0) [0|366] "day" Vector__XXX
+ SG_ DistanceToService : 7|17@0+ (1,0) [0|131071] "km_or_mi" Vector__XXX
+BO_ 854 STATUS_BH_BCM1: 8 BCM
+ SG_ BonnetSts : 26|1@0+ (1,0) [0|1] "-" IPC
+ SG_ BrakeFluidLevelSts : 25|1@0+ (1,0) [0|1] "-" Vector__XXX
+ SG_ BrakePedalSwitchNOSts : 36|1@0+ (1,0) [0|1] "-" Vector__XXX
+ SG_ DriverDoorSts : 31|1@0+ (1,0) [0|1] "-" IPC,RRSM
+ SG_ FuelLevel : 7|8@0+ (1,0) [0|255] "%" Vector__XXX
+ SG_ FuelLevelFailSts : 15|1@0+ (1,0) [0|1] "-" Vector__XXX
+ SG_ IMMOCodeWarningLightSts : 14|7@0+ (1,0) [0|18] "-" IPC
+ SG_ LHRDoorSts : 29|1@0+ (1,0) [0|1] "-" IPC
+ SG_ LowFuelWarningSts : 39|1@0+ (1,0) [0|1] "-" IPC
+ SG_ NightAndDaySensorFailSts : 33|1@0+ (1,0) [0|1] "" IPC
+ SG_ ParkBrakeSts : 24|1@0+ (1,0) [0|1] "-" RRM,RRSM
+ SG_ PowerModeSts : 19|2@0+ (1,0) [0|3] "" ACM,RRM,RRSM,TBM
+ SG_ PsngrDoorSts : 30|1@0+ (1,0) [0|1] "-" IPC
+ SG_ RainSensorFailSts : 38|1@0+ (1,0) [0|1] "-" IPC
+ SG_ RearTrunkEnableLastElSts : 27|1@0+ (1,0) [0|1] "-" Vector__XXX
+ SG_ RHatchSts : 35|1@0+ (1,0) [0|1] "-" IPC
+ SG_ RHRDoorSts : 28|1@0+ (1,0) [0|1] "-" IPC
+ SG_ StopStartActivationSts : 32|2@0+ (1,0) [0|3] "" IPC
+ SG_ StopStartVisualizationCode : 46|3@0+ (1,0) [0|7] "" IPC
+ SG_ SysEOLSts : 34|1@0+ (1,0) [0|1] "-" IPC
+BO_ 1132 STATUS_BH_BCM2: 8 BCM
+ SG_ BatteryChargeSts : 12|4@0+ (5,40) [40|110] "%" Vector__XXX
+ SG_ BatteryVoltageLevel : 36|7@0+ (0.16,0) [0|18] "Volt" ACM,IPC,TBM
+ SG_ CmdIgn_FailSts : 7|2@0+ (1,0) [0|3] "" ACM,RRM,RRSM,TBM
+ SG_ CmdIgnSts : 15|3@0+ (1,0) [0|7] "" ACM,RRM,RRSM,TBM
+ SG_ ExternalTemperatureC : 23|9@0+ (0.5,-85) [-85|170] "°C" ACM,IPC,RRM
+ SG_ ExternalTemperatureF : 30|9@0+ (1,-121) [-121|389] "°F" IPC,RRM
+ SG_ ExternalTemperatureFailSts : 37|1@0+ (1,0) [0|1] "-" ACM,IPC,RRM
+ SG_ Int_Relay_FailSts : 5|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ InternalLightLevel : 45|4@0+ (1,0) [0|15] "" ACM,IPC,RRM,RRSM
+ SG_ InternalLightSts : 41|1@0+ (1,0) [0|1] "" ACM,RRM,RRSM
+ SG_ TurnIndicationSts : 50|2@0+ (1,0) [0|3] "" Vector__XXX
+BO_ 994 STATUS_CCAN3: 8 BCM
+ SG_ AlternatorFail : 57|1@0+ (1,0) [0|1] "" ACM
+ SG_ EngineWaterTemp : 7|8@0+ (1,-40) [-40|215] "°C" ACM
+ SG_ EngineWaterTempFailSts : 15|1@0+ (1,0) [0|1] "-" ACM
+ SG_ PowertrainPrplsnActv : 33|1@0+ (1,0) [0|1] "" ACM,RRM,RRSM,TBM
+ SG_ VehicleSpeedVSOSig : 47|13@0+ (0.0625,0) [0|511.9375] "Km/h" ACM,RRM,RRSM
+ SG_ VehicleSpeedVSOSigFailSts : 32|1@0+ (1,0) [0|1] "" ACM,RRM,RRSM
+BO_ 996 STATUS_CCAN4: 8 BCM
+ SG_ ReverseGearSts : 62|2@0+ (1,0) [0|3] "-" RRM,RRSM
+BO_ 998 STATUS_CCAN5: 8 BCM
+ SG_ AirTemp_Outsd : 55|8@0+ (0.5,-45) [-40|85] "°C" Vector__XXX
+ SG_ EngineSpeed : 26|14@0+ (1,0) [0|16382] "1/min" ACM,RRM,RRSM
+ SG_ EngineSpeedFailSts : 28|1@0+ (1,0) [0|1] "" ACM,RRM,RRSM
+BO_ 1426 STATUS_CCAN8: 4 BCM
+ SG_ DDAFailSts : 6|1@0+ (1,0) [0|1] "-" IPC
+ SG_ MutingReq : 16|1@0+ (1,0) [0|1] "" RRM,RRSM
+ SG_ WarningLevel : 4|3@0+ (1,0) [0|7] "-" IPC
+BO_ 1130 STATUS_CLIMATE: 8 ACM
+ SG_ CompressorACReqSts : 14|1@0+ (1,0) [0|1] "-" BCM
+ SG_ MaxDefrostSts : 15|1@0+ (1,0) [0|1] "-" BCM
+ SG_ PowerModeSts_Climate : 7|2@0+ (1,0) [0|3] "-" BCM
+ SG_ StopStartEnable : 0|1@0+ (1,0) [0|1] "-" BCM
+BO_ 1462 STATUS_LIN: 8 BCM
+ SG_ SWSError : 17|1@0+ (1,0) [0|1] "" IPC,RRM,RRSM
+BO_ 1268 STATUS_PAM: 8 BCM
+ SG_ PAMAboveSpeed : 25|1@0+ (1,0) [0|1] "" IPC
+ SG_ PAMSystemFault : 13|2@0+ (1,0) [0|3] "-" IPC
+ SG_ PAMSystemSts : 9|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ RearSensorSts : 23|2@0+ (1,0) [0|3] "" IPC
+BO_ 1458 STATUS_TBM: 8 TBM
+ SG_ BUBFailSts : 25|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ GPSFailSts : 36|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ LTESts : 18|3@0+ (1,0) [0|7] "" Vector__XXX
+ SG_ NetConnection : 33|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ PowerModeSts_TBM : 12|2@0+ (1,0) [0|3] "-" BCM
+ SG_ SignalStrength : 28|3@0+ (1,0) [0|7] "" Vector__XXX
+ SG_ SOSFailSts : 35|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ SystemFailSts : 34|1@0+ (1,0) [0|1] "" Vector__XXX
+BO_ 1470 STATUS_TELEMATIC: 8 RRM
+ SG_ PowerModeSts_Telematic : 7|2@0+ (1,0) [0|3] "-" BCM
+ SG_ PowerSts_Telematic : 12|3@0+ (1,0) [0|7] "-" Vector__XXX
+BO_ 750 SWC: 4 BCM
+ SG_ Command_01Sts : 25|2@0+ (1,0) [0|2] "" RRM,RRSM
+ SG_ Command_02Sts : 27|2@0+ (1,0) [0|2] "" RRM,RRSM
+ SG_ Command_03Sts : 29|2@0+ (1,0) [0|2] "" RRM,RRSM
+ SG_ Command_04Sts : 31|2@0+ (1,0) [0|2] "" RRM,RRSM
+ SG_ Command_05Sts : 17|2@0+ (1,0) [0|2] "" RRM,RRSM
+ SG_ Command_06Sts : 19|2@0+ (1,0) [0|2] "" RRM,RRSM
+ SG_ Command_07Sts : 21|2@0+ (1,0) [0|2] "" RRM,RRSM
+ SG_ Command_08Sts : 23|2@0+ (1,0) [0|2] "" RRM,RRSM
+ SG_ Command_09Sts : 9|2@0+ (1,0) [0|2] "" RRM,RRSM
+ SG_ Command_10Sts : 11|2@0+ (1,0) [0|2] "" IPC,RRM,RRSM
+ SG_ Command_11Sts : 13|2@0+ (1,0) [0|2] "" IPC
+ SG_ Command_12Sts : 15|2@0+ (1,0) [0|2] "" IPC
+ SG_ Command_13Sts : 1|2@0+ (1,0) [0|2] "" IPC
+ SG_ Command_14Sts : 3|2@0+ (1,0) [0|2] "" IPC
+ SG_ Command_15Sts : 5|2@0+ (1,0) [0|2] "" IPC
+BO_ 1892 TIME_DATE: 6 IPC
+ SG_ Day1 : 23|4@0+ (1,0) [0|9] "-" RRM
+ SG_ Day2 : 19|4@0+ (1,0) [0|9] "-" RRM
+ SG_ Hour1 : 7|4@0+ (1,0) [0|9] "-" RRM
+ SG_ Hour2 : 3|4@0+ (1,0) [0|9] "-" RRM
+ SG_ Minute1 : 15|4@0+ (1,0) [0|9] "-" RRM
+ SG_ Minute2 : 11|4@0+ (1,0) [0|9] "-" RRM
+ SG_ Month1 : 31|4@0+ (1,0) [0|9] "-" RRM
+ SG_ Month2 : 27|4@0+ (1,0) [0|9] "-" RRM
+ SG_ Year1 : 39|4@0+ (1,0) [0|9] "-" RRM
+ SG_ Year2 : 35|4@0+ (1,0) [0|9] "-" RRM
+ SG_ Year3 : 47|4@0+ (1,0) [0|9] "-" RRM
+ SG_ Year4 : 43|4@0+ (1,0) [0|9] "-" RRM
+BO_ 1472 TRIP_A: 8 IPC
+ SG_ AverageFuelConsumptionAPlus : 15|10@0+ (0.1,0) [0|102.3] "km/l or l/100km or km/kWh" Vector__XXX
+ SG_ AverageSpeedAPlus : 7|8@0+ (1,0) [0|255] "km/h or mph" Vector__XXX
+ SG_ PartialOdometerAPlus : 37|20@0+ (0.1,0) [0|104857.5] "km or mi." Vector__XXX
+ SG_ TravelingTimeAPlus_Hour : 31|10@0+ (1,0) [0|1023] "Hour" Vector__XXX
+ SG_ TravelingTimeAPlus_Minute : 21|6@0+ (1,0) [0|63] "Minute" Vector__XXX
+ SG_ TravelingTimeAPlus_Second : 63|6@0+ (1,0) [0|63] "Second" Vector__XXX
+BO_ 1888 TRIP_A_B: 6 IPC
+ SG_ AutonomyDistance : 39|11@0+ (1,0) [0|2047] "km or mi" Vector__XXX
+ SG_ InstantaneousFuelConsumption1 : 7|4@0+ (1,0) [0|15] "-" Vector__XXX
+ SG_ InstantaneousFuelConsumption2 : 3|4@0+ (1,0) [0|15] "-" Vector__XXX
+ SG_ InstantaneousFuelConsumption3 : 15|4@0+ (1,0) [0|15] "-" Vector__XXX
+ SG_ TotalOdometer : 11|20@0+ (1,0) [0|1048575] "km" ACM,RRSM,TBM
+BO_ 1476 TRIP_B: 8 IPC
+ SG_ AverageFuelConsumptionBPlus : 15|10@0+ (0.1,0) [0|102.3] "km/l or l/100km or km/kWh" Vector__XXX
+ SG_ AverageSpeedBPlus : 7|8@0+ (1,0) [0|255] "km/h or mph" Vector__XXX
+ SG_ PartialOdometerBPlus : 37|20@0+ (0.1,0) [0|104857.5] "km or mi." Vector__XXX
+ SG_ TravelingTimeBPlus_Hour : 31|10@0+ (1,0) [0|1023] "Hour" Vector__XXX
+ SG_ TravelingTimeBPlus_Minute : 21|6@0+ (1,0) [0|63] "Minute" Vector__XXX
+ SG_ TravelingTimeBPlus_Second : 63|6@0+ (1,0) [0|63] "Second" Vector__XXX
+BO_ 992 VIN: 8 BCM
+ SG_ VIN_DATA : 15|56@0+ (1,0) [0|72057594037927900] "" ACM,RRSM,TBM
+ SG_ VIN_MSG : 1|2@0+ (1,0) [0|3] "" ACM,RRSM,TBM
+
+
+CM_ "Project_139EL_ProjectStandard_B-CAN [07338]";
+CM_ SG_ 1985 VehicleArchitectureInfo "Signal used to indicate the vehicle architecture";
+CM_ SG_ 1884 IgnitionOnCounter "";
+CM_ SG_ 1506 LockUnlockVehicleSts "This signal is used to give information about the lock\unlock status of the vehicle";
+CM_ SG_ 746 ParkingLightsSts "Activation status of parking lights";
+CM_ SG_ 1327 BSG_Power "BSG_Power";
+CM_ SG_ 1327 BSG_States "BSG Machine States";
+CM_ SG_ 1327 SOC_Li "SOC Percentage";
+CM_ SG_ 2651930624 Digit_01 "";
+CM_ SG_ 2651930624 Digit_02 "";
+CM_ SG_ 2651930624 Digit_03 "";
+CM_ SG_ 2651930624 Digit_04 "";
+CM_ SG_ 2651930624 Digit_05 "";
+CM_ SG_ 2651930624 Digit_06 "";
+CM_ SG_ 2651930624 Digit_07 "";
+CM_ SG_ 2651930624 Digit_08 "";
+CM_ SG_ 2651930624 Digit_09 "";
+CM_ SG_ 2651930624 Digit_10 "";
+CM_ SG_ 2651930624 Digit_11 "";
+CM_ SG_ 2651930634 Digit_01_CLM "";
+CM_ SG_ 2651930634 Digit_02_CLM "";
+CM_ SG_ 2651930634 Digit_03_CLM "";
+CM_ SG_ 2651930634 Digit_04_CLM "";
+CM_ SG_ 2651930634 Digit_05_CLM "";
+CM_ SG_ 2651930634 Digit_06_CLM "";
+CM_ SG_ 2651930634 Digit_07_CLM "";
+CM_ SG_ 2651930634 Digit_08_CLM "";
+CM_ SG_ 2651930634 Digit_09_CLM "";
+CM_ SG_ 2651930634 Digit_10_CLM "";
+CM_ SG_ 2651930634 Digit_11_CLM "";
+CM_ SG_ 224 DisplayedSpeedSign "This signal indicates the road sign of vehicle speed limit displayed by IPC";
+CM_ SG_ 1522 SLI_CS_CONFIDENCE_LEVEL "This signal indicated the confidence level of the current speed limit information";
+CM_ SG_ 1522 SLI_CS_COUNTRY_CODE "This signal indicates the Country Code (Coding based on ISO 3166-1 numeric).";
+CM_ SG_ 1522 SLI_CS_ROAD_TYPE "This signal indicates the Road type of the area of the current speed limit information";
+CM_ SG_ 1522 SLI_CS_SPEED_LIMIT "This signal indicates the current speed limit information in kmh, from the connected service";
+CM_ SG_ 2564554481 N_PDU "This signal is used for diagnostic purposes";
+CM_ SG_ 2564462833 N_PDU "This signal is used for diagnostic purposes";
+CM_ SG_ 2564485528 N_PDU "This signal is used for diagnostic purposes";
+CM_ SG_ 852 AHBFeature "This signal indicates the Auto High Beam Feature status";
+CM_ SG_ 852 AlertLightsON "This signal is used to activate an indication with buzzer when the user left the Lights ON at Ignition OFF";
+CM_ SG_ 852 DRLFault "";
+CM_ SG_ 852 FollowMeHomeReqSts "Request to activate the feature follow me home";
+CM_ SG_ 852 FrontFogLightSts "";
+CM_ SG_ 852 HighBeamSts "";
+CM_ SG_ 852 L_TurnLightActivationSts "Request of Left Turn Lights activation";
+CM_ SG_ 852 LHParkingLightSts "";
+CM_ SG_ 852 LHTurnLightFault "";
+CM_ SG_ 852 LHTurnSignalSts "";
+CM_ SG_ 852 LowBeamFault "Indicate the presence or absence of a fail on the low beams";
+CM_ SG_ 852 LowBeamSts "";
+CM_ SG_ 852 ParkingLightFault "";
+CM_ SG_ 852 PlateLightFault "";
+CM_ SG_ 852 R_TurnLightActivationSts "Request of Right Turn Lights activation";
+CM_ SG_ 852 RearFogLightFault "";
+CM_ SG_ 852 RearFogLightSts "";
+CM_ SG_ 852 ReverseGearLightFault "";
+CM_ SG_ 852 RHeatedWindowSts "Used to indicate the Rear heated window activation/deactivation status";
+CM_ SG_ 852 RHParkingLightSts "";
+CM_ SG_ 852 RHTurnLightFault "";
+CM_ SG_ 852 RHTurnSignalSts "";
+CM_ SG_ 852 StopLightFault "";
+CM_ SG_ 852 StopLightSts "Request of Stop Lights activation";
+CM_ SG_ 1270 AHBFault "HALF sends to the BCM the fault condition";
+CM_ SG_ 1270 DisplaySts "This signal will be used to indicate the status of Lane keeping";
+CM_ SG_ 1270 LDW_CameraBlinded "Camera Blinded status";
+CM_ SG_ 1270 LDW_CameraBlocked "Camera Blocked status";
+CM_ SG_ 1270 SensorBlinded "This signal indicates the HALF state";
+CM_ SG_ 1442 HandsOffSts "This signal will be used to indicate the status of Hands Off";
+CM_ SG_ 2147588337 N_PDU "This signal is used for diagnostic purposes";
+CM_ SG_ 1468 AutoHighBeamEnable "This signal is used to give information about the Auto High Beam feature selected";
+CM_ SG_ 1468 AutomaticResetTripB "This signal is used to give information about the Automatic Reset of Trip B selected";
+CM_ SG_ 1468 BackLightLevel "Set the dimming level (8 levels possible) for backlight components";
+CM_ SG_ 1468 ConsumptionUnit "This signal is used to give information about the Consumption Unit selected";
+CM_ SG_ 1468 CorneringEnable "This signal is used to give information about the Cornering Lights selected";
+CM_ SG_ 1468 DistanceUnit "This signal is used to give information about the Distance Unit selected";
+CM_ SG_ 1468 ExternalLightSensorLevel "This signal is used to give information about the External Light Sensor Level selected";
+CM_ SG_ 1468 HourMode "This signal is used to give information about the Hour Mode selected.";
+CM_ SG_ 1468 LanguageSelection "This signal is used to give information about the Language selected";
+CM_ SG_ 1468 PamChimeVolumeRear "This signal is used to give information about the PAM 8Ch Chime Volume selected";
+CM_ SG_ 1468 RainSensorLevel "This signal is used to give information about the Rain Sensor Level selected";
+CM_ SG_ 1468 SpeedLockDoorEnable "This signal is used to give information about the Autoclose feature selected";
+CM_ SG_ 1468 TemperatureUnit "This signal is used to give information about the Temperature Unit selected";
+CM_ SG_ 1486 FlashLightWLock "This signal is used to give information about the Flash Light With Lock selected";
+CM_ SG_ 1486 FSFCWPlusActivationMode "This signal is used to give information about the FSFCW Activation Mode setting";
+CM_ SG_ 1486 FSFCWPlusSetting "This signal is used to give information about the FSFCW setting";
+CM_ SG_ 1486 LDW_Intensity "This signal is used to give information about the LDW Intensity selected";
+CM_ SG_ 1486 LDW_Sensibility "This signal is used to give information about the LDW Sensibility selected";
+CM_ SG_ 1486 TSREnable "This signal will be used to indicate if the Traffic Sign Recognition function has been activated via Menu";
+CM_ SG_ 1294 Drowsy_Driver_Alert "Drowsy Driver Alert setting";
+CM_ SG_ 1294 Speed_Unit "Speed Unit setting";
+CM_ SG_ 1485 CountryCode_Selection "The signal indicates the Country Code (Coding based on ISO 3166-1 numeric)";
+CM_ SG_ 1485 GreetingLightsLevel "This signal is used to give information about the Greeting Lights selected";
+CM_ SG_ 1485 New_Spd_Zone_Ind "New Speed Zone Indication setting";
+CM_ SG_ 1485 Traffic_Sign_Warn "Traffic Sign Warning setting";
+CM_ SG_ 2654208000 ActiveLoadMaster "";
+CM_ SG_ 2654208000 D_ES_BCM "";
+CM_ SG_ 2654208000 EOL_BCM "";
+CM_ SG_ 2654208000 GenericFailSts_BCM "";
+CM_ SG_ 2654208000 Node0 "";
+CM_ SG_ 2654208000 Node1 "";
+CM_ SG_ 2654208000 Node10 "";
+CM_ SG_ 2654208000 Node11 "";
+CM_ SG_ 2654208000 Node12 "";
+CM_ SG_ 2654208000 Node13 "";
+CM_ SG_ 2654208000 Node14 "";
+CM_ SG_ 2654208000 Node15 "";
+CM_ SG_ 2654208000 Node16 "";
+CM_ SG_ 2654208000 Node17 "";
+CM_ SG_ 2654208000 Node18 "";
+CM_ SG_ 2654208000 Node19 "";
+CM_ SG_ 2654208000 Node2 "";
+CM_ SG_ 2654208000 Node20 "";
+CM_ SG_ 2654208000 Node21 "";
+CM_ SG_ 2654208000 Node22 "";
+CM_ SG_ 2654208000 Node23 "";
+CM_ SG_ 2654208000 Node24 "";
+CM_ SG_ 2654208000 Node25 "";
+CM_ SG_ 2654208000 Node26 "";
+CM_ SG_ 2654208000 Node27 "";
+CM_ SG_ 2654208000 Node28 "";
+CM_ SG_ 2654208000 Node29 "";
+CM_ SG_ 2654208000 Node3 "";
+CM_ SG_ 2654208000 Node30 "";
+CM_ SG_ 2654208000 Node31 "";
+CM_ SG_ 2654208000 Node4 "";
+CM_ SG_ 2654208000 Node5 "";
+CM_ SG_ 2654208000 Node6 "";
+CM_ SG_ 2654208000 Node7 "";
+CM_ SG_ 2654208000 Node8 "";
+CM_ SG_ 2654208000 Node9 "";
+CM_ SG_ 2654208000 P_ES "";
+CM_ SG_ 2654208000 SystemCommand "";
+CM_ SG_ 2654208000 Zero_byte_BCM "";
+CM_ SG_ 2654208010 ActiveLoadSlave_Climate "";
+CM_ SG_ 2654208010 CurrentFailSts_Climate "";
+CM_ SG_ 2654208010 D_ES_Climate "";
+CM_ SG_ 2654208010 EOL_Climate "";
+CM_ SG_ 2654208010 GenericFailSts_Climate "";
+CM_ SG_ 2654208010 SystemStatus_Climate "";
+CM_ SG_ 2654208010 Zero_byte_Climate "";
+CM_ SG_ 2654208003 ActiveLoadSlave_IPC "";
+CM_ SG_ 2654208003 CurrentFailSts_IPC "";
+CM_ SG_ 2654208003 D_ES_IPC "";
+CM_ SG_ 2654208003 EOL_IPC "";
+CM_ SG_ 2654208003 GenericFailSts_IPC "";
+CM_ SG_ 2654208003 SystemStatus_IPC "";
+CM_ SG_ 2654208003 Zero_byte_IPC "";
+CM_ SG_ 2654208005 ActiveLoadSlave_RRM "";
+CM_ SG_ 2654208005 CurrentFailSts_RRM "";
+CM_ SG_ 2654208005 D_ES_RRM "";
+CM_ SG_ 2654208005 EOL_RRM "";
+CM_ SG_ 2654208005 GenericFailSts_RRM "";
+CM_ SG_ 2654208005 SystemStatus_RRM "";
+CM_ SG_ 2654208005 Zero_byte_RRM "";
+CM_ SG_ 2654208035 ActiveLoadSlave_TBM "";
+CM_ SG_ 2654208035 CurrentFailSts_TBM "";
+CM_ SG_ 2654208035 D_ES_TBM "";
+CM_ SG_ 2654208035 EOL_TBM "";
+CM_ SG_ 2654208035 GenericFailSts_TBM "";
+CM_ SG_ 2654208035 SystemStatus_TBM "";
+CM_ SG_ 2654208035 Zero_byte_TBM "";
+CM_ SG_ 950 Alert_CHR "This signal indicates which arc shall be displayed in the central hand, rear position of the car graphics.";
+CM_ SG_ 950 Alert_LHR "This signal indicates which arc shall be displayed in the left hand, rear position of the car graphics.";
+CM_ SG_ 950 Alert_RHR "This signal indicates which arc shall be displayed in the right hand, rear position of the car graphics.";
+CM_ SG_ 950 ChimeActivation_LHR "This signal indicates the chime activation request for the left hand, rear audio speaker, or rear hardwired buzzer.";
+CM_ SG_ 950 ChimeActivation_RHR "This signal indicates the chime activation request for the right hand, rear audio speaker, or rear hardwired buzzer.";
+CM_ SG_ 950 ChimeRepetitionRate_Rear "This signal indicates the repetition rate for the rear audio speakers.";
+CM_ SG_ 950 ChimeType_Rear "This signal indicates the Chime Type for the rear audio speakers.";
+CM_ SG_ 950 DisplayActivation "This signal indicates the request to display the car graphics layout on the IPC/EVIC screen.";
+CM_ SG_ 148 RadioCode "";
+CM_ SG_ 148 RadioCodeReq "";
+CM_ SG_ 150 RadioCode "";
+CM_ SG_ 150 RadioCodeRsp "";
+CM_ SG_ 196 Driver_Side "This signal is used to transmit the information about Driver_Side PROXI parameter.";
+CM_ SG_ 1890 DaysToService "Used to give information about the missing days for the next vehicle service.";
+CM_ SG_ 1890 DistanceToService "Used to give information about the missing distance for the next vehicle service.";
+CM_ SG_ 854 BonnetSts "Used to indicate the status of the bonnet";
+CM_ SG_ 854 BrakeFluidLevelSts "";
+CM_ SG_ 854 BrakePedalSwitchNOSts "It is the Brake Light Switch (Normally Open) position status, acquired by BCM and transmitted on CAN.";
+CM_ SG_ 854 DriverDoorSts "Used to indicate the status of driver door";
+CM_ SG_ 854 FuelLevel "Used to give information about the percentage of the fuel level present in the tank.";
+CM_ SG_ 854 FuelLevelFailSts "Used to give information about the fail status of the FuelLevel signal.";
+CM_ SG_ 854 IMMOCodeWarningLightSts "";
+CM_ SG_ 854 LHRDoorSts "Used to indicate the status of left rear door";
+CM_ SG_ 854 LowFuelWarningSts "Used to give information about the status of the low fuel warning.";
+CM_ SG_ 854 NightAndDaySensorFailSts "";
+CM_ SG_ 854 ParkBrakeSts "Status of Park Brake";
+CM_ SG_ 854 PowerModeSts "";
+CM_ SG_ 854 PsngrDoorSts "Used to indicate the status of passenger door";
+CM_ SG_ 854 RainSensorFailSts "This signal indicates a Rain sensor fail.";
+CM_ SG_ 854 RearTrunkEnableLastElSts "It specifies the electric status of the rear trunk switch";
+CM_ SG_ 854 RHatchSts "Used to indicate the status of the trunk liftgate";
+CM_ SG_ 854 RHRDoorSts "Used to indicate the status of right rear door";
+CM_ SG_ 854 StopStartActivationSts "It signals to IPC tha status (deactivated/activated) of StopStart functionality.";
+CM_ SG_ 854 StopStartVisualizationCode "Sent by BCM, it signals to IPC the visualization to be swown to the user";
+CM_ SG_ 854 SysEOLSts "";
+CM_ SG_ 1132 BatteryChargeSts "Battery State of Charge (in %), as acquired from the battery sensor";
+CM_ SG_ 1132 BatteryVoltageLevel "This signal is used to indicate the voltage level of the battery";
+CM_ SG_ 1132 CmdIgn_FailSts "";
+CM_ SG_ 1132 CmdIgnSts "Used to give information about the key selector position";
+CM_ SG_ 1132 ExternalTemperatureC "Used to indicate the external temperature value in °C";
+CM_ SG_ 1132 ExternalTemperatureF "Used to indicate the external temperature value in °F";
+CM_ SG_ 1132 ExternalTemperatureFailSts "Used to indicate if a Fail is present for the external temperature value";
+CM_ SG_ 1132 Int_Relay_FailSts "";
+CM_ SG_ 1132 InternalLightLevel "Used to give information about the backlight dimming level selected.";
+CM_ SG_ 1132 InternalLightSts "Used to give information about backlight mode selected (Day or Night).";
+CM_ SG_ 1132 TurnIndicationSts "";
+CM_ SG_ 994 AlternatorFail "Indicates if the alternator is in fail condition";
+CM_ SG_ 994 EngineWaterTemp "It is the engine water temperature, measured through the related sensor.";
+CM_ SG_ 994 EngineWaterTempFailSts "It is the Fail Status bit of EngineWaterTemp signal; the signal is set to Fail Present when the engine temperature sensor is faulty.";
+CM_ SG_ 994 PowertrainPrplsnActv "Propulsion status.";
+CM_ SG_ 994 VehicleSpeedVSOSig "It is the average vehicle speed calculated.";
+CM_ SG_ 994 VehicleSpeedVSOSigFailSts "It is the average vehicle speed fail status.";
+CM_ SG_ 996 ReverseGearSts "It gives information of reverse gear status.";
+CM_ SG_ 998 AirTemp_Outsd "Outside air temperature External Temp Non Filtered";
+CM_ SG_ 998 EngineSpeed "Used to indicate the engine speed";
+CM_ SG_ 998 EngineSpeedFailSts "Used to indicate if a Fail is present for the engine speed";
+CM_ SG_ 1426 DDAFailSts "This signal gives information about the fail status of DDA";
+CM_ SG_ 1426 MutingReq "This signal is used for an external muting request to the Head Unit";
+CM_ SG_ 1426 WarningLevel "This signal gives information about the warning status of Driver Drowsing Assistant";
+CM_ SG_ 1130 CompressorACReqSts "Used to indicate the user request of compressor activation";
+CM_ SG_ 1130 MaxDefrostSts "Used to indicate the user request status of Max Defrost";
+CM_ SG_ 1130 PowerModeSts_Climate "";
+CM_ SG_ 1130 StopStartEnable "Sent by ECC (if present) it signals the consent by climate control to the Stop&Start function";
+CM_ SG_ 1462 SWSError "";
+CM_ SG_ 1268 PAMAboveSpeed "This signal is used to manage a indication, related to the deactivation of PAM system, when the vehicle speed is too high.";
+CM_ SG_ 1268 PAMSystemFault "This signal indicates if the PAM is in a faulted condition";
+CM_ SG_ 1268 PAMSystemSts "This signal indicates the activation state of the PAM";
+CM_ SG_ 1268 RearSensorSts "This signal indicates the activation state of the rear sensors";
+CM_ SG_ 1458 BUBFailSts "It indicates the faults of the Back Up Battery of the TBM";
+CM_ SG_ 1458 GPSFailSts "It indicates the fault of the GPS system";
+CM_ SG_ 1458 LTESts "It is used to show the cell network level";
+CM_ SG_ 1458 NetConnection "It is used to estimate data connection";
+CM_ SG_ 1458 PowerModeSts_TBM "";
+CM_ SG_ 1458 SignalStrength "It is used to show the cell signal strength";
+CM_ SG_ 1458 SOSFailSts "It indicates the fault of the SOS call system";
+CM_ SG_ 1458 SystemFailSts "It indicates a generic system internal fail";
+CM_ SG_ 1470 PowerModeSts_Telematic "";
+CM_ SG_ 1470 PowerSts_Telematic "ETM power status";
+CM_ SG_ 750 Command_01Sts "Infotainment Switch 1";
+CM_ SG_ 750 Command_02Sts "Infotainment Switch 2";
+CM_ SG_ 750 Command_03Sts "Infotainment Switch 3";
+CM_ SG_ 750 Command_04Sts "Infotainment Switch 4";
+CM_ SG_ 750 Command_05Sts "Infotainment Switch 5";
+CM_ SG_ 750 Command_06Sts "Infotainment Switch 6";
+CM_ SG_ 750 Command_07Sts "Infotainment Switch 7";
+CM_ SG_ 750 Command_08Sts "Infotainment Switch 8";
+CM_ SG_ 750 Command_09Sts "Infotainment Switch 9";
+CM_ SG_ 750 Command_10Sts "Infotainment Switch 10";
+CM_ SG_ 750 Command_11Sts "Infotainment Switch 11";
+CM_ SG_ 750 Command_12Sts "Infotainment Switch 12";
+CM_ SG_ 750 Command_13Sts "Infotainment Switch 13";
+CM_ SG_ 750 Command_14Sts "Infotainment Switch 14";
+CM_ SG_ 750 Command_15Sts "Infotainment Switch 15";
+CM_ SG_ 1892 Day1 "It is the first digit of the day for the date visualization";
+CM_ SG_ 1892 Day2 "It is the second digit of the day for the date visualization";
+CM_ SG_ 1892 Hour1 "It is the first digit of the hours for the clock visualization";
+CM_ SG_ 1892 Hour2 "It is the second digit of the hours for the clock visualization";
+CM_ SG_ 1892 Minute1 "It is  the first digit of the minutes for the clock visualization";
+CM_ SG_ 1892 Minute2 "It is the second digit of the minutes for the clock visualization";
+CM_ SG_ 1892 Month1 "It is the first digit of the month for the date visualization";
+CM_ SG_ 1892 Month2 "It is the second digit of the month for the date visualization";
+CM_ SG_ 1892 Year1 "It is the first digit of the year for the date visualization";
+CM_ SG_ 1892 Year2 "It is the second digit of the year for the date visualization";
+CM_ SG_ 1892 Year3 "It is the third digit of the year for the date visualization";
+CM_ SG_ 1892 Year4 "It is the fourth digit of the year for the date visualization";
+CM_ SG_ 1472 AverageFuelConsumptionAPlus "Used to give information about the average fuel consumption for Trip A.";
+CM_ SG_ 1472 AverageSpeedAPlus "Used to give information about the average speed for Trip A.";
+CM_ SG_ 1472 PartialOdometerAPlus "Used to give information about the partial odometer for Trip A";
+CM_ SG_ 1472 TravelingTimeAPlus_Hour "Used to give information about hours of travel time for Trip A.";
+CM_ SG_ 1472 TravelingTimeAPlus_Minute "Used to give information about minutes of travel time for Trip A.";
+CM_ SG_ 1472 TravelingTimeAPlus_Second "Used to give information about seconds of travel time for Trip A";
+CM_ SG_ 1888 AutonomyDistance "Used to give information about the distance to empty.";
+CM_ SG_ 1888 InstantaneousFuelConsumption1 "Used to give information about the tens of the instantaneous fuel consumption value.";
+CM_ SG_ 1888 InstantaneousFuelConsumption2 "Used to give information about the units of the instantaneous fuel consumption value.";
+CM_ SG_ 1888 InstantaneousFuelConsumption3 "Used to give information about the tenths of the instantaneous fuel consumption value.";
+CM_ SG_ 1888 TotalOdometer "Used to give information about the total odometer value in km.";
+CM_ SG_ 1476 AverageFuelConsumptionBPlus "Used to give information about the average fuel consumption for Trip B.";
+CM_ SG_ 1476 AverageSpeedBPlus "Used to give information about the average speed for Trip B.";
+CM_ SG_ 1476 PartialOdometerBPlus "Used to give information about the partial odometer for Trip B.";
+CM_ SG_ 1476 TravelingTimeBPlus_Hour "Used to give information about hours of travel time for Trip B.";
+CM_ SG_ 1476 TravelingTimeBPlus_Minute "Used to give information about minutes of travel time for Trip B.";
+CM_ SG_ 1476 TravelingTimeBPlus_Second "Used to give information about seconds of travel time for Trip B";
+CM_ SG_ 992 VIN_DATA "VIN Digits (8 bit ascii encoded)";
+CM_ SG_ 992 VIN_MSG "VIN Message Information";
+
+BA_DEF_ SG_ "Accuracy" STRING ;
+BA_DEF_ SG_ "Event trans." ENUM "Yes","No";
+BA_DEF_ SG_ "GenSigStartValue" INT 0 2147483647;
+BA_DEF_ SG_ "GenSigInactiveValue" INT 0 2147483647;
+BA_DEF_ SG_ "GenSigSendType" ENUM "NotUsed","OnWrite","OnWriteWithRepetition","OnChange","OnChangeWithRepetition","IfActive","IfActiveWithRepetition","NoSigSendType";
+BA_DEF_ SG_ "SystemSignalLongSymbol" STRING ;
+BA_DEF_ BO_ "DiagRequest" ENUM "No","Yes";
+BA_DEF_ BO_ "Period [ms]" INT 0 65535;
+BA_DEF_ BO_ "Type" ENUM "P","C","PE","COC","PE_Cntrl","E","E_Cntrl","OC","S","BAF","DC","EM","MM","ISO-TP","-";
+BA_DEF_ BO_ "DiagResponse" ENUM "No","Yes";
+BA_DEF_ BO_ "NmMessage" ENUM "No","Yes";
+BA_DEF_ BO_ "GenMsgSendType" ENUM "Cyclic","NotUsed","NotUsed","NotUsed","NotUsed","NotUsed","NotUsed","NotUsed","NoMsgSendType";
+BA_DEF_ BO_ "GenMsgTimeoutTime" INT 0 10000;
+BA_DEF_ BO_ "GenMsgNrOfRepetition" INT 0 255;
+BA_DEF_ BO_ "GenMsgILSupport" ENUM "No","Yes";
+BA_DEF_ BO_ "GenMsgStartDelayTime" INT 0 65535;
+BA_DEF_ BO_ "GenMsgCycleTimeFast" INT 0 65535;
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 65535;
+BA_DEF_ BO_ "GenMsgDelayTime" INT 0 65535;
+BA_DEF_ BO_ "DiagState" ENUM "No","Yes";
+BA_DEF_ "Manufacturer" STRING ;
+BA_DEF_ "NmType" STRING ;
+BA_DEF_ "BusType" STRING ;
+BA_DEF_ "Baudrate" INT 0 1000000;
+BA_DEF_ "DBName" STRING ;
+BA_DEF_ "Version" HEX 0 255;
+BA_DEF_ "VersionWeek" INT 0 53;
+BA_DEF_ "VersionYear" INT 0 99;
+BA_DEF_ BU_ "NodeLayerModules" STRING ;
+BA_DEF_ BU_ "Description" STRING ;
+BA_DEF_ BU_ "NmStationAddress" HEX 0 255;
+BA_DEF_ BU_ "NmNode" ENUM "No","Yes";
+BA_DEF_ BU_ "ILUsed" ENUM "No","Yes";
+BA_DEF_ BU_ "TpOwnSystemEcuNumber" HEX 0 255;
+BA_DEF_ BU_ "NmNodeType" ENUM "kMaster","kSlave15","kSlave30","none";
+BA_DEF_ BU_ "NwmNodeType" ENUM "kMaster","kSlave15","kSlave30","none";
+BA_DEF_DEF_ "DiagRequest" "No";
+BA_DEF_DEF_ "Period [ms]" 0;
+BA_DEF_DEF_ "Type" "-";
+BA_DEF_DEF_ "DiagResponse" "No";
+BA_DEF_DEF_ "NmMessage" "No";
+BA_DEF_DEF_ "GenMsgSendType" "NoMsgSendType";
+BA_DEF_DEF_ "GenMsgTimeoutTime" 0;
+BA_DEF_DEF_ "GenMsgNrOfRepetition" 0;
+BA_DEF_DEF_ "GenMsgILSupport" "No";
+BA_DEF_DEF_ "GenMsgStartDelayTime" 0;
+BA_DEF_DEF_ "GenMsgCycleTimeFast" 0;
+BA_DEF_DEF_ "GenMsgCycleTime" 0;
+BA_DEF_DEF_ "GenMsgDelayTime" 0;
+BA_DEF_DEF_ "DiagState" "No";
+BA_DEF_DEF_ "Manufacturer" "Fiat";
+BA_DEF_DEF_ "NmType" "";
+BA_DEF_DEF_ "BusType" "CAN";
+BA_DEF_DEF_ "Baudrate" 500000;
+BA_DEF_DEF_ "DBName" "CAN";
+BA_DEF_DEF_ "Version" 160;
+BA_DEF_DEF_ "VersionWeek" 10;
+BA_DEF_DEF_ "VersionYear" 24;
+BA_DEF_DEF_ "NodeLayerModules" "Osek_TP.dll";
+BA_DEF_DEF_ "Description" "";
+BA_DEF_DEF_ "NmStationAddress" 0;
+BA_DEF_DEF_ "NmNode" "Yes";
+BA_DEF_DEF_ "ILUsed" "Yes";
+BA_DEF_DEF_ "TpOwnSystemEcuNumber" 0;
+BA_DEF_DEF_ "NmNodeType" "none";
+BA_DEF_DEF_ "NwmNodeType" "none";
+BA_DEF_DEF_ "Accuracy" "";
+BA_DEF_DEF_ "Event trans." "No";
+BA_DEF_DEF_ "GenSigStartValue" 0;
+BA_DEF_DEF_ "GenSigInactiveValue" 0;
+BA_DEF_DEF_ "GenSigSendType" "NoSigSendType";
+BA_DEF_DEF_ "SystemSignalLongSymbol" "";
+BA_ "Description" BU_ ACM "Automatic Control Module";
+BA_ "NmStationAddress" BU_ ACM 10;
+BA_ "NmNode" BU_ ACM 1;
+BA_ "TpOwnSystemEcuNumber" BU_ ACM 152;
+BA_ "NmNodeType" BU_ ACM 1;
+BA_ "NwmNodeType" BU_ ACM 1;
+BA_ "Description" BU_ BCM "Body Control Module";
+BA_ "NmStationAddress" BU_ BCM 0;
+BA_ "NmNode" BU_ BCM 1;
+BA_ "TpOwnSystemEcuNumber" BU_ BCM 64;
+BA_ "NmNodeType" BU_ BCM 0;
+BA_ "NwmNodeType" BU_ BCM 0;
+BA_ "Description" BU_ DIAG_TEST "Diagnostic Tester";
+BA_ "NmNode" BU_ DIAG_TEST 0;
+BA_ "TpOwnSystemEcuNumber" BU_ DIAG_TEST 0;
+BA_ "NmNodeType" BU_ DIAG_TEST 3;
+BA_ "NwmNodeType" BU_ DIAG_TEST 3;
+BA_ "Description" BU_ IPC "Instrument Panel Cluster";
+BA_ "NmStationAddress" BU_ IPC 3;
+BA_ "NmNode" BU_ IPC 1;
+BA_ "TpOwnSystemEcuNumber" BU_ IPC 96;
+BA_ "NmNodeType" BU_ IPC 2;
+BA_ "NwmNodeType" BU_ IPC 2;
+BA_ "Description" BU_ RRM "Radio Receiver Module";
+BA_ "NmStationAddress" BU_ RRM 5;
+BA_ "NmNode" BU_ RRM 1;
+BA_ "TpOwnSystemEcuNumber" BU_ RRM 130;
+BA_ "NmNodeType" BU_ RRM 2;
+BA_ "NwmNodeType" BU_ RRM 2;
+BA_ "Description" BU_ RRSM "Radio Receiver Sniffer Module";
+BA_ "NmNode" BU_ RRSM 0;
+BA_ "TpOwnSystemEcuNumber" BU_ RRSM 0;
+BA_ "NmNodeType" BU_ RRSM 3;
+BA_ "NwmNodeType" BU_ RRSM 3;
+BA_ "Description" BU_ TBM "Telematic Box Module";
+BA_ "NmStationAddress" BU_ TBM 35;
+BA_ "NmNode" BU_ TBM 1;
+BA_ "TpOwnSystemEcuNumber" BU_ TBM 198;
+BA_ "NmNodeType" BU_ TBM 2;
+BA_ "NwmNodeType" BU_ TBM 2;
+BA_ "DiagRequest" BO_ 1985 0;
+BA_ "Type" BO_ 1985 8;
+BA_ "DiagResponse" BO_ 1985 0;
+BA_ "NmMessage" BO_ 1985 0;
+BA_ "GenMsgSendType" BO_ 1985 8;
+BA_ "GenMsgTimeoutTime" BO_ 1985 0;
+BA_ "GenMsgNrOfRepetition" BO_ 1985 5;
+BA_ "GenMsgILSupport" BO_ 1985 1;
+BA_ "GenMsgCycleTimeFast" BO_ 1985 500;
+BA_ "GenMsgDelayTime" BO_ 1985 500;
+BA_ "DiagState" BO_ 1985 0;
+BA_ "DiagRequest" BO_ 1884 0;
+BA_ "Period [ms]" BO_ 1884 1000;
+BA_ "Type" BO_ 1884 1;
+BA_ "DiagResponse" BO_ 1884 0;
+BA_ "NmMessage" BO_ 1884 0;
+BA_ "GenMsgSendType" BO_ 1884 0;
+BA_ "GenMsgTimeoutTime" BO_ 1884 2500;
+BA_ "GenMsgNrOfRepetition" BO_ 1884 0;
+BA_ "GenMsgILSupport" BO_ 1884 1;
+BA_ "GenMsgStartDelayTime" BO_ 1884 440;
+BA_ "GenMsgCycleTimeFast" BO_ 1884 0;
+BA_ "GenMsgCycleTime" BO_ 1884 1000;
+BA_ "GenMsgDelayTime" BO_ 1884 0;
+BA_ "DiagState" BO_ 1884 0;
+BA_ "DiagRequest" BO_ 1506 0;
+BA_ "Period [ms]" BO_ 1506 1000;
+BA_ "Type" BO_ 1506 3;
+BA_ "DiagResponse" BO_ 1506 0;
+BA_ "NmMessage" BO_ 1506 0;
+BA_ "GenMsgSendType" BO_ 1506 0;
+BA_ "GenMsgTimeoutTime" BO_ 1506 2500;
+BA_ "GenMsgNrOfRepetition" BO_ 1506 3;
+BA_ "GenMsgILSupport" BO_ 1506 1;
+BA_ "GenMsgStartDelayTime" BO_ 1506 310;
+BA_ "GenMsgCycleTimeFast" BO_ 1506 20;
+BA_ "GenMsgCycleTime" BO_ 1506 1000;
+BA_ "GenMsgDelayTime" BO_ 1506 20;
+BA_ "DiagState" BO_ 1506 0;
+BA_ "DiagRequest" BO_ 746 0;
+BA_ "Period [ms]" BO_ 746 100;
+BA_ "Type" BO_ 746 1;
+BA_ "DiagResponse" BO_ 746 0;
+BA_ "NmMessage" BO_ 746 0;
+BA_ "GenMsgSendType" BO_ 746 0;
+BA_ "GenMsgTimeoutTime" BO_ 746 2500;
+BA_ "GenMsgNrOfRepetition" BO_ 746 0;
+BA_ "GenMsgILSupport" BO_ 746 1;
+BA_ "GenMsgStartDelayTime" BO_ 746 10;
+BA_ "GenMsgCycleTimeFast" BO_ 746 0;
+BA_ "GenMsgCycleTime" BO_ 746 100;
+BA_ "GenMsgDelayTime" BO_ 746 0;
+BA_ "DiagState" BO_ 746 0;
+BA_ "DiagRequest" BO_ 1327 0;
+BA_ "Type" BO_ 1327 11;
+BA_ "DiagResponse" BO_ 1327 0;
+BA_ "NmMessage" BO_ 1327 0;
+BA_ "GenMsgSendType" BO_ 1327 8;
+BA_ "GenMsgTimeoutTime" BO_ 1327 0;
+BA_ "GenMsgNrOfRepetition" BO_ 1327 0;
+BA_ "GenMsgILSupport" BO_ 1327 1;
+BA_ "GenMsgCycleTimeFast" BO_ 1327 0;
+BA_ "GenMsgDelayTime" BO_ 1327 0;
+BA_ "DiagState" BO_ 1327 0;
+BA_ "DiagRequest" BO_ 2651930624 0;
+BA_ "Type" BO_ 2651930624 8;
+BA_ "DiagResponse" BO_ 2651930624 0;
+BA_ "NmMessage" BO_ 2651930624 0;
+BA_ "GenMsgSendType" BO_ 2651930624 8;
+BA_ "GenMsgTimeoutTime" BO_ 2651930624 2500;
+BA_ "GenMsgILSupport" BO_ 2651930624 1;
+BA_ "DiagState" BO_ 2651930624 0;
+BA_ "DiagRequest" BO_ 2651930634 0;
+BA_ "Type" BO_ 2651930634 11;
+BA_ "DiagResponse" BO_ 2651930634 0;
+BA_ "NmMessage" BO_ 2651930634 0;
+BA_ "GenMsgSendType" BO_ 2651930634 8;
+BA_ "GenMsgTimeoutTime" BO_ 2651930634 2500;
+BA_ "GenMsgILSupport" BO_ 2651930634 1;
+BA_ "DiagState" BO_ 2651930634 0;
+BA_ "DiagRequest" BO_ 224 0;
+BA_ "Period [ms]" BO_ 224 100;
+BA_ "Type" BO_ 224 3;
+BA_ "DiagResponse" BO_ 224 0;
+BA_ "NmMessage" BO_ 224 0;
+BA_ "GenMsgSendType" BO_ 224 0;
+BA_ "GenMsgILSupport" BO_ 224 1;
+BA_ "GenMsgStartDelayTime" BO_ 224 20;
+BA_ "GenMsgCycleTime" BO_ 224 100;
+BA_ "GenMsgDelayTime" BO_ 224 20;
+BA_ "DiagState" BO_ 224 0;
+BA_ "DiagRequest" BO_ 1522 0;
+BA_ "Period [ms]" BO_ 1522 1000;
+BA_ "Type" BO_ 1522 3;
+BA_ "DiagResponse" BO_ 1522 0;
+BA_ "NmMessage" BO_ 1522 0;
+BA_ "GenMsgSendType" BO_ 1522 0;
+BA_ "GenMsgTimeoutTime" BO_ 1522 2500;
+BA_ "GenMsgNrOfRepetition" BO_ 1522 0;
+BA_ "GenMsgILSupport" BO_ 1522 1;
+BA_ "GenMsgStartDelayTime" BO_ 1522 380;
+BA_ "GenMsgCycleTimeFast" BO_ 1522 0;
+BA_ "GenMsgCycleTime" BO_ 1522 1000;
+BA_ "GenMsgDelayTime" BO_ 1522 20;
+BA_ "DiagState" BO_ 1522 0;
+BA_ "DiagRequest" BO_ 2564554481 0;
+BA_ "Type" BO_ 2564554481 8;
+BA_ "DiagResponse" BO_ 2564554481 0;
+BA_ "NmMessage" BO_ 2564554481 0;
+BA_ "GenMsgSendType" BO_ 2564554481 8;
+BA_ "GenMsgTimeoutTime" BO_ 2564554481 2500;
+BA_ "GenMsgILSupport" BO_ 2564554481 0;
+BA_ "DiagState" BO_ 2564554481 1;
+BA_ "DiagRequest" BO_ 2564462833 1;
+BA_ "Type" BO_ 2564462833 8;
+BA_ "DiagResponse" BO_ 2564462833 0;
+BA_ "NmMessage" BO_ 2564462833 0;
+BA_ "GenMsgSendType" BO_ 2564462833 8;
+BA_ "GenMsgILSupport" BO_ 2564462833 0;
+BA_ "DiagState" BO_ 2564462833 0;
+BA_ "DiagRequest" BO_ 2564485528 0;
+BA_ "Type" BO_ 2564485528 8;
+BA_ "DiagResponse" BO_ 2564485528 1;
+BA_ "NmMessage" BO_ 2564485528 0;
+BA_ "GenMsgSendType" BO_ 2564485528 8;
+BA_ "GenMsgILSupport" BO_ 2564485528 0;
+BA_ "DiagState" BO_ 2564485528 0;
+BA_ "DiagRequest" BO_ 852 0;
+BA_ "Period [ms]" BO_ 852 250;
+BA_ "Type" BO_ 852 3;
+BA_ "DiagResponse" BO_ 852 0;
+BA_ "NmMessage" BO_ 852 0;
+BA_ "GenMsgSendType" BO_ 852 0;
+BA_ "GenMsgILSupport" BO_ 852 1;
+BA_ "GenMsgStartDelayTime" BO_ 852 60;
+BA_ "GenMsgCycleTime" BO_ 852 250;
+BA_ "GenMsgDelayTime" BO_ 852 20;
+BA_ "DiagState" BO_ 852 0;
+BA_ "DiagRequest" BO_ 1270 0;
+BA_ "Type" BO_ 1270 11;
+BA_ "DiagResponse" BO_ 1270 0;
+BA_ "NmMessage" BO_ 1270 0;
+BA_ "GenMsgSendType" BO_ 1270 8;
+BA_ "GenMsgILSupport" BO_ 1270 1;
+BA_ "DiagState" BO_ 1270 0;
+BA_ "DiagRequest" BO_ 1442 0;
+BA_ "Type" BO_ 1442 11;
+BA_ "DiagResponse" BO_ 1442 0;
+BA_ "NmMessage" BO_ 1442 0;
+BA_ "GenMsgSendType" BO_ 1442 8;
+BA_ "GenMsgILSupport" BO_ 1442 1;
+BA_ "DiagState" BO_ 1442 0;
+BA_ "DiagRequest" BO_ 2147588337 1;
+BA_ "Type" BO_ 2147588337 8;
+BA_ "DiagResponse" BO_ 2147588337 0;
+BA_ "NmMessage" BO_ 2147588337 0;
+BA_ "GenMsgSendType" BO_ 2147588337 8;
+BA_ "GenMsgILSupport" BO_ 2147588337 0;
+BA_ "DiagState" BO_ 2147588337 0;
+BA_ "DiagRequest" BO_ 1468 0;
+BA_ "Period [ms]" BO_ 1468 1000;
+BA_ "Type" BO_ 1468 3;
+BA_ "DiagResponse" BO_ 1468 0;
+BA_ "NmMessage" BO_ 1468 0;
+BA_ "GenMsgSendType" BO_ 1468 0;
+BA_ "GenMsgILSupport" BO_ 1468 1;
+BA_ "GenMsgStartDelayTime" BO_ 1468 70;
+BA_ "GenMsgCycleTime" BO_ 1468 1000;
+BA_ "GenMsgDelayTime" BO_ 1468 50;
+BA_ "DiagState" BO_ 1468 0;
+BA_ "DiagRequest" BO_ 1486 0;
+BA_ "Period [ms]" BO_ 1486 1000;
+BA_ "Type" BO_ 1486 3;
+BA_ "DiagResponse" BO_ 1486 0;
+BA_ "NmMessage" BO_ 1486 0;
+BA_ "GenMsgSendType" BO_ 1486 0;
+BA_ "GenMsgILSupport" BO_ 1486 1;
+BA_ "GenMsgStartDelayTime" BO_ 1486 400;
+BA_ "GenMsgCycleTime" BO_ 1486 1000;
+BA_ "GenMsgDelayTime" BO_ 1486 50;
+BA_ "DiagState" BO_ 1486 0;
+BA_ "DiagRequest" BO_ 1294 0;
+BA_ "Period [ms]" BO_ 1294 1000;
+BA_ "Type" BO_ 1294 3;
+BA_ "DiagResponse" BO_ 1294 0;
+BA_ "NmMessage" BO_ 1294 0;
+BA_ "GenMsgSendType" BO_ 1294 0;
+BA_ "GenMsgILSupport" BO_ 1294 1;
+BA_ "GenMsgStartDelayTime" BO_ 1294 40;
+BA_ "GenMsgCycleTime" BO_ 1294 1000;
+BA_ "GenMsgDelayTime" BO_ 1294 50;
+BA_ "DiagState" BO_ 1294 0;
+BA_ "DiagRequest" BO_ 1485 0;
+BA_ "Period [ms]" BO_ 1485 1000;
+BA_ "Type" BO_ 1485 3;
+BA_ "DiagResponse" BO_ 1485 0;
+BA_ "NmMessage" BO_ 1485 0;
+BA_ "GenMsgSendType" BO_ 1485 0;
+BA_ "GenMsgILSupport" BO_ 1485 1;
+BA_ "GenMsgStartDelayTime" BO_ 1485 380;
+BA_ "GenMsgCycleTime" BO_ 1485 1000;
+BA_ "GenMsgDelayTime" BO_ 1485 50;
+BA_ "DiagState" BO_ 1485 0;
+BA_ "DiagRequest" BO_ 2654208000 0;
+BA_ "Period [ms]" BO_ 2654208000 1000;
+BA_ "Type" BO_ 2654208000 3;
+BA_ "DiagResponse" BO_ 2654208000 0;
+BA_ "NmMessage" BO_ 2654208000 1;
+BA_ "GenMsgSendType" BO_ 2654208000 0;
+BA_ "GenMsgTimeoutTime" BO_ 2654208000 2500;
+BA_ "GenMsgNrOfRepetition" BO_ 2654208000 0;
+BA_ "GenMsgILSupport" BO_ 2654208000 0;
+BA_ "GenMsgCycleTimeFast" BO_ 2654208000 0;
+BA_ "GenMsgCycleTime" BO_ 2654208000 1000;
+BA_ "GenMsgDelayTime" BO_ 2654208000 0;
+BA_ "DiagState" BO_ 2654208000 0;
+BA_ "DiagRequest" BO_ 2654208010 0;
+BA_ "Period [ms]" BO_ 2654208010 0;
+BA_ "Type" BO_ 2654208010 11;
+BA_ "DiagResponse" BO_ 2654208010 0;
+BA_ "NmMessage" BO_ 2654208010 1;
+BA_ "GenMsgSendType" BO_ 2654208010 8;
+BA_ "GenMsgTimeoutTime" BO_ 2654208010 2500;
+BA_ "GenMsgNrOfRepetition" BO_ 2654208010 0;
+BA_ "GenMsgILSupport" BO_ 2654208010 0;
+BA_ "GenMsgCycleTimeFast" BO_ 2654208010 0;
+BA_ "GenMsgCycleTime" BO_ 2654208010 0;
+BA_ "GenMsgDelayTime" BO_ 2654208010 500;
+BA_ "DiagState" BO_ 2654208010 0;
+BA_ "DiagRequest" BO_ 2654208003 0;
+BA_ "Period [ms]" BO_ 2654208003 0;
+BA_ "Type" BO_ 2654208003 11;
+BA_ "DiagResponse" BO_ 2654208003 0;
+BA_ "NmMessage" BO_ 2654208003 1;
+BA_ "GenMsgSendType" BO_ 2654208003 8;
+BA_ "GenMsgTimeoutTime" BO_ 2654208003 2500;
+BA_ "GenMsgNrOfRepetition" BO_ 2654208003 0;
+BA_ "GenMsgILSupport" BO_ 2654208003 0;
+BA_ "GenMsgCycleTimeFast" BO_ 2654208003 0;
+BA_ "GenMsgCycleTime" BO_ 2654208003 0;
+BA_ "GenMsgDelayTime" BO_ 2654208003 500;
+BA_ "DiagState" BO_ 2654208003 0;
+BA_ "DiagRequest" BO_ 2654208005 0;
+BA_ "Period [ms]" BO_ 2654208005 0;
+BA_ "Type" BO_ 2654208005 11;
+BA_ "DiagResponse" BO_ 2654208005 0;
+BA_ "NmMessage" BO_ 2654208005 1;
+BA_ "GenMsgSendType" BO_ 2654208005 8;
+BA_ "GenMsgTimeoutTime" BO_ 2654208005 2500;
+BA_ "GenMsgNrOfRepetition" BO_ 2654208005 0;
+BA_ "GenMsgILSupport" BO_ 2654208005 0;
+BA_ "GenMsgCycleTimeFast" BO_ 2654208005 0;
+BA_ "GenMsgCycleTime" BO_ 2654208005 0;
+BA_ "GenMsgDelayTime" BO_ 2654208005 500;
+BA_ "DiagState" BO_ 2654208005 0;
+BA_ "DiagRequest" BO_ 2654208035 0;
+BA_ "Period [ms]" BO_ 2654208035 0;
+BA_ "Type" BO_ 2654208035 11;
+BA_ "DiagResponse" BO_ 2654208035 0;
+BA_ "NmMessage" BO_ 2654208035 1;
+BA_ "GenMsgSendType" BO_ 2654208035 8;
+BA_ "GenMsgTimeoutTime" BO_ 2654208035 2500;
+BA_ "GenMsgNrOfRepetition" BO_ 2654208035 0;
+BA_ "GenMsgILSupport" BO_ 2654208035 0;
+BA_ "GenMsgCycleTimeFast" BO_ 2654208035 0;
+BA_ "GenMsgCycleTime" BO_ 2654208035 0;
+BA_ "GenMsgDelayTime" BO_ 2654208035 500;
+BA_ "DiagState" BO_ 2654208035 0;
+BA_ "DiagRequest" BO_ 950 0;
+BA_ "Type" BO_ 950 11;
+BA_ "DiagResponse" BO_ 950 0;
+BA_ "NmMessage" BO_ 950 0;
+BA_ "GenMsgSendType" BO_ 950 8;
+BA_ "GenMsgILSupport" BO_ 950 1;
+BA_ "DiagState" BO_ 950 0;
+BA_ "DiagRequest" BO_ 148 0;
+BA_ "Type" BO_ 148 7;
+BA_ "DiagResponse" BO_ 148 0;
+BA_ "NmMessage" BO_ 148 0;
+BA_ "GenMsgTimeoutTime" BO_ 148 2500;
+BA_ "GenMsgILSupport" BO_ 148 1;
+BA_ "GenMsgDelayTime" BO_ 148 20;
+BA_ "DiagState" BO_ 148 0;
+BA_ "DiagRequest" BO_ 150 0;
+BA_ "Type" BO_ 150 11;
+BA_ "DiagResponse" BO_ 150 0;
+BA_ "NmMessage" BO_ 150 0;
+BA_ "GenMsgSendType" BO_ 150 8;
+BA_ "GenMsgTimeoutTime" BO_ 150 2500;
+BA_ "GenMsgILSupport" BO_ 150 1;
+BA_ "DiagState" BO_ 150 0;
+BA_ "DiagRequest" BO_ 196 0;
+BA_ "Type" BO_ 196 8;
+BA_ "DiagResponse" BO_ 196 0;
+BA_ "NmMessage" BO_ 196 0;
+BA_ "GenMsgSendType" BO_ 196 8;
+BA_ "GenMsgTimeoutTime" BO_ 196 0;
+BA_ "GenMsgNrOfRepetition" BO_ 196 5;
+BA_ "GenMsgILSupport" BO_ 196 1;
+BA_ "GenMsgCycleTimeFast" BO_ 196 500;
+BA_ "GenMsgDelayTime" BO_ 196 100;
+BA_ "DiagState" BO_ 196 0;
+BA_ "DiagRequest" BO_ 1890 0;
+BA_ "Period [ms]" BO_ 1890 1000;
+BA_ "Type" BO_ 1890 1;
+BA_ "DiagResponse" BO_ 1890 0;
+BA_ "NmMessage" BO_ 1890 0;
+BA_ "GenMsgSendType" BO_ 1890 0;
+BA_ "GenMsgILSupport" BO_ 1890 1;
+BA_ "GenMsgStartDelayTime" BO_ 1890 650;
+BA_ "GenMsgCycleTime" BO_ 1890 1000;
+BA_ "DiagState" BO_ 1890 0;
+BA_ "DiagRequest" BO_ 854 0;
+BA_ "Period [ms]" BO_ 854 250;
+BA_ "Type" BO_ 854 3;
+BA_ "DiagResponse" BO_ 854 0;
+BA_ "NmMessage" BO_ 854 0;
+BA_ "GenMsgSendType" BO_ 854 0;
+BA_ "GenMsgTimeoutTime" BO_ 854 0;
+BA_ "GenMsgILSupport" BO_ 854 1;
+BA_ "GenMsgStartDelayTime" BO_ 854 190;
+BA_ "GenMsgCycleTime" BO_ 854 250;
+BA_ "GenMsgDelayTime" BO_ 854 20;
+BA_ "DiagState" BO_ 854 0;
+BA_ "DiagRequest" BO_ 1132 0;
+BA_ "Period [ms]" BO_ 1132 500;
+BA_ "Type" BO_ 1132 3;
+BA_ "DiagResponse" BO_ 1132 0;
+BA_ "NmMessage" BO_ 1132 0;
+BA_ "GenMsgSendType" BO_ 1132 0;
+BA_ "GenMsgILSupport" BO_ 1132 1;
+BA_ "GenMsgStartDelayTime" BO_ 1132 250;
+BA_ "GenMsgCycleTime" BO_ 1132 500;
+BA_ "GenMsgDelayTime" BO_ 1132 20;
+BA_ "DiagState" BO_ 1132 0;
+BA_ "DiagRequest" BO_ 994 0;
+BA_ "Period [ms]" BO_ 994 100;
+BA_ "Type" BO_ 994 1;
+BA_ "DiagResponse" BO_ 994 0;
+BA_ "NmMessage" BO_ 994 0;
+BA_ "GenMsgSendType" BO_ 994 0;
+BA_ "GenMsgTimeoutTime" BO_ 994 2500;
+BA_ "GenMsgILSupport" BO_ 994 1;
+BA_ "GenMsgStartDelayTime" BO_ 994 50;
+BA_ "GenMsgCycleTime" BO_ 994 100;
+BA_ "DiagState" BO_ 994 0;
+BA_ "DiagRequest" BO_ 996 0;
+BA_ "Period [ms]" BO_ 996 100;
+BA_ "Type" BO_ 996 1;
+BA_ "DiagResponse" BO_ 996 0;
+BA_ "NmMessage" BO_ 996 0;
+BA_ "GenMsgSendType" BO_ 996 0;
+BA_ "GenMsgILSupport" BO_ 996 1;
+BA_ "GenMsgStartDelayTime" BO_ 996 70;
+BA_ "GenMsgCycleTime" BO_ 996 100;
+BA_ "DiagState" BO_ 996 0;
+BA_ "DiagRequest" BO_ 998 0;
+BA_ "Period [ms]" BO_ 998 100;
+BA_ "Type" BO_ 998 1;
+BA_ "DiagResponse" BO_ 998 0;
+BA_ "NmMessage" BO_ 998 0;
+BA_ "GenMsgSendType" BO_ 998 0;
+BA_ "GenMsgTimeoutTime" BO_ 998 0;
+BA_ "GenMsgNrOfRepetition" BO_ 998 0;
+BA_ "GenMsgILSupport" BO_ 998 1;
+BA_ "GenMsgStartDelayTime" BO_ 998 90;
+BA_ "GenMsgCycleTimeFast" BO_ 998 0;
+BA_ "GenMsgCycleTime" BO_ 998 100;
+BA_ "GenMsgDelayTime" BO_ 998 0;
+BA_ "DiagState" BO_ 998 0;
+BA_ "DiagRequest" BO_ 1426 0;
+BA_ "Period [ms]" BO_ 1426 1000;
+BA_ "Type" BO_ 1426 3;
+BA_ "DiagResponse" BO_ 1426 0;
+BA_ "NmMessage" BO_ 1426 0;
+BA_ "GenMsgSendType" BO_ 1426 0;
+BA_ "GenMsgTimeoutTime" BO_ 1426 2500;
+BA_ "GenMsgNrOfRepetition" BO_ 1426 0;
+BA_ "GenMsgILSupport" BO_ 1426 1;
+BA_ "GenMsgStartDelayTime" BO_ 1426 60;
+BA_ "GenMsgCycleTimeFast" BO_ 1426 0;
+BA_ "GenMsgCycleTime" BO_ 1426 1000;
+BA_ "GenMsgDelayTime" BO_ 1426 20;
+BA_ "DiagState" BO_ 1426 0;
+BA_ "DiagRequest" BO_ 1130 0;
+BA_ "Period [ms]" BO_ 1130 500;
+BA_ "Type" BO_ 1130 3;
+BA_ "DiagResponse" BO_ 1130 0;
+BA_ "NmMessage" BO_ 1130 0;
+BA_ "GenMsgSendType" BO_ 1130 0;
+BA_ "GenMsgILSupport" BO_ 1130 1;
+BA_ "GenMsgStartDelayTime" BO_ 1130 250;
+BA_ "GenMsgCycleTime" BO_ 1130 500;
+BA_ "GenMsgDelayTime" BO_ 1130 20;
+BA_ "DiagState" BO_ 1130 0;
+BA_ "DiagRequest" BO_ 1462 0;
+BA_ "Period [ms]" BO_ 1462 1000;
+BA_ "Type" BO_ 1462 3;
+BA_ "DiagResponse" BO_ 1462 0;
+BA_ "NmMessage" BO_ 1462 0;
+BA_ "GenMsgSendType" BO_ 1462 0;
+BA_ "GenMsgILSupport" BO_ 1462 1;
+BA_ "GenMsgStartDelayTime" BO_ 1462 190;
+BA_ "GenMsgCycleTime" BO_ 1462 1000;
+BA_ "GenMsgDelayTime" BO_ 1462 20;
+BA_ "DiagState" BO_ 1462 0;
+BA_ "DiagRequest" BO_ 1268 0;
+BA_ "Type" BO_ 1268 11;
+BA_ "DiagResponse" BO_ 1268 0;
+BA_ "NmMessage" BO_ 1268 0;
+BA_ "GenMsgSendType" BO_ 1268 8;
+BA_ "GenMsgILSupport" BO_ 1268 1;
+BA_ "GenMsgDelayTime" BO_ 1268 50;
+BA_ "DiagState" BO_ 1268 0;
+BA_ "DiagRequest" BO_ 1458 0;
+BA_ "Period [ms]" BO_ 1458 1000;
+BA_ "Type" BO_ 1458 3;
+BA_ "DiagResponse" BO_ 1458 0;
+BA_ "NmMessage" BO_ 1458 0;
+BA_ "GenMsgSendType" BO_ 1458 0;
+BA_ "GenMsgTimeoutTime" BO_ 1458 2500;
+BA_ "GenMsgILSupport" BO_ 1458 1;
+BA_ "GenMsgStartDelayTime" BO_ 1458 120;
+BA_ "GenMsgCycleTime" BO_ 1458 1000;
+BA_ "GenMsgDelayTime" BO_ 1458 20;
+BA_ "DiagState" BO_ 1458 0;
+BA_ "DiagRequest" BO_ 1470 0;
+BA_ "Period [ms]" BO_ 1470 1000;
+BA_ "Type" BO_ 1470 3;
+BA_ "DiagResponse" BO_ 1470 0;
+BA_ "NmMessage" BO_ 1470 0;
+BA_ "GenMsgSendType" BO_ 1470 0;
+BA_ "GenMsgILSupport" BO_ 1470 1;
+BA_ "GenMsgStartDelayTime" BO_ 1470 250;
+BA_ "GenMsgCycleTime" BO_ 1470 1000;
+BA_ "GenMsgDelayTime" BO_ 1470 50;
+BA_ "DiagState" BO_ 1470 0;
+BA_ "DiagRequest" BO_ 750 0;
+BA_ "Type" BO_ 750 7;
+BA_ "DiagResponse" BO_ 750 0;
+BA_ "NmMessage" BO_ 750 0;
+BA_ "GenMsgTimeoutTime" BO_ 750 2500;
+BA_ "GenMsgILSupport" BO_ 750 1;
+BA_ "GenMsgDelayTime" BO_ 750 20;
+BA_ "DiagState" BO_ 750 0;
+BA_ "DiagRequest" BO_ 1892 0;
+BA_ "Period [ms]" BO_ 1892 1000;
+BA_ "Type" BO_ 1892 1;
+BA_ "DiagResponse" BO_ 1892 0;
+BA_ "NmMessage" BO_ 1892 0;
+BA_ "GenMsgSendType" BO_ 1892 0;
+BA_ "GenMsgILSupport" BO_ 1892 1;
+BA_ "GenMsgStartDelayTime" BO_ 1892 750;
+BA_ "GenMsgCycleTime" BO_ 1892 1000;
+BA_ "DiagState" BO_ 1892 0;
+BA_ "DiagRequest" BO_ 1472 0;
+BA_ "Period [ms]" BO_ 1472 1000;
+BA_ "Type" BO_ 1472 3;
+BA_ "DiagResponse" BO_ 1472 0;
+BA_ "NmMessage" BO_ 1472 0;
+BA_ "GenMsgSendType" BO_ 1472 0;
+BA_ "GenMsgILSupport" BO_ 1472 1;
+BA_ "GenMsgStartDelayTime" BO_ 1472 220;
+BA_ "GenMsgCycleTime" BO_ 1472 1000;
+BA_ "GenMsgDelayTime" BO_ 1472 20;
+BA_ "DiagState" BO_ 1472 0;
+BA_ "DiagRequest" BO_ 1888 0;
+BA_ "Period [ms]" BO_ 1888 1000;
+BA_ "Type" BO_ 1888 1;
+BA_ "DiagResponse" BO_ 1888 0;
+BA_ "NmMessage" BO_ 1888 0;
+BA_ "GenMsgSendType" BO_ 1888 0;
+BA_ "GenMsgILSupport" BO_ 1888 1;
+BA_ "GenMsgStartDelayTime" BO_ 1888 500;
+BA_ "GenMsgCycleTime" BO_ 1888 1000;
+BA_ "DiagState" BO_ 1888 0;
+BA_ "DiagRequest" BO_ 1476 0;
+BA_ "Period [ms]" BO_ 1476 1000;
+BA_ "Type" BO_ 1476 3;
+BA_ "DiagResponse" BO_ 1476 0;
+BA_ "NmMessage" BO_ 1476 0;
+BA_ "GenMsgSendType" BO_ 1476 0;
+BA_ "GenMsgILSupport" BO_ 1476 1;
+BA_ "GenMsgStartDelayTime" BO_ 1476 360;
+BA_ "GenMsgCycleTime" BO_ 1476 1000;
+BA_ "GenMsgDelayTime" BO_ 1476 20;
+BA_ "DiagState" BO_ 1476 0;
+BA_ "DiagRequest" BO_ 992 0;
+BA_ "Period [ms]" BO_ 992 100;
+BA_ "Type" BO_ 992 1;
+BA_ "DiagResponse" BO_ 992 0;
+BA_ "NmMessage" BO_ 992 0;
+BA_ "GenMsgSendType" BO_ 992 0;
+BA_ "GenMsgILSupport" BO_ 992 1;
+BA_ "GenMsgStartDelayTime" BO_ 992 30;
+BA_ "GenMsgCycleTime" BO_ 992 100;
+BA_ "DiagState" BO_ 992 0;
+BA_ "Event trans." SG_ 1985 VehicleArchitectureInfo 0;
+BA_ "GenSigStartValue" SG_ 1985 VehicleArchitectureInfo 0;
+BA_ "GenSigInactiveValue" SG_ 1985 VehicleArchitectureInfo 0;
+BA_ "GenSigSendType" SG_ 1985 VehicleArchitectureInfo 2;
+BA_ "Accuracy" SG_ 1884 IgnitionOnCounter "-";
+BA_ "Event trans." SG_ 1884 IgnitionOnCounter 1;
+BA_ "GenSigStartValue" SG_ 1884 IgnitionOnCounter 0;
+BA_ "GenSigInactiveValue" SG_ 1884 IgnitionOnCounter 0;
+BA_ "GenSigSendType" SG_ 1884 IgnitionOnCounter 7;
+BA_ "Accuracy" SG_ 1506 LockUnlockVehicleSts "-";
+BA_ "Event trans." SG_ 1506 LockUnlockVehicleSts 0;
+BA_ "GenSigStartValue" SG_ 1506 LockUnlockVehicleSts 0;
+BA_ "GenSigInactiveValue" SG_ 1506 LockUnlockVehicleSts 0;
+BA_ "GenSigSendType" SG_ 1506 LockUnlockVehicleSts 4;
+BA_ "Event trans." SG_ 746 ParkingLightsSts 1;
+BA_ "GenSigStartValue" SG_ 746 ParkingLightsSts 0;
+BA_ "GenSigInactiveValue" SG_ 746 ParkingLightsSts 0;
+BA_ "GenSigSendType" SG_ 746 ParkingLightsSts 7;
+BA_ "Accuracy" SG_ 1327 BSG_Power "-";
+BA_ "Event trans." SG_ 1327 BSG_Power 1;
+BA_ "GenSigStartValue" SG_ 1327 BSG_Power 0;
+BA_ "GenSigInactiveValue" SG_ 1327 BSG_Power 0;
+BA_ "GenSigSendType" SG_ 1327 BSG_Power 7;
+BA_ "Event trans." SG_ 1327 BSG_States 1;
+BA_ "GenSigStartValue" SG_ 1327 BSG_States 0;
+BA_ "GenSigInactiveValue" SG_ 1327 BSG_States 0;
+BA_ "GenSigSendType" SG_ 1327 BSG_States 7;
+BA_ "Accuracy" SG_ 1327 SOC_Li "-";
+BA_ "Event trans." SG_ 1327 SOC_Li 1;
+BA_ "GenSigStartValue" SG_ 1327 SOC_Li 0;
+BA_ "GenSigInactiveValue" SG_ 1327 SOC_Li 0;
+BA_ "GenSigSendType" SG_ 1327 SOC_Li 7;
+BA_ "Event trans." SG_ 2651930624 Digit_01 0;
+BA_ "GenSigStartValue" SG_ 2651930624 Digit_01 0;
+BA_ "GenSigInactiveValue" SG_ 2651930624 Digit_01 0;
+BA_ "GenSigSendType" SG_ 2651930624 Digit_01 1;
+BA_ "Event trans." SG_ 2651930624 Digit_02 1;
+BA_ "GenSigStartValue" SG_ 2651930624 Digit_02 0;
+BA_ "GenSigInactiveValue" SG_ 2651930624 Digit_02 0;
+BA_ "GenSigSendType" SG_ 2651930624 Digit_02 7;
+BA_ "Event trans." SG_ 2651930624 Digit_03 1;
+BA_ "GenSigStartValue" SG_ 2651930624 Digit_03 0;
+BA_ "GenSigInactiveValue" SG_ 2651930624 Digit_03 0;
+BA_ "GenSigSendType" SG_ 2651930624 Digit_03 7;
+BA_ "Event trans." SG_ 2651930624 Digit_04 1;
+BA_ "GenSigStartValue" SG_ 2651930624 Digit_04 0;
+BA_ "GenSigInactiveValue" SG_ 2651930624 Digit_04 0;
+BA_ "GenSigSendType" SG_ 2651930624 Digit_04 7;
+BA_ "Event trans." SG_ 2651930624 Digit_05 1;
+BA_ "GenSigStartValue" SG_ 2651930624 Digit_05 0;
+BA_ "GenSigInactiveValue" SG_ 2651930624 Digit_05 0;
+BA_ "GenSigSendType" SG_ 2651930624 Digit_05 7;
+BA_ "Event trans." SG_ 2651930624 Digit_06 1;
+BA_ "GenSigStartValue" SG_ 2651930624 Digit_06 0;
+BA_ "GenSigInactiveValue" SG_ 2651930624 Digit_06 0;
+BA_ "GenSigSendType" SG_ 2651930624 Digit_06 7;
+BA_ "Event trans." SG_ 2651930624 Digit_07 1;
+BA_ "GenSigStartValue" SG_ 2651930624 Digit_07 0;
+BA_ "GenSigInactiveValue" SG_ 2651930624 Digit_07 0;
+BA_ "GenSigSendType" SG_ 2651930624 Digit_07 7;
+BA_ "Event trans." SG_ 2651930624 Digit_08 1;
+BA_ "GenSigStartValue" SG_ 2651930624 Digit_08 0;
+BA_ "GenSigInactiveValue" SG_ 2651930624 Digit_08 0;
+BA_ "GenSigSendType" SG_ 2651930624 Digit_08 7;
+BA_ "Event trans." SG_ 2651930624 Digit_09 1;
+BA_ "GenSigStartValue" SG_ 2651930624 Digit_09 0;
+BA_ "GenSigInactiveValue" SG_ 2651930624 Digit_09 0;
+BA_ "GenSigSendType" SG_ 2651930624 Digit_09 7;
+BA_ "Event trans." SG_ 2651930624 Digit_10 1;
+BA_ "GenSigStartValue" SG_ 2651930624 Digit_10 0;
+BA_ "GenSigInactiveValue" SG_ 2651930624 Digit_10 0;
+BA_ "GenSigSendType" SG_ 2651930624 Digit_10 7;
+BA_ "Event trans." SG_ 2651930624 Digit_11 1;
+BA_ "GenSigStartValue" SG_ 2651930624 Digit_11 0;
+BA_ "GenSigInactiveValue" SG_ 2651930624 Digit_11 0;
+BA_ "GenSigSendType" SG_ 2651930624 Digit_11 7;
+BA_ "Accuracy" SG_ 2651930634 Digit_01_CLM "-";
+BA_ "Event trans." SG_ 2651930634 Digit_01_CLM 0;
+BA_ "GenSigStartValue" SG_ 2651930634 Digit_01_CLM 0;
+BA_ "GenSigInactiveValue" SG_ 2651930634 Digit_01_CLM 0;
+BA_ "GenSigSendType" SG_ 2651930634 Digit_01_CLM 1;
+BA_ "Accuracy" SG_ 2651930634 Digit_02_CLM "-";
+BA_ "Event trans." SG_ 2651930634 Digit_02_CLM 1;
+BA_ "GenSigStartValue" SG_ 2651930634 Digit_02_CLM 0;
+BA_ "GenSigInactiveValue" SG_ 2651930634 Digit_02_CLM 0;
+BA_ "GenSigSendType" SG_ 2651930634 Digit_02_CLM 7;
+BA_ "Accuracy" SG_ 2651930634 Digit_03_CLM "-";
+BA_ "Event trans." SG_ 2651930634 Digit_03_CLM 1;
+BA_ "GenSigStartValue" SG_ 2651930634 Digit_03_CLM 0;
+BA_ "GenSigInactiveValue" SG_ 2651930634 Digit_03_CLM 0;
+BA_ "GenSigSendType" SG_ 2651930634 Digit_03_CLM 7;
+BA_ "Accuracy" SG_ 2651930634 Digit_04_CLM "-";
+BA_ "Event trans." SG_ 2651930634 Digit_04_CLM 1;
+BA_ "GenSigStartValue" SG_ 2651930634 Digit_04_CLM 0;
+BA_ "GenSigInactiveValue" SG_ 2651930634 Digit_04_CLM 0;
+BA_ "GenSigSendType" SG_ 2651930634 Digit_04_CLM 7;
+BA_ "Accuracy" SG_ 2651930634 Digit_05_CLM "-";
+BA_ "Event trans." SG_ 2651930634 Digit_05_CLM 1;
+BA_ "GenSigStartValue" SG_ 2651930634 Digit_05_CLM 0;
+BA_ "GenSigInactiveValue" SG_ 2651930634 Digit_05_CLM 0;
+BA_ "GenSigSendType" SG_ 2651930634 Digit_05_CLM 7;
+BA_ "Accuracy" SG_ 2651930634 Digit_06_CLM "-";
+BA_ "Event trans." SG_ 2651930634 Digit_06_CLM 1;
+BA_ "GenSigStartValue" SG_ 2651930634 Digit_06_CLM 0;
+BA_ "GenSigInactiveValue" SG_ 2651930634 Digit_06_CLM 0;
+BA_ "GenSigSendType" SG_ 2651930634 Digit_06_CLM 7;
+BA_ "Accuracy" SG_ 2651930634 Digit_07_CLM "-";
+BA_ "Event trans." SG_ 2651930634 Digit_07_CLM 1;
+BA_ "GenSigStartValue" SG_ 2651930634 Digit_07_CLM 0;
+BA_ "GenSigInactiveValue" SG_ 2651930634 Digit_07_CLM 0;
+BA_ "GenSigSendType" SG_ 2651930634 Digit_07_CLM 7;
+BA_ "Accuracy" SG_ 2651930634 Digit_08_CLM "-";
+BA_ "Event trans." SG_ 2651930634 Digit_08_CLM 1;
+BA_ "GenSigStartValue" SG_ 2651930634 Digit_08_CLM 0;
+BA_ "GenSigInactiveValue" SG_ 2651930634 Digit_08_CLM 0;
+BA_ "GenSigSendType" SG_ 2651930634 Digit_08_CLM 7;
+BA_ "Accuracy" SG_ 2651930634 Digit_09_CLM "-";
+BA_ "Event trans." SG_ 2651930634 Digit_09_CLM 1;
+BA_ "GenSigStartValue" SG_ 2651930634 Digit_09_CLM 0;
+BA_ "GenSigInactiveValue" SG_ 2651930634 Digit_09_CLM 0;
+BA_ "GenSigSendType" SG_ 2651930634 Digit_09_CLM 7;
+BA_ "Accuracy" SG_ 2651930634 Digit_10_CLM "-";
+BA_ "Event trans." SG_ 2651930634 Digit_10_CLM 1;
+BA_ "GenSigStartValue" SG_ 2651930634 Digit_10_CLM 0;
+BA_ "GenSigInactiveValue" SG_ 2651930634 Digit_10_CLM 0;
+BA_ "GenSigSendType" SG_ 2651930634 Digit_10_CLM 7;
+BA_ "Accuracy" SG_ 2651930634 Digit_11_CLM "-";
+BA_ "Event trans." SG_ 2651930634 Digit_11_CLM 1;
+BA_ "GenSigStartValue" SG_ 2651930634 Digit_11_CLM 0;
+BA_ "GenSigInactiveValue" SG_ 2651930634 Digit_11_CLM 0;
+BA_ "GenSigSendType" SG_ 2651930634 Digit_11_CLM 7;
+BA_ "Event trans." SG_ 224 DisplayedSpeedSign 0;
+BA_ "GenSigStartValue" SG_ 224 DisplayedSpeedSign 0;
+BA_ "GenSigInactiveValue" SG_ 224 DisplayedSpeedSign 0;
+BA_ "GenSigSendType" SG_ 224 DisplayedSpeedSign 3;
+BA_ "Event trans." SG_ 1522 SLI_CS_CONFIDENCE_LEVEL 0;
+BA_ "GenSigStartValue" SG_ 1522 SLI_CS_CONFIDENCE_LEVEL 127;
+BA_ "GenSigInactiveValue" SG_ 1522 SLI_CS_CONFIDENCE_LEVEL 0;
+BA_ "GenSigSendType" SG_ 1522 SLI_CS_CONFIDENCE_LEVEL 3;
+BA_ "Event trans." SG_ 1522 SLI_CS_COUNTRY_CODE 0;
+BA_ "GenSigStartValue" SG_ 1522 SLI_CS_COUNTRY_CODE 1023;
+BA_ "GenSigInactiveValue" SG_ 1522 SLI_CS_COUNTRY_CODE 0;
+BA_ "GenSigSendType" SG_ 1522 SLI_CS_COUNTRY_CODE 3;
+BA_ "Event trans." SG_ 1522 SLI_CS_ROAD_TYPE 0;
+BA_ "GenSigStartValue" SG_ 1522 SLI_CS_ROAD_TYPE 15;
+BA_ "GenSigInactiveValue" SG_ 1522 SLI_CS_ROAD_TYPE 0;
+BA_ "GenSigSendType" SG_ 1522 SLI_CS_ROAD_TYPE 3;
+BA_ "Event trans." SG_ 1522 SLI_CS_SPEED_LIMIT 0;
+BA_ "GenSigStartValue" SG_ 1522 SLI_CS_SPEED_LIMIT 255;
+BA_ "GenSigInactiveValue" SG_ 1522 SLI_CS_SPEED_LIMIT 0;
+BA_ "GenSigSendType" SG_ 1522 SLI_CS_SPEED_LIMIT 3;
+BA_ "Event trans." SG_ 2564554481 N_PDU 1;
+BA_ "GenSigStartValue" SG_ 2564554481 N_PDU 0;
+BA_ "GenSigInactiveValue" SG_ 2564554481 N_PDU 0;
+BA_ "GenSigSendType" SG_ 2564554481 N_PDU 7;
+BA_ "Event trans." SG_ 2564462833 N_PDU 1;
+BA_ "GenSigStartValue" SG_ 2564462833 N_PDU 0;
+BA_ "GenSigInactiveValue" SG_ 2564462833 N_PDU 0;
+BA_ "GenSigSendType" SG_ 2564462833 N_PDU 7;
+BA_ "Event trans." SG_ 2564485528 N_PDU 1;
+BA_ "GenSigStartValue" SG_ 2564485528 N_PDU 0;
+BA_ "GenSigInactiveValue" SG_ 2564485528 N_PDU 0;
+BA_ "GenSigSendType" SG_ 2564485528 N_PDU 7;
+BA_ "Accuracy" SG_ 852 AHBFeature "-";
+BA_ "Event trans." SG_ 852 AHBFeature 0;
+BA_ "GenSigStartValue" SG_ 852 AHBFeature 0;
+BA_ "GenSigInactiveValue" SG_ 852 AHBFeature 0;
+BA_ "GenSigSendType" SG_ 852 AHBFeature 3;
+BA_ "Accuracy" SG_ 852 AlertLightsON "-";
+BA_ "Event trans." SG_ 852 AlertLightsON 0;
+BA_ "GenSigStartValue" SG_ 852 AlertLightsON 0;
+BA_ "GenSigInactiveValue" SG_ 852 AlertLightsON 0;
+BA_ "GenSigSendType" SG_ 852 AlertLightsON 3;
+BA_ "Accuracy" SG_ 852 DRLFault "-";
+BA_ "Event trans." SG_ 852 DRLFault 1;
+BA_ "GenSigStartValue" SG_ 852 DRLFault 0;
+BA_ "GenSigInactiveValue" SG_ 852 DRLFault 0;
+BA_ "GenSigSendType" SG_ 852 DRLFault 7;
+BA_ "Accuracy" SG_ 852 FollowMeHomeReqSts "-";
+BA_ "Event trans." SG_ 852 FollowMeHomeReqSts 0;
+BA_ "GenSigStartValue" SG_ 852 FollowMeHomeReqSts 0;
+BA_ "GenSigInactiveValue" SG_ 852 FollowMeHomeReqSts 0;
+BA_ "GenSigSendType" SG_ 852 FollowMeHomeReqSts 3;
+BA_ "Accuracy" SG_ 852 FrontFogLightSts "-";
+BA_ "Event trans." SG_ 852 FrontFogLightSts 0;
+BA_ "GenSigStartValue" SG_ 852 FrontFogLightSts 0;
+BA_ "GenSigInactiveValue" SG_ 852 FrontFogLightSts 0;
+BA_ "GenSigSendType" SG_ 852 FrontFogLightSts 3;
+BA_ "Accuracy" SG_ 852 HighBeamSts "-";
+BA_ "Event trans." SG_ 852 HighBeamSts 0;
+BA_ "GenSigStartValue" SG_ 852 HighBeamSts 0;
+BA_ "GenSigInactiveValue" SG_ 852 HighBeamSts 0;
+BA_ "GenSigSendType" SG_ 852 HighBeamSts 3;
+BA_ "Accuracy" SG_ 852 L_TurnLightActivationSts "-";
+BA_ "Event trans." SG_ 852 L_TurnLightActivationSts 0;
+BA_ "GenSigStartValue" SG_ 852 L_TurnLightActivationSts 0;
+BA_ "GenSigInactiveValue" SG_ 852 L_TurnLightActivationSts 0;
+BA_ "GenSigSendType" SG_ 852 L_TurnLightActivationSts 3;
+BA_ "Accuracy" SG_ 852 LHParkingLightSts "-";
+BA_ "Event trans." SG_ 852 LHParkingLightSts 0;
+BA_ "GenSigStartValue" SG_ 852 LHParkingLightSts 0;
+BA_ "GenSigInactiveValue" SG_ 852 LHParkingLightSts 0;
+BA_ "GenSigSendType" SG_ 852 LHParkingLightSts 3;
+BA_ "Accuracy" SG_ 852 LHTurnLightFault "-";
+BA_ "Event trans." SG_ 852 LHTurnLightFault 1;
+BA_ "GenSigStartValue" SG_ 852 LHTurnLightFault 0;
+BA_ "GenSigInactiveValue" SG_ 852 LHTurnLightFault 0;
+BA_ "GenSigSendType" SG_ 852 LHTurnLightFault 7;
+BA_ "Accuracy" SG_ 852 LHTurnSignalSts "-";
+BA_ "Event trans." SG_ 852 LHTurnSignalSts 0;
+BA_ "GenSigStartValue" SG_ 852 LHTurnSignalSts 0;
+BA_ "GenSigInactiveValue" SG_ 852 LHTurnSignalSts 0;
+BA_ "GenSigSendType" SG_ 852 LHTurnSignalSts 3;
+BA_ "Accuracy" SG_ 852 LowBeamFault "-";
+BA_ "Event trans." SG_ 852 LowBeamFault 0;
+BA_ "GenSigStartValue" SG_ 852 LowBeamFault 0;
+BA_ "GenSigInactiveValue" SG_ 852 LowBeamFault 0;
+BA_ "GenSigSendType" SG_ 852 LowBeamFault 3;
+BA_ "Accuracy" SG_ 852 LowBeamSts "-";
+BA_ "Event trans." SG_ 852 LowBeamSts 0;
+BA_ "GenSigStartValue" SG_ 852 LowBeamSts 0;
+BA_ "GenSigInactiveValue" SG_ 852 LowBeamSts 0;
+BA_ "GenSigSendType" SG_ 852 LowBeamSts 3;
+BA_ "Accuracy" SG_ 852 ParkingLightFault "-";
+BA_ "Event trans." SG_ 852 ParkingLightFault 1;
+BA_ "GenSigStartValue" SG_ 852 ParkingLightFault 0;
+BA_ "GenSigInactiveValue" SG_ 852 ParkingLightFault 0;
+BA_ "GenSigSendType" SG_ 852 ParkingLightFault 7;
+BA_ "Accuracy" SG_ 852 PlateLightFault "-";
+BA_ "Event trans." SG_ 852 PlateLightFault 1;
+BA_ "GenSigStartValue" SG_ 852 PlateLightFault 0;
+BA_ "GenSigInactiveValue" SG_ 852 PlateLightFault 0;
+BA_ "GenSigSendType" SG_ 852 PlateLightFault 7;
+BA_ "Accuracy" SG_ 852 R_TurnLightActivationSts "-";
+BA_ "Event trans." SG_ 852 R_TurnLightActivationSts 0;
+BA_ "GenSigStartValue" SG_ 852 R_TurnLightActivationSts 0;
+BA_ "GenSigInactiveValue" SG_ 852 R_TurnLightActivationSts 0;
+BA_ "GenSigSendType" SG_ 852 R_TurnLightActivationSts 3;
+BA_ "Accuracy" SG_ 852 RearFogLightFault "-";
+BA_ "Event trans." SG_ 852 RearFogLightFault 1;
+BA_ "GenSigStartValue" SG_ 852 RearFogLightFault 0;
+BA_ "GenSigInactiveValue" SG_ 852 RearFogLightFault 0;
+BA_ "GenSigSendType" SG_ 852 RearFogLightFault 7;
+BA_ "Accuracy" SG_ 852 RearFogLightSts "-";
+BA_ "Event trans." SG_ 852 RearFogLightSts 0;
+BA_ "GenSigStartValue" SG_ 852 RearFogLightSts 0;
+BA_ "GenSigInactiveValue" SG_ 852 RearFogLightSts 0;
+BA_ "GenSigSendType" SG_ 852 RearFogLightSts 3;
+BA_ "Accuracy" SG_ 852 ReverseGearLightFault "-";
+BA_ "Event trans." SG_ 852 ReverseGearLightFault 1;
+BA_ "GenSigStartValue" SG_ 852 ReverseGearLightFault 0;
+BA_ "GenSigInactiveValue" SG_ 852 ReverseGearLightFault 0;
+BA_ "GenSigSendType" SG_ 852 ReverseGearLightFault 7;
+BA_ "Accuracy" SG_ 852 RHeatedWindowSts "-";
+BA_ "Event trans." SG_ 852 RHeatedWindowSts 0;
+BA_ "GenSigStartValue" SG_ 852 RHeatedWindowSts 0;
+BA_ "GenSigInactiveValue" SG_ 852 RHeatedWindowSts 0;
+BA_ "GenSigSendType" SG_ 852 RHeatedWindowSts 3;
+BA_ "Accuracy" SG_ 852 RHParkingLightSts "-";
+BA_ "Event trans." SG_ 852 RHParkingLightSts 0;
+BA_ "GenSigStartValue" SG_ 852 RHParkingLightSts 0;
+BA_ "GenSigInactiveValue" SG_ 852 RHParkingLightSts 0;
+BA_ "GenSigSendType" SG_ 852 RHParkingLightSts 3;
+BA_ "Accuracy" SG_ 852 RHTurnLightFault "-";
+BA_ "Event trans." SG_ 852 RHTurnLightFault 1;
+BA_ "GenSigStartValue" SG_ 852 RHTurnLightFault 0;
+BA_ "GenSigInactiveValue" SG_ 852 RHTurnLightFault 0;
+BA_ "GenSigSendType" SG_ 852 RHTurnLightFault 7;
+BA_ "Accuracy" SG_ 852 RHTurnSignalSts "-";
+BA_ "Event trans." SG_ 852 RHTurnSignalSts 0;
+BA_ "GenSigStartValue" SG_ 852 RHTurnSignalSts 0;
+BA_ "GenSigInactiveValue" SG_ 852 RHTurnSignalSts 0;
+BA_ "GenSigSendType" SG_ 852 RHTurnSignalSts 3;
+BA_ "Accuracy" SG_ 852 StopLightFault "-";
+BA_ "Event trans." SG_ 852 StopLightFault 1;
+BA_ "GenSigStartValue" SG_ 852 StopLightFault 0;
+BA_ "GenSigInactiveValue" SG_ 852 StopLightFault 0;
+BA_ "GenSigSendType" SG_ 852 StopLightFault 7;
+BA_ "Accuracy" SG_ 852 StopLightSts "-";
+BA_ "Event trans." SG_ 852 StopLightSts 0;
+BA_ "GenSigStartValue" SG_ 852 StopLightSts 0;
+BA_ "GenSigInactiveValue" SG_ 852 StopLightSts 0;
+BA_ "GenSigSendType" SG_ 852 StopLightSts 3;
+BA_ "Event trans." SG_ 1270 AHBFault 0;
+BA_ "GenSigStartValue" SG_ 1270 AHBFault 0;
+BA_ "GenSigInactiveValue" SG_ 1270 AHBFault 0;
+BA_ "GenSigSendType" SG_ 1270 AHBFault 1;
+BA_ "Event trans." SG_ 1270 DisplaySts 0;
+BA_ "GenSigStartValue" SG_ 1270 DisplaySts 0;
+BA_ "GenSigInactiveValue" SG_ 1270 DisplaySts 0;
+BA_ "GenSigSendType" SG_ 1270 DisplaySts 1;
+BA_ "Event trans." SG_ 1270 LDW_CameraBlinded 0;
+BA_ "GenSigStartValue" SG_ 1270 LDW_CameraBlinded 0;
+BA_ "GenSigInactiveValue" SG_ 1270 LDW_CameraBlinded 0;
+BA_ "GenSigSendType" SG_ 1270 LDW_CameraBlinded 1;
+BA_ "Event trans." SG_ 1270 LDW_CameraBlocked 0;
+BA_ "GenSigStartValue" SG_ 1270 LDW_CameraBlocked 0;
+BA_ "GenSigInactiveValue" SG_ 1270 LDW_CameraBlocked 0;
+BA_ "GenSigSendType" SG_ 1270 LDW_CameraBlocked 1;
+BA_ "Event trans." SG_ 1270 SensorBlinded 0;
+BA_ "GenSigStartValue" SG_ 1270 SensorBlinded 0;
+BA_ "GenSigInactiveValue" SG_ 1270 SensorBlinded 0;
+BA_ "GenSigSendType" SG_ 1270 SensorBlinded 1;
+BA_ "Event trans." SG_ 1442 HandsOffSts 0;
+BA_ "GenSigStartValue" SG_ 1442 HandsOffSts 0;
+BA_ "GenSigInactiveValue" SG_ 1442 HandsOffSts 0;
+BA_ "GenSigSendType" SG_ 1442 HandsOffSts 1;
+BA_ "Event trans." SG_ 2147588337 N_PDU 1;
+BA_ "GenSigStartValue" SG_ 2147588337 N_PDU 0;
+BA_ "GenSigInactiveValue" SG_ 2147588337 N_PDU 0;
+BA_ "GenSigSendType" SG_ 2147588337 N_PDU 7;
+BA_ "Accuracy" SG_ 1468 AutoHighBeamEnable "-";
+BA_ "Event trans." SG_ 1468 AutoHighBeamEnable 0;
+BA_ "GenSigStartValue" SG_ 1468 AutoHighBeamEnable 1;
+BA_ "GenSigInactiveValue" SG_ 1468 AutoHighBeamEnable 0;
+BA_ "GenSigSendType" SG_ 1468 AutoHighBeamEnable 3;
+BA_ "Event trans." SG_ 1468 AutomaticResetTripB 0;
+BA_ "GenSigStartValue" SG_ 1468 AutomaticResetTripB 0;
+BA_ "GenSigInactiveValue" SG_ 1468 AutomaticResetTripB 0;
+BA_ "GenSigSendType" SG_ 1468 AutomaticResetTripB 3;
+BA_ "Event trans." SG_ 1468 BackLightLevel 0;
+BA_ "GenSigStartValue" SG_ 1468 BackLightLevel 3;
+BA_ "GenSigInactiveValue" SG_ 1468 BackLightLevel 0;
+BA_ "GenSigSendType" SG_ 1468 BackLightLevel 3;
+BA_ "Accuracy" SG_ 1468 ConsumptionUnit "-";
+BA_ "Event trans." SG_ 1468 ConsumptionUnit 0;
+BA_ "GenSigStartValue" SG_ 1468 ConsumptionUnit 0;
+BA_ "GenSigInactiveValue" SG_ 1468 ConsumptionUnit 0;
+BA_ "GenSigSendType" SG_ 1468 ConsumptionUnit 3;
+BA_ "Accuracy" SG_ 1468 CorneringEnable "-";
+BA_ "Event trans." SG_ 1468 CorneringEnable 0;
+BA_ "GenSigStartValue" SG_ 1468 CorneringEnable 0;
+BA_ "GenSigInactiveValue" SG_ 1468 CorneringEnable 0;
+BA_ "GenSigSendType" SG_ 1468 CorneringEnable 3;
+BA_ "Accuracy" SG_ 1468 DistanceUnit "-";
+BA_ "Event trans." SG_ 1468 DistanceUnit 0;
+BA_ "GenSigStartValue" SG_ 1468 DistanceUnit 0;
+BA_ "GenSigInactiveValue" SG_ 1468 DistanceUnit 0;
+BA_ "GenSigSendType" SG_ 1468 DistanceUnit 3;
+BA_ "Accuracy" SG_ 1468 ExternalLightSensorLevel "-";
+BA_ "Event trans." SG_ 1468 ExternalLightSensorLevel 0;
+BA_ "GenSigStartValue" SG_ 1468 ExternalLightSensorLevel 1;
+BA_ "GenSigInactiveValue" SG_ 1468 ExternalLightSensorLevel 0;
+BA_ "GenSigSendType" SG_ 1468 ExternalLightSensorLevel 3;
+BA_ "Accuracy" SG_ 1468 HourMode "-";
+BA_ "Event trans." SG_ 1468 HourMode 0;
+BA_ "GenSigStartValue" SG_ 1468 HourMode 0;
+BA_ "GenSigInactiveValue" SG_ 1468 HourMode 0;
+BA_ "GenSigSendType" SG_ 1468 HourMode 3;
+BA_ "Accuracy" SG_ 1468 LanguageSelection "-";
+BA_ "Event trans." SG_ 1468 LanguageSelection 0;
+BA_ "GenSigStartValue" SG_ 1468 LanguageSelection 0;
+BA_ "GenSigInactiveValue" SG_ 1468 LanguageSelection 0;
+BA_ "GenSigSendType" SG_ 1468 LanguageSelection 3;
+BA_ "Event trans." SG_ 1468 PamChimeVolumeRear 0;
+BA_ "GenSigStartValue" SG_ 1468 PamChimeVolumeRear 1;
+BA_ "GenSigInactiveValue" SG_ 1468 PamChimeVolumeRear 0;
+BA_ "GenSigSendType" SG_ 1468 PamChimeVolumeRear 3;
+BA_ "Accuracy" SG_ 1468 RainSensorLevel "-";
+BA_ "Event trans." SG_ 1468 RainSensorLevel 0;
+BA_ "GenSigStartValue" SG_ 1468 RainSensorLevel 1;
+BA_ "GenSigInactiveValue" SG_ 1468 RainSensorLevel 0;
+BA_ "GenSigSendType" SG_ 1468 RainSensorLevel 3;
+BA_ "Accuracy" SG_ 1468 SpeedLockDoorEnable "-";
+BA_ "Event trans." SG_ 1468 SpeedLockDoorEnable 0;
+BA_ "GenSigStartValue" SG_ 1468 SpeedLockDoorEnable 0;
+BA_ "GenSigInactiveValue" SG_ 1468 SpeedLockDoorEnable 0;
+BA_ "GenSigSendType" SG_ 1468 SpeedLockDoorEnable 3;
+BA_ "Accuracy" SG_ 1468 TemperatureUnit "-";
+BA_ "Event trans." SG_ 1468 TemperatureUnit 0;
+BA_ "GenSigStartValue" SG_ 1468 TemperatureUnit 0;
+BA_ "GenSigInactiveValue" SG_ 1468 TemperatureUnit 0;
+BA_ "GenSigSendType" SG_ 1468 TemperatureUnit 3;
+BA_ "Accuracy" SG_ 1486 FlashLightWLock "-";
+BA_ "Event trans." SG_ 1486 FlashLightWLock 0;
+BA_ "GenSigStartValue" SG_ 1486 FlashLightWLock 1;
+BA_ "GenSigInactiveValue" SG_ 1486 FlashLightWLock 0;
+BA_ "GenSigSendType" SG_ 1486 FlashLightWLock 3;
+BA_ "Accuracy" SG_ 1486 FSFCWPlusActivationMode "-";
+BA_ "Event trans." SG_ 1486 FSFCWPlusActivationMode 0;
+BA_ "GenSigStartValue" SG_ 1486 FSFCWPlusActivationMode 1;
+BA_ "GenSigInactiveValue" SG_ 1486 FSFCWPlusActivationMode 0;
+BA_ "GenSigSendType" SG_ 1486 FSFCWPlusActivationMode 3;
+BA_ "Accuracy" SG_ 1486 FSFCWPlusSetting "-";
+BA_ "Event trans." SG_ 1486 FSFCWPlusSetting 0;
+BA_ "GenSigStartValue" SG_ 1486 FSFCWPlusSetting 3;
+BA_ "GenSigInactiveValue" SG_ 1486 FSFCWPlusSetting 0;
+BA_ "GenSigSendType" SG_ 1486 FSFCWPlusSetting 3;
+BA_ "Accuracy" SG_ 1486 LDW_Intensity "-";
+BA_ "Event trans." SG_ 1486 LDW_Intensity 0;
+BA_ "GenSigStartValue" SG_ 1486 LDW_Intensity 2;
+BA_ "GenSigInactiveValue" SG_ 1486 LDW_Intensity 0;
+BA_ "GenSigSendType" SG_ 1486 LDW_Intensity 3;
+BA_ "Accuracy" SG_ 1486 LDW_Sensibility "-";
+BA_ "Event trans." SG_ 1486 LDW_Sensibility 0;
+BA_ "GenSigStartValue" SG_ 1486 LDW_Sensibility 2;
+BA_ "GenSigInactiveValue" SG_ 1486 LDW_Sensibility 0;
+BA_ "GenSigSendType" SG_ 1486 LDW_Sensibility 3;
+BA_ "Event trans." SG_ 1486 TSREnable 0;
+BA_ "GenSigStartValue" SG_ 1486 TSREnable 0;
+BA_ "GenSigInactiveValue" SG_ 1486 TSREnable 0;
+BA_ "GenSigSendType" SG_ 1486 TSREnable 3;
+BA_ "Accuracy" SG_ 1294 Drowsy_Driver_Alert "-";
+BA_ "Event trans." SG_ 1294 Drowsy_Driver_Alert 0;
+BA_ "GenSigStartValue" SG_ 1294 Drowsy_Driver_Alert 1;
+BA_ "GenSigInactiveValue" SG_ 1294 Drowsy_Driver_Alert 0;
+BA_ "GenSigSendType" SG_ 1294 Drowsy_Driver_Alert 3;
+BA_ "Event trans." SG_ 1294 Speed_Unit 0;
+BA_ "GenSigStartValue" SG_ 1294 Speed_Unit 1;
+BA_ "GenSigInactiveValue" SG_ 1294 Speed_Unit 0;
+BA_ "GenSigSendType" SG_ 1294 Speed_Unit 3;
+BA_ "Event trans." SG_ 1485 CountryCode_Selection 0;
+BA_ "GenSigStartValue" SG_ 1485 CountryCode_Selection 0;
+BA_ "GenSigInactiveValue" SG_ 1485 CountryCode_Selection 0;
+BA_ "GenSigSendType" SG_ 1485 CountryCode_Selection 3;
+BA_ "Accuracy" SG_ 1485 GreetingLightsLevel "-";
+BA_ "Event trans." SG_ 1485 GreetingLightsLevel 0;
+BA_ "GenSigStartValue" SG_ 1485 GreetingLightsLevel 0;
+BA_ "GenSigInactiveValue" SG_ 1485 GreetingLightsLevel 0;
+BA_ "GenSigSendType" SG_ 1485 GreetingLightsLevel 3;
+BA_ "Event trans." SG_ 1485 New_Spd_Zone_Ind 0;
+BA_ "GenSigStartValue" SG_ 1485 New_Spd_Zone_Ind 1;
+BA_ "GenSigInactiveValue" SG_ 1485 New_Spd_Zone_Ind 0;
+BA_ "GenSigSendType" SG_ 1485 New_Spd_Zone_Ind 3;
+BA_ "Event trans." SG_ 1485 Traffic_Sign_Warn 0;
+BA_ "GenSigStartValue" SG_ 1485 Traffic_Sign_Warn 1;
+BA_ "GenSigInactiveValue" SG_ 1485 Traffic_Sign_Warn 0;
+BA_ "GenSigSendType" SG_ 1485 Traffic_Sign_Warn 3;
+BA_ "Accuracy" SG_ 2654208000 ActiveLoadMaster "-";
+BA_ "Event trans." SG_ 2654208000 ActiveLoadMaster 1;
+BA_ "GenSigStartValue" SG_ 2654208000 ActiveLoadMaster 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 ActiveLoadMaster 0;
+BA_ "GenSigSendType" SG_ 2654208000 ActiveLoadMaster 7;
+BA_ "Accuracy" SG_ 2654208000 D_ES_BCM "-";
+BA_ "Event trans." SG_ 2654208000 D_ES_BCM 1;
+BA_ "GenSigStartValue" SG_ 2654208000 D_ES_BCM 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 D_ES_BCM 0;
+BA_ "GenSigSendType" SG_ 2654208000 D_ES_BCM 7;
+BA_ "Accuracy" SG_ 2654208000 EOL_BCM "-";
+BA_ "Event trans." SG_ 2654208000 EOL_BCM 1;
+BA_ "GenSigStartValue" SG_ 2654208000 EOL_BCM 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 EOL_BCM 0;
+BA_ "GenSigSendType" SG_ 2654208000 EOL_BCM 7;
+BA_ "Accuracy" SG_ 2654208000 GenericFailSts_BCM "-";
+BA_ "Event trans." SG_ 2654208000 GenericFailSts_BCM 1;
+BA_ "GenSigStartValue" SG_ 2654208000 GenericFailSts_BCM 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 GenericFailSts_BCM 0;
+BA_ "GenSigSendType" SG_ 2654208000 GenericFailSts_BCM 7;
+BA_ "Accuracy" SG_ 2654208000 Node0 "-";
+BA_ "Event trans." SG_ 2654208000 Node0 1;
+BA_ "GenSigStartValue" SG_ 2654208000 Node0 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 Node0 0;
+BA_ "GenSigSendType" SG_ 2654208000 Node0 7;
+BA_ "Accuracy" SG_ 2654208000 Node1 "-";
+BA_ "Event trans." SG_ 2654208000 Node1 1;
+BA_ "GenSigStartValue" SG_ 2654208000 Node1 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 Node1 0;
+BA_ "GenSigSendType" SG_ 2654208000 Node1 7;
+BA_ "Accuracy" SG_ 2654208000 Node10 "-";
+BA_ "Event trans." SG_ 2654208000 Node10 1;
+BA_ "GenSigStartValue" SG_ 2654208000 Node10 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 Node10 0;
+BA_ "GenSigSendType" SG_ 2654208000 Node10 7;
+BA_ "Accuracy" SG_ 2654208000 Node11 "-";
+BA_ "Event trans." SG_ 2654208000 Node11 1;
+BA_ "GenSigStartValue" SG_ 2654208000 Node11 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 Node11 0;
+BA_ "GenSigSendType" SG_ 2654208000 Node11 7;
+BA_ "Accuracy" SG_ 2654208000 Node12 "-";
+BA_ "Event trans." SG_ 2654208000 Node12 1;
+BA_ "GenSigStartValue" SG_ 2654208000 Node12 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 Node12 0;
+BA_ "GenSigSendType" SG_ 2654208000 Node12 7;
+BA_ "Accuracy" SG_ 2654208000 Node13 "-";
+BA_ "Event trans." SG_ 2654208000 Node13 1;
+BA_ "GenSigStartValue" SG_ 2654208000 Node13 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 Node13 0;
+BA_ "GenSigSendType" SG_ 2654208000 Node13 7;
+BA_ "Accuracy" SG_ 2654208000 Node14 "-";
+BA_ "Event trans." SG_ 2654208000 Node14 1;
+BA_ "GenSigStartValue" SG_ 2654208000 Node14 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 Node14 0;
+BA_ "GenSigSendType" SG_ 2654208000 Node14 7;
+BA_ "Accuracy" SG_ 2654208000 Node15 "-";
+BA_ "Event trans." SG_ 2654208000 Node15 1;
+BA_ "GenSigStartValue" SG_ 2654208000 Node15 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 Node15 0;
+BA_ "GenSigSendType" SG_ 2654208000 Node15 7;
+BA_ "Accuracy" SG_ 2654208000 Node16 "-";
+BA_ "Event trans." SG_ 2654208000 Node16 1;
+BA_ "GenSigStartValue" SG_ 2654208000 Node16 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 Node16 0;
+BA_ "GenSigSendType" SG_ 2654208000 Node16 7;
+BA_ "Accuracy" SG_ 2654208000 Node17 "-";
+BA_ "Event trans." SG_ 2654208000 Node17 1;
+BA_ "GenSigStartValue" SG_ 2654208000 Node17 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 Node17 0;
+BA_ "GenSigSendType" SG_ 2654208000 Node17 7;
+BA_ "Accuracy" SG_ 2654208000 Node18 "-";
+BA_ "Event trans." SG_ 2654208000 Node18 1;
+BA_ "GenSigStartValue" SG_ 2654208000 Node18 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 Node18 0;
+BA_ "GenSigSendType" SG_ 2654208000 Node18 7;
+BA_ "Accuracy" SG_ 2654208000 Node19 "-";
+BA_ "Event trans." SG_ 2654208000 Node19 1;
+BA_ "GenSigStartValue" SG_ 2654208000 Node19 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 Node19 0;
+BA_ "GenSigSendType" SG_ 2654208000 Node19 7;
+BA_ "Accuracy" SG_ 2654208000 Node2 "-";
+BA_ "Event trans." SG_ 2654208000 Node2 1;
+BA_ "GenSigStartValue" SG_ 2654208000 Node2 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 Node2 0;
+BA_ "GenSigSendType" SG_ 2654208000 Node2 7;
+BA_ "Accuracy" SG_ 2654208000 Node20 "-";
+BA_ "Event trans." SG_ 2654208000 Node20 1;
+BA_ "GenSigStartValue" SG_ 2654208000 Node20 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 Node20 0;
+BA_ "GenSigSendType" SG_ 2654208000 Node20 7;
+BA_ "Accuracy" SG_ 2654208000 Node21 "-";
+BA_ "Event trans." SG_ 2654208000 Node21 1;
+BA_ "GenSigStartValue" SG_ 2654208000 Node21 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 Node21 0;
+BA_ "GenSigSendType" SG_ 2654208000 Node21 7;
+BA_ "Accuracy" SG_ 2654208000 Node22 "-";
+BA_ "Event trans." SG_ 2654208000 Node22 1;
+BA_ "GenSigStartValue" SG_ 2654208000 Node22 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 Node22 0;
+BA_ "GenSigSendType" SG_ 2654208000 Node22 7;
+BA_ "Accuracy" SG_ 2654208000 Node23 "-";
+BA_ "Event trans." SG_ 2654208000 Node23 1;
+BA_ "GenSigStartValue" SG_ 2654208000 Node23 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 Node23 0;
+BA_ "GenSigSendType" SG_ 2654208000 Node23 7;
+BA_ "Accuracy" SG_ 2654208000 Node24 "-";
+BA_ "Event trans." SG_ 2654208000 Node24 1;
+BA_ "GenSigStartValue" SG_ 2654208000 Node24 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 Node24 0;
+BA_ "GenSigSendType" SG_ 2654208000 Node24 7;
+BA_ "Accuracy" SG_ 2654208000 Node25 "-";
+BA_ "Event trans." SG_ 2654208000 Node25 1;
+BA_ "GenSigStartValue" SG_ 2654208000 Node25 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 Node25 0;
+BA_ "GenSigSendType" SG_ 2654208000 Node25 7;
+BA_ "Accuracy" SG_ 2654208000 Node26 "-";
+BA_ "Event trans." SG_ 2654208000 Node26 1;
+BA_ "GenSigStartValue" SG_ 2654208000 Node26 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 Node26 0;
+BA_ "GenSigSendType" SG_ 2654208000 Node26 7;
+BA_ "Accuracy" SG_ 2654208000 Node27 "-";
+BA_ "Event trans." SG_ 2654208000 Node27 1;
+BA_ "GenSigStartValue" SG_ 2654208000 Node27 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 Node27 0;
+BA_ "GenSigSendType" SG_ 2654208000 Node27 7;
+BA_ "Accuracy" SG_ 2654208000 Node28 "-";
+BA_ "Event trans." SG_ 2654208000 Node28 1;
+BA_ "GenSigStartValue" SG_ 2654208000 Node28 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 Node28 0;
+BA_ "GenSigSendType" SG_ 2654208000 Node28 7;
+BA_ "Accuracy" SG_ 2654208000 Node29 "-";
+BA_ "Event trans." SG_ 2654208000 Node29 1;
+BA_ "GenSigStartValue" SG_ 2654208000 Node29 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 Node29 0;
+BA_ "GenSigSendType" SG_ 2654208000 Node29 7;
+BA_ "Accuracy" SG_ 2654208000 Node3 "-";
+BA_ "Event trans." SG_ 2654208000 Node3 1;
+BA_ "GenSigStartValue" SG_ 2654208000 Node3 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 Node3 0;
+BA_ "GenSigSendType" SG_ 2654208000 Node3 7;
+BA_ "Accuracy" SG_ 2654208000 Node30 "-";
+BA_ "Event trans." SG_ 2654208000 Node30 1;
+BA_ "GenSigStartValue" SG_ 2654208000 Node30 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 Node30 0;
+BA_ "GenSigSendType" SG_ 2654208000 Node30 7;
+BA_ "Accuracy" SG_ 2654208000 Node31 "-";
+BA_ "Event trans." SG_ 2654208000 Node31 1;
+BA_ "GenSigStartValue" SG_ 2654208000 Node31 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 Node31 0;
+BA_ "GenSigSendType" SG_ 2654208000 Node31 7;
+BA_ "Accuracy" SG_ 2654208000 Node4 "-";
+BA_ "Event trans." SG_ 2654208000 Node4 1;
+BA_ "GenSigStartValue" SG_ 2654208000 Node4 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 Node4 0;
+BA_ "GenSigSendType" SG_ 2654208000 Node4 7;
+BA_ "Accuracy" SG_ 2654208000 Node5 "-";
+BA_ "Event trans." SG_ 2654208000 Node5 1;
+BA_ "GenSigStartValue" SG_ 2654208000 Node5 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 Node5 0;
+BA_ "GenSigSendType" SG_ 2654208000 Node5 7;
+BA_ "Accuracy" SG_ 2654208000 Node6 "-";
+BA_ "Event trans." SG_ 2654208000 Node6 1;
+BA_ "GenSigStartValue" SG_ 2654208000 Node6 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 Node6 0;
+BA_ "GenSigSendType" SG_ 2654208000 Node6 7;
+BA_ "Accuracy" SG_ 2654208000 Node7 "-";
+BA_ "Event trans." SG_ 2654208000 Node7 1;
+BA_ "GenSigStartValue" SG_ 2654208000 Node7 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 Node7 0;
+BA_ "GenSigSendType" SG_ 2654208000 Node7 7;
+BA_ "Accuracy" SG_ 2654208000 Node8 "-";
+BA_ "Event trans." SG_ 2654208000 Node8 1;
+BA_ "GenSigStartValue" SG_ 2654208000 Node8 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 Node8 0;
+BA_ "GenSigSendType" SG_ 2654208000 Node8 7;
+BA_ "Accuracy" SG_ 2654208000 Node9 "-";
+BA_ "Event trans." SG_ 2654208000 Node9 1;
+BA_ "GenSigStartValue" SG_ 2654208000 Node9 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 Node9 0;
+BA_ "GenSigSendType" SG_ 2654208000 Node9 7;
+BA_ "Accuracy" SG_ 2654208000 P_ES "-";
+BA_ "Event trans." SG_ 2654208000 P_ES 1;
+BA_ "GenSigStartValue" SG_ 2654208000 P_ES 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 P_ES 0;
+BA_ "GenSigSendType" SG_ 2654208000 P_ES 7;
+BA_ "Accuracy" SG_ 2654208000 SystemCommand "-";
+BA_ "Event trans." SG_ 2654208000 SystemCommand 1;
+BA_ "GenSigStartValue" SG_ 2654208000 SystemCommand 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 SystemCommand 0;
+BA_ "GenSigSendType" SG_ 2654208000 SystemCommand 7;
+BA_ "Accuracy" SG_ 2654208000 Zero_byte_BCM "-";
+BA_ "Event trans." SG_ 2654208000 Zero_byte_BCM 1;
+BA_ "GenSigStartValue" SG_ 2654208000 Zero_byte_BCM 0;
+BA_ "GenSigInactiveValue" SG_ 2654208000 Zero_byte_BCM 0;
+BA_ "GenSigSendType" SG_ 2654208000 Zero_byte_BCM 7;
+BA_ "Accuracy" SG_ 2654208010 ActiveLoadSlave_Climate "-";
+BA_ "Event trans." SG_ 2654208010 ActiveLoadSlave_Climate 1;
+BA_ "GenSigStartValue" SG_ 2654208010 ActiveLoadSlave_Climate 0;
+BA_ "GenSigInactiveValue" SG_ 2654208010 ActiveLoadSlave_Climate 0;
+BA_ "GenSigSendType" SG_ 2654208010 ActiveLoadSlave_Climate 7;
+BA_ "Accuracy" SG_ 2654208010 CurrentFailSts_Climate "-";
+BA_ "Event trans." SG_ 2654208010 CurrentFailSts_Climate 1;
+BA_ "GenSigStartValue" SG_ 2654208010 CurrentFailSts_Climate 0;
+BA_ "GenSigInactiveValue" SG_ 2654208010 CurrentFailSts_Climate 0;
+BA_ "GenSigSendType" SG_ 2654208010 CurrentFailSts_Climate 7;
+BA_ "Accuracy" SG_ 2654208010 D_ES_Climate "-";
+BA_ "Event trans." SG_ 2654208010 D_ES_Climate 1;
+BA_ "GenSigStartValue" SG_ 2654208010 D_ES_Climate 0;
+BA_ "GenSigInactiveValue" SG_ 2654208010 D_ES_Climate 0;
+BA_ "GenSigSendType" SG_ 2654208010 D_ES_Climate 7;
+BA_ "Accuracy" SG_ 2654208010 EOL_Climate "-";
+BA_ "Event trans." SG_ 2654208010 EOL_Climate 1;
+BA_ "GenSigStartValue" SG_ 2654208010 EOL_Climate 0;
+BA_ "GenSigInactiveValue" SG_ 2654208010 EOL_Climate 0;
+BA_ "GenSigSendType" SG_ 2654208010 EOL_Climate 7;
+BA_ "Accuracy" SG_ 2654208010 GenericFailSts_Climate "-";
+BA_ "Event trans." SG_ 2654208010 GenericFailSts_Climate 1;
+BA_ "GenSigStartValue" SG_ 2654208010 GenericFailSts_Climate 0;
+BA_ "GenSigInactiveValue" SG_ 2654208010 GenericFailSts_Climate 0;
+BA_ "GenSigSendType" SG_ 2654208010 GenericFailSts_Climate 7;
+BA_ "Accuracy" SG_ 2654208010 SystemStatus_Climate "-";
+BA_ "Event trans." SG_ 2654208010 SystemStatus_Climate 1;
+BA_ "GenSigStartValue" SG_ 2654208010 SystemStatus_Climate 0;
+BA_ "GenSigInactiveValue" SG_ 2654208010 SystemStatus_Climate 0;
+BA_ "GenSigSendType" SG_ 2654208010 SystemStatus_Climate 7;
+BA_ "Accuracy" SG_ 2654208010 Zero_byte_Climate "-";
+BA_ "Event trans." SG_ 2654208010 Zero_byte_Climate 1;
+BA_ "GenSigStartValue" SG_ 2654208010 Zero_byte_Climate 0;
+BA_ "GenSigInactiveValue" SG_ 2654208010 Zero_byte_Climate 0;
+BA_ "GenSigSendType" SG_ 2654208010 Zero_byte_Climate 7;
+BA_ "Accuracy" SG_ 2654208003 ActiveLoadSlave_IPC "-";
+BA_ "Event trans." SG_ 2654208003 ActiveLoadSlave_IPC 1;
+BA_ "GenSigStartValue" SG_ 2654208003 ActiveLoadSlave_IPC 0;
+BA_ "GenSigInactiveValue" SG_ 2654208003 ActiveLoadSlave_IPC 0;
+BA_ "GenSigSendType" SG_ 2654208003 ActiveLoadSlave_IPC 7;
+BA_ "Accuracy" SG_ 2654208003 CurrentFailSts_IPC "-";
+BA_ "Event trans." SG_ 2654208003 CurrentFailSts_IPC 1;
+BA_ "GenSigStartValue" SG_ 2654208003 CurrentFailSts_IPC 0;
+BA_ "GenSigInactiveValue" SG_ 2654208003 CurrentFailSts_IPC 0;
+BA_ "GenSigSendType" SG_ 2654208003 CurrentFailSts_IPC 7;
+BA_ "Accuracy" SG_ 2654208003 D_ES_IPC "-";
+BA_ "Event trans." SG_ 2654208003 D_ES_IPC 1;
+BA_ "GenSigStartValue" SG_ 2654208003 D_ES_IPC 0;
+BA_ "GenSigInactiveValue" SG_ 2654208003 D_ES_IPC 0;
+BA_ "GenSigSendType" SG_ 2654208003 D_ES_IPC 7;
+BA_ "Accuracy" SG_ 2654208003 EOL_IPC "-";
+BA_ "Event trans." SG_ 2654208003 EOL_IPC 1;
+BA_ "GenSigStartValue" SG_ 2654208003 EOL_IPC 0;
+BA_ "GenSigInactiveValue" SG_ 2654208003 EOL_IPC 0;
+BA_ "GenSigSendType" SG_ 2654208003 EOL_IPC 7;
+BA_ "Accuracy" SG_ 2654208003 GenericFailSts_IPC "-";
+BA_ "Event trans." SG_ 2654208003 GenericFailSts_IPC 1;
+BA_ "GenSigStartValue" SG_ 2654208003 GenericFailSts_IPC 0;
+BA_ "GenSigInactiveValue" SG_ 2654208003 GenericFailSts_IPC 0;
+BA_ "GenSigSendType" SG_ 2654208003 GenericFailSts_IPC 7;
+BA_ "Accuracy" SG_ 2654208003 SystemStatus_IPC "-";
+BA_ "Event trans." SG_ 2654208003 SystemStatus_IPC 1;
+BA_ "GenSigStartValue" SG_ 2654208003 SystemStatus_IPC 0;
+BA_ "GenSigInactiveValue" SG_ 2654208003 SystemStatus_IPC 0;
+BA_ "GenSigSendType" SG_ 2654208003 SystemStatus_IPC 7;
+BA_ "Accuracy" SG_ 2654208003 Zero_byte_IPC "-";
+BA_ "Event trans." SG_ 2654208003 Zero_byte_IPC 1;
+BA_ "GenSigStartValue" SG_ 2654208003 Zero_byte_IPC 0;
+BA_ "GenSigInactiveValue" SG_ 2654208003 Zero_byte_IPC 0;
+BA_ "GenSigSendType" SG_ 2654208003 Zero_byte_IPC 7;
+BA_ "Accuracy" SG_ 2654208005 ActiveLoadSlave_RRM "-";
+BA_ "Event trans." SG_ 2654208005 ActiveLoadSlave_RRM 1;
+BA_ "GenSigStartValue" SG_ 2654208005 ActiveLoadSlave_RRM 0;
+BA_ "GenSigInactiveValue" SG_ 2654208005 ActiveLoadSlave_RRM 0;
+BA_ "GenSigSendType" SG_ 2654208005 ActiveLoadSlave_RRM 7;
+BA_ "Accuracy" SG_ 2654208005 CurrentFailSts_RRM "-";
+BA_ "Event trans." SG_ 2654208005 CurrentFailSts_RRM 1;
+BA_ "GenSigStartValue" SG_ 2654208005 CurrentFailSts_RRM 0;
+BA_ "GenSigInactiveValue" SG_ 2654208005 CurrentFailSts_RRM 0;
+BA_ "GenSigSendType" SG_ 2654208005 CurrentFailSts_RRM 7;
+BA_ "Accuracy" SG_ 2654208005 D_ES_RRM "-";
+BA_ "Event trans." SG_ 2654208005 D_ES_RRM 1;
+BA_ "GenSigStartValue" SG_ 2654208005 D_ES_RRM 0;
+BA_ "GenSigInactiveValue" SG_ 2654208005 D_ES_RRM 0;
+BA_ "GenSigSendType" SG_ 2654208005 D_ES_RRM 7;
+BA_ "Accuracy" SG_ 2654208005 EOL_RRM "-";
+BA_ "Event trans." SG_ 2654208005 EOL_RRM 1;
+BA_ "GenSigStartValue" SG_ 2654208005 EOL_RRM 0;
+BA_ "GenSigInactiveValue" SG_ 2654208005 EOL_RRM 0;
+BA_ "GenSigSendType" SG_ 2654208005 EOL_RRM 7;
+BA_ "Accuracy" SG_ 2654208005 GenericFailSts_RRM "-";
+BA_ "Event trans." SG_ 2654208005 GenericFailSts_RRM 1;
+BA_ "GenSigStartValue" SG_ 2654208005 GenericFailSts_RRM 0;
+BA_ "GenSigInactiveValue" SG_ 2654208005 GenericFailSts_RRM 0;
+BA_ "GenSigSendType" SG_ 2654208005 GenericFailSts_RRM 7;
+BA_ "Accuracy" SG_ 2654208005 SystemStatus_RRM "-";
+BA_ "Event trans." SG_ 2654208005 SystemStatus_RRM 1;
+BA_ "GenSigStartValue" SG_ 2654208005 SystemStatus_RRM 0;
+BA_ "GenSigInactiveValue" SG_ 2654208005 SystemStatus_RRM 0;
+BA_ "GenSigSendType" SG_ 2654208005 SystemStatus_RRM 7;
+BA_ "Accuracy" SG_ 2654208005 Zero_byte_RRM "-";
+BA_ "Event trans." SG_ 2654208005 Zero_byte_RRM 1;
+BA_ "GenSigStartValue" SG_ 2654208005 Zero_byte_RRM 0;
+BA_ "GenSigInactiveValue" SG_ 2654208005 Zero_byte_RRM 0;
+BA_ "GenSigSendType" SG_ 2654208005 Zero_byte_RRM 7;
+BA_ "Accuracy" SG_ 2654208035 ActiveLoadSlave_TBM "-";
+BA_ "Event trans." SG_ 2654208035 ActiveLoadSlave_TBM 1;
+BA_ "GenSigStartValue" SG_ 2654208035 ActiveLoadSlave_TBM 0;
+BA_ "GenSigInactiveValue" SG_ 2654208035 ActiveLoadSlave_TBM 0;
+BA_ "GenSigSendType" SG_ 2654208035 ActiveLoadSlave_TBM 7;
+BA_ "Accuracy" SG_ 2654208035 CurrentFailSts_TBM "-";
+BA_ "Event trans." SG_ 2654208035 CurrentFailSts_TBM 1;
+BA_ "GenSigStartValue" SG_ 2654208035 CurrentFailSts_TBM 0;
+BA_ "GenSigInactiveValue" SG_ 2654208035 CurrentFailSts_TBM 0;
+BA_ "GenSigSendType" SG_ 2654208035 CurrentFailSts_TBM 7;
+BA_ "Accuracy" SG_ 2654208035 D_ES_TBM "-";
+BA_ "Event trans." SG_ 2654208035 D_ES_TBM 1;
+BA_ "GenSigStartValue" SG_ 2654208035 D_ES_TBM 0;
+BA_ "GenSigInactiveValue" SG_ 2654208035 D_ES_TBM 0;
+BA_ "GenSigSendType" SG_ 2654208035 D_ES_TBM 7;
+BA_ "Accuracy" SG_ 2654208035 EOL_TBM "-";
+BA_ "Event trans." SG_ 2654208035 EOL_TBM 1;
+BA_ "GenSigStartValue" SG_ 2654208035 EOL_TBM 0;
+BA_ "GenSigInactiveValue" SG_ 2654208035 EOL_TBM 0;
+BA_ "GenSigSendType" SG_ 2654208035 EOL_TBM 7;
+BA_ "Accuracy" SG_ 2654208035 GenericFailSts_TBM "-";
+BA_ "Event trans." SG_ 2654208035 GenericFailSts_TBM 1;
+BA_ "GenSigStartValue" SG_ 2654208035 GenericFailSts_TBM 0;
+BA_ "GenSigInactiveValue" SG_ 2654208035 GenericFailSts_TBM 0;
+BA_ "GenSigSendType" SG_ 2654208035 GenericFailSts_TBM 7;
+BA_ "Accuracy" SG_ 2654208035 SystemStatus_TBM "-";
+BA_ "Event trans." SG_ 2654208035 SystemStatus_TBM 1;
+BA_ "GenSigStartValue" SG_ 2654208035 SystemStatus_TBM 0;
+BA_ "GenSigInactiveValue" SG_ 2654208035 SystemStatus_TBM 0;
+BA_ "GenSigSendType" SG_ 2654208035 SystemStatus_TBM 7;
+BA_ "Accuracy" SG_ 2654208035 Zero_byte_TBM "-";
+BA_ "Event trans." SG_ 2654208035 Zero_byte_TBM 1;
+BA_ "GenSigStartValue" SG_ 2654208035 Zero_byte_TBM 0;
+BA_ "GenSigInactiveValue" SG_ 2654208035 Zero_byte_TBM 0;
+BA_ "GenSigSendType" SG_ 2654208035 Zero_byte_TBM 7;
+BA_ "Event trans." SG_ 950 Alert_CHR 0;
+BA_ "GenSigStartValue" SG_ 950 Alert_CHR 0;
+BA_ "GenSigInactiveValue" SG_ 950 Alert_CHR 0;
+BA_ "GenSigSendType" SG_ 950 Alert_CHR 1;
+BA_ "Event trans." SG_ 950 Alert_LHR 0;
+BA_ "GenSigStartValue" SG_ 950 Alert_LHR 0;
+BA_ "GenSigInactiveValue" SG_ 950 Alert_LHR 0;
+BA_ "GenSigSendType" SG_ 950 Alert_LHR 1;
+BA_ "Event trans." SG_ 950 Alert_RHR 0;
+BA_ "GenSigStartValue" SG_ 950 Alert_RHR 0;
+BA_ "GenSigInactiveValue" SG_ 950 Alert_RHR 0;
+BA_ "GenSigSendType" SG_ 950 Alert_RHR 1;
+BA_ "Event trans." SG_ 950 ChimeActivation_LHR 0;
+BA_ "GenSigStartValue" SG_ 950 ChimeActivation_LHR 0;
+BA_ "GenSigInactiveValue" SG_ 950 ChimeActivation_LHR 0;
+BA_ "GenSigSendType" SG_ 950 ChimeActivation_LHR 1;
+BA_ "Event trans." SG_ 950 ChimeActivation_RHR 0;
+BA_ "GenSigStartValue" SG_ 950 ChimeActivation_RHR 0;
+BA_ "GenSigInactiveValue" SG_ 950 ChimeActivation_RHR 0;
+BA_ "GenSigSendType" SG_ 950 ChimeActivation_RHR 1;
+BA_ "Event trans." SG_ 950 ChimeRepetitionRate_Rear 0;
+BA_ "GenSigStartValue" SG_ 950 ChimeRepetitionRate_Rear 0;
+BA_ "GenSigInactiveValue" SG_ 950 ChimeRepetitionRate_Rear 0;
+BA_ "GenSigSendType" SG_ 950 ChimeRepetitionRate_Rear 1;
+BA_ "Event trans." SG_ 950 ChimeType_Rear 0;
+BA_ "GenSigStartValue" SG_ 950 ChimeType_Rear 0;
+BA_ "GenSigInactiveValue" SG_ 950 ChimeType_Rear 0;
+BA_ "GenSigSendType" SG_ 950 ChimeType_Rear 1;
+BA_ "Event trans." SG_ 950 DisplayActivation 0;
+BA_ "GenSigStartValue" SG_ 950 DisplayActivation 0;
+BA_ "GenSigInactiveValue" SG_ 950 DisplayActivation 0;
+BA_ "GenSigSendType" SG_ 950 DisplayActivation 1;
+BA_ "Accuracy" SG_ 148 RadioCode "-";
+BA_ "Event trans." SG_ 148 RadioCode 0;
+BA_ "GenSigStartValue" SG_ 148 RadioCode 0;
+BA_ "GenSigInactiveValue" SG_ 148 RadioCode 0;
+BA_ "GenSigSendType" SG_ 148 RadioCode 3;
+BA_ "Accuracy" SG_ 148 RadioCodeReq "-";
+BA_ "Event trans." SG_ 148 RadioCodeReq 0;
+BA_ "GenSigStartValue" SG_ 148 RadioCodeReq 0;
+BA_ "GenSigInactiveValue" SG_ 148 RadioCodeReq 0;
+BA_ "GenSigSendType" SG_ 148 RadioCodeReq 3;
+BA_ "Accuracy" SG_ 150 RadioCode "-";
+BA_ "Event trans." SG_ 150 RadioCode 1;
+BA_ "GenSigStartValue" SG_ 150 RadioCode 0;
+BA_ "GenSigInactiveValue" SG_ 150 RadioCode 0;
+BA_ "GenSigSendType" SG_ 150 RadioCode 7;
+BA_ "Accuracy" SG_ 150 RadioCodeRsp "-";
+BA_ "Event trans." SG_ 150 RadioCodeRsp 0;
+BA_ "GenSigStartValue" SG_ 150 RadioCodeRsp 0;
+BA_ "GenSigInactiveValue" SG_ 150 RadioCodeRsp 0;
+BA_ "GenSigSendType" SG_ 150 RadioCodeRsp 1;
+BA_ "Event trans." SG_ 196 Driver_Side 0;
+BA_ "GenSigStartValue" SG_ 196 Driver_Side 1;
+BA_ "GenSigInactiveValue" SG_ 196 Driver_Side 0;
+BA_ "GenSigSendType" SG_ 196 Driver_Side 2;
+BA_ "Accuracy" SG_ 1890 DaysToService "-";
+BA_ "Event trans." SG_ 1890 DaysToService 1;
+BA_ "GenSigStartValue" SG_ 1890 DaysToService 0;
+BA_ "GenSigInactiveValue" SG_ 1890 DaysToService 0;
+BA_ "GenSigSendType" SG_ 1890 DaysToService 7;
+BA_ "Accuracy" SG_ 1890 DistanceToService "-";
+BA_ "Event trans." SG_ 1890 DistanceToService 1;
+BA_ "GenSigStartValue" SG_ 1890 DistanceToService 0;
+BA_ "GenSigInactiveValue" SG_ 1890 DistanceToService 0;
+BA_ "GenSigSendType" SG_ 1890 DistanceToService 7;
+BA_ "Accuracy" SG_ 854 BonnetSts "-";
+BA_ "Event trans." SG_ 854 BonnetSts 0;
+BA_ "GenSigStartValue" SG_ 854 BonnetSts 0;
+BA_ "GenSigInactiveValue" SG_ 854 BonnetSts 0;
+BA_ "GenSigSendType" SG_ 854 BonnetSts 3;
+BA_ "Accuracy" SG_ 854 BrakeFluidLevelSts "-";
+BA_ "Event trans." SG_ 854 BrakeFluidLevelSts 1;
+BA_ "GenSigStartValue" SG_ 854 BrakeFluidLevelSts 0;
+BA_ "GenSigInactiveValue" SG_ 854 BrakeFluidLevelSts 0;
+BA_ "GenSigSendType" SG_ 854 BrakeFluidLevelSts 7;
+BA_ "Event trans." SG_ 854 BrakePedalSwitchNOSts 1;
+BA_ "GenSigStartValue" SG_ 854 BrakePedalSwitchNOSts 0;
+BA_ "GenSigInactiveValue" SG_ 854 BrakePedalSwitchNOSts 0;
+BA_ "GenSigSendType" SG_ 854 BrakePedalSwitchNOSts 7;
+BA_ "Accuracy" SG_ 854 DriverDoorSts "-";
+BA_ "Event trans." SG_ 854 DriverDoorSts 0;
+BA_ "GenSigStartValue" SG_ 854 DriverDoorSts 0;
+BA_ "GenSigInactiveValue" SG_ 854 DriverDoorSts 0;
+BA_ "GenSigSendType" SG_ 854 DriverDoorSts 3;
+BA_ "Accuracy" SG_ 854 FuelLevel "+/- 2.5 at 17.5%";
+BA_ "Event trans." SG_ 854 FuelLevel 1;
+BA_ "GenSigStartValue" SG_ 854 FuelLevel 0;
+BA_ "GenSigInactiveValue" SG_ 854 FuelLevel 0;
+BA_ "GenSigSendType" SG_ 854 FuelLevel 7;
+BA_ "Accuracy" SG_ 854 FuelLevelFailSts "-";
+BA_ "Event trans." SG_ 854 FuelLevelFailSts 1;
+BA_ "GenSigStartValue" SG_ 854 FuelLevelFailSts 0;
+BA_ "GenSigInactiveValue" SG_ 854 FuelLevelFailSts 0;
+BA_ "GenSigSendType" SG_ 854 FuelLevelFailSts 7;
+BA_ "Accuracy" SG_ 854 IMMOCodeWarningLightSts "-";
+BA_ "Event trans." SG_ 854 IMMOCodeWarningLightSts 0;
+BA_ "GenSigStartValue" SG_ 854 IMMOCodeWarningLightSts 0;
+BA_ "GenSigInactiveValue" SG_ 854 IMMOCodeWarningLightSts 0;
+BA_ "GenSigSendType" SG_ 854 IMMOCodeWarningLightSts 3;
+BA_ "Accuracy" SG_ 854 LHRDoorSts "-";
+BA_ "Event trans." SG_ 854 LHRDoorSts 0;
+BA_ "GenSigStartValue" SG_ 854 LHRDoorSts 0;
+BA_ "GenSigInactiveValue" SG_ 854 LHRDoorSts 0;
+BA_ "GenSigSendType" SG_ 854 LHRDoorSts 3;
+BA_ "Accuracy" SG_ 854 LowFuelWarningSts "-";
+BA_ "Event trans." SG_ 854 LowFuelWarningSts 0;
+BA_ "GenSigStartValue" SG_ 854 LowFuelWarningSts 0;
+BA_ "GenSigInactiveValue" SG_ 854 LowFuelWarningSts 0;
+BA_ "GenSigSendType" SG_ 854 LowFuelWarningSts 3;
+BA_ "Event trans." SG_ 854 NightAndDaySensorFailSts 0;
+BA_ "GenSigStartValue" SG_ 854 NightAndDaySensorFailSts 0;
+BA_ "GenSigInactiveValue" SG_ 854 NightAndDaySensorFailSts 0;
+BA_ "GenSigSendType" SG_ 854 NightAndDaySensorFailSts 3;
+BA_ "Accuracy" SG_ 854 ParkBrakeSts "-";
+BA_ "Event trans." SG_ 854 ParkBrakeSts 0;
+BA_ "GenSigStartValue" SG_ 854 ParkBrakeSts 0;
+BA_ "GenSigInactiveValue" SG_ 854 ParkBrakeSts 0;
+BA_ "GenSigSendType" SG_ 854 ParkBrakeSts 3;
+BA_ "Event trans." SG_ 854 PowerModeSts 1;
+BA_ "GenSigStartValue" SG_ 854 PowerModeSts 0;
+BA_ "GenSigInactiveValue" SG_ 854 PowerModeSts 0;
+BA_ "GenSigSendType" SG_ 854 PowerModeSts 7;
+BA_ "Accuracy" SG_ 854 PsngrDoorSts "-";
+BA_ "Event trans." SG_ 854 PsngrDoorSts 0;
+BA_ "GenSigStartValue" SG_ 854 PsngrDoorSts 0;
+BA_ "GenSigInactiveValue" SG_ 854 PsngrDoorSts 0;
+BA_ "GenSigSendType" SG_ 854 PsngrDoorSts 3;
+BA_ "Accuracy" SG_ 854 RainSensorFailSts "-";
+BA_ "Event trans." SG_ 854 RainSensorFailSts 1;
+BA_ "GenSigStartValue" SG_ 854 RainSensorFailSts 0;
+BA_ "GenSigInactiveValue" SG_ 854 RainSensorFailSts 0;
+BA_ "GenSigSendType" SG_ 854 RainSensorFailSts 7;
+BA_ "Accuracy" SG_ 854 RearTrunkEnableLastElSts "-";
+BA_ "Event trans." SG_ 854 RearTrunkEnableLastElSts 1;
+BA_ "GenSigStartValue" SG_ 854 RearTrunkEnableLastElSts 0;
+BA_ "GenSigInactiveValue" SG_ 854 RearTrunkEnableLastElSts 0;
+BA_ "GenSigSendType" SG_ 854 RearTrunkEnableLastElSts 7;
+BA_ "Accuracy" SG_ 854 RHatchSts "-";
+BA_ "Event trans." SG_ 854 RHatchSts 0;
+BA_ "GenSigStartValue" SG_ 854 RHatchSts 0;
+BA_ "GenSigInactiveValue" SG_ 854 RHatchSts 0;
+BA_ "GenSigSendType" SG_ 854 RHatchSts 3;
+BA_ "Accuracy" SG_ 854 RHRDoorSts "-";
+BA_ "Event trans." SG_ 854 RHRDoorSts 0;
+BA_ "GenSigStartValue" SG_ 854 RHRDoorSts 0;
+BA_ "GenSigInactiveValue" SG_ 854 RHRDoorSts 0;
+BA_ "GenSigSendType" SG_ 854 RHRDoorSts 3;
+BA_ "Event trans." SG_ 854 StopStartActivationSts 0;
+BA_ "GenSigStartValue" SG_ 854 StopStartActivationSts 0;
+BA_ "GenSigInactiveValue" SG_ 854 StopStartActivationSts 0;
+BA_ "GenSigSendType" SG_ 854 StopStartActivationSts 3;
+BA_ "Event trans." SG_ 854 StopStartVisualizationCode 0;
+BA_ "GenSigStartValue" SG_ 854 StopStartVisualizationCode 0;
+BA_ "GenSigInactiveValue" SG_ 854 StopStartVisualizationCode 0;
+BA_ "GenSigSendType" SG_ 854 StopStartVisualizationCode 3;
+BA_ "Accuracy" SG_ 854 SysEOLSts "-";
+BA_ "Event trans." SG_ 854 SysEOLSts 1;
+BA_ "GenSigStartValue" SG_ 854 SysEOLSts 0;
+BA_ "GenSigInactiveValue" SG_ 854 SysEOLSts 0;
+BA_ "GenSigSendType" SG_ 854 SysEOLSts 7;
+BA_ "Accuracy" SG_ 1132 BatteryChargeSts "5";
+BA_ "Event trans." SG_ 1132 BatteryChargeSts 1;
+BA_ "GenSigStartValue" SG_ 1132 BatteryChargeSts 0;
+BA_ "GenSigInactiveValue" SG_ 1132 BatteryChargeSts 0;
+BA_ "GenSigSendType" SG_ 1132 BatteryChargeSts 7;
+BA_ "Accuracy" SG_ 1132 BatteryVoltageLevel "0,05";
+BA_ "Event trans." SG_ 1132 BatteryVoltageLevel 1;
+BA_ "GenSigStartValue" SG_ 1132 BatteryVoltageLevel 0;
+BA_ "GenSigInactiveValue" SG_ 1132 BatteryVoltageLevel 0;
+BA_ "GenSigSendType" SG_ 1132 BatteryVoltageLevel 7;
+BA_ "Event trans." SG_ 1132 CmdIgn_FailSts 0;
+BA_ "GenSigStartValue" SG_ 1132 CmdIgn_FailSts 0;
+BA_ "GenSigInactiveValue" SG_ 1132 CmdIgn_FailSts 0;
+BA_ "GenSigSendType" SG_ 1132 CmdIgn_FailSts 3;
+BA_ "Event trans." SG_ 1132 CmdIgnSts 0;
+BA_ "GenSigStartValue" SG_ 1132 CmdIgnSts 0;
+BA_ "GenSigInactiveValue" SG_ 1132 CmdIgnSts 0;
+BA_ "GenSigSendType" SG_ 1132 CmdIgnSts 3;
+BA_ "Event trans." SG_ 1132 ExternalTemperatureC 1;
+BA_ "GenSigStartValue" SG_ 1132 ExternalTemperatureC 511;
+BA_ "GenSigInactiveValue" SG_ 1132 ExternalTemperatureC 0;
+BA_ "GenSigSendType" SG_ 1132 ExternalTemperatureC 7;
+BA_ "Event trans." SG_ 1132 ExternalTemperatureF 1;
+BA_ "GenSigStartValue" SG_ 1132 ExternalTemperatureF 511;
+BA_ "GenSigInactiveValue" SG_ 1132 ExternalTemperatureF 0;
+BA_ "GenSigSendType" SG_ 1132 ExternalTemperatureF 7;
+BA_ "Accuracy" SG_ 1132 ExternalTemperatureFailSts "-";
+BA_ "Event trans." SG_ 1132 ExternalTemperatureFailSts 1;
+BA_ "GenSigStartValue" SG_ 1132 ExternalTemperatureFailSts 0;
+BA_ "GenSigInactiveValue" SG_ 1132 ExternalTemperatureFailSts 0;
+BA_ "GenSigSendType" SG_ 1132 ExternalTemperatureFailSts 7;
+BA_ "Event trans." SG_ 1132 Int_Relay_FailSts 0;
+BA_ "GenSigStartValue" SG_ 1132 Int_Relay_FailSts 0;
+BA_ "GenSigInactiveValue" SG_ 1132 Int_Relay_FailSts 0;
+BA_ "GenSigSendType" SG_ 1132 Int_Relay_FailSts 3;
+BA_ "Event trans." SG_ 1132 InternalLightLevel 0;
+BA_ "GenSigStartValue" SG_ 1132 InternalLightLevel 5;
+BA_ "GenSigInactiveValue" SG_ 1132 InternalLightLevel 0;
+BA_ "GenSigSendType" SG_ 1132 InternalLightLevel 3;
+BA_ "Event trans." SG_ 1132 InternalLightSts 0;
+BA_ "GenSigStartValue" SG_ 1132 InternalLightSts 0;
+BA_ "GenSigInactiveValue" SG_ 1132 InternalLightSts 0;
+BA_ "GenSigSendType" SG_ 1132 InternalLightSts 3;
+BA_ "Event trans." SG_ 1132 TurnIndicationSts 0;
+BA_ "GenSigStartValue" SG_ 1132 TurnIndicationSts 0;
+BA_ "GenSigInactiveValue" SG_ 1132 TurnIndicationSts 0;
+BA_ "GenSigSendType" SG_ 1132 TurnIndicationSts 3;
+BA_ "Event trans." SG_ 994 AlternatorFail 1;
+BA_ "GenSigStartValue" SG_ 994 AlternatorFail 1;
+BA_ "GenSigInactiveValue" SG_ 994 AlternatorFail 0;
+BA_ "GenSigSendType" SG_ 994 AlternatorFail 7;
+BA_ "Accuracy" SG_ 994 EngineWaterTemp "-";
+BA_ "Event trans." SG_ 994 EngineWaterTemp 1;
+BA_ "GenSigStartValue" SG_ 994 EngineWaterTemp 0;
+BA_ "GenSigInactiveValue" SG_ 994 EngineWaterTemp 0;
+BA_ "GenSigSendType" SG_ 994 EngineWaterTemp 7;
+BA_ "Accuracy" SG_ 994 EngineWaterTempFailSts "-";
+BA_ "Event trans." SG_ 994 EngineWaterTempFailSts 1;
+BA_ "GenSigStartValue" SG_ 994 EngineWaterTempFailSts 0;
+BA_ "GenSigInactiveValue" SG_ 994 EngineWaterTempFailSts 0;
+BA_ "GenSigSendType" SG_ 994 EngineWaterTempFailSts 7;
+BA_ "Event trans." SG_ 994 PowertrainPrplsnActv 1;
+BA_ "GenSigStartValue" SG_ 994 PowertrainPrplsnActv 0;
+BA_ "GenSigInactiveValue" SG_ 994 PowertrainPrplsnActv 0;
+BA_ "GenSigSendType" SG_ 994 PowertrainPrplsnActv 7;
+BA_ "Event trans." SG_ 994 VehicleSpeedVSOSig 1;
+BA_ "GenSigStartValue" SG_ 994 VehicleSpeedVSOSig 0;
+BA_ "GenSigInactiveValue" SG_ 994 VehicleSpeedVSOSig 0;
+BA_ "GenSigSendType" SG_ 994 VehicleSpeedVSOSig 7;
+BA_ "Event trans." SG_ 994 VehicleSpeedVSOSigFailSts 1;
+BA_ "GenSigStartValue" SG_ 994 VehicleSpeedVSOSigFailSts 0;
+BA_ "GenSigInactiveValue" SG_ 994 VehicleSpeedVSOSigFailSts 0;
+BA_ "GenSigSendType" SG_ 994 VehicleSpeedVSOSigFailSts 7;
+BA_ "Event trans." SG_ 996 ReverseGearSts 1;
+BA_ "GenSigStartValue" SG_ 996 ReverseGearSts 0;
+BA_ "GenSigInactiveValue" SG_ 996 ReverseGearSts 0;
+BA_ "GenSigSendType" SG_ 996 ReverseGearSts 7;
+BA_ "Event trans." SG_ 998 AirTemp_Outsd 1;
+BA_ "GenSigStartValue" SG_ 998 AirTemp_Outsd 0;
+BA_ "GenSigInactiveValue" SG_ 998 AirTemp_Outsd 0;
+BA_ "GenSigSendType" SG_ 998 AirTemp_Outsd 7;
+BA_ "Event trans." SG_ 998 EngineSpeed 1;
+BA_ "GenSigStartValue" SG_ 998 EngineSpeed 0;
+BA_ "GenSigInactiveValue" SG_ 998 EngineSpeed 0;
+BA_ "GenSigSendType" SG_ 998 EngineSpeed 7;
+BA_ "Event trans." SG_ 998 EngineSpeedFailSts 1;
+BA_ "GenSigStartValue" SG_ 998 EngineSpeedFailSts 0;
+BA_ "GenSigInactiveValue" SG_ 998 EngineSpeedFailSts 0;
+BA_ "GenSigSendType" SG_ 998 EngineSpeedFailSts 7;
+BA_ "Accuracy" SG_ 1426 DDAFailSts "-";
+BA_ "Event trans." SG_ 1426 DDAFailSts 0;
+BA_ "GenSigStartValue" SG_ 1426 DDAFailSts 0;
+BA_ "GenSigInactiveValue" SG_ 1426 DDAFailSts 0;
+BA_ "GenSigSendType" SG_ 1426 DDAFailSts 3;
+BA_ "Event trans." SG_ 1426 MutingReq 0;
+BA_ "GenSigStartValue" SG_ 1426 MutingReq 0;
+BA_ "GenSigInactiveValue" SG_ 1426 MutingReq 0;
+BA_ "GenSigSendType" SG_ 1426 MutingReq 3;
+BA_ "Accuracy" SG_ 1426 WarningLevel "-";
+BA_ "Event trans." SG_ 1426 WarningLevel 0;
+BA_ "GenSigStartValue" SG_ 1426 WarningLevel 0;
+BA_ "GenSigInactiveValue" SG_ 1426 WarningLevel 0;
+BA_ "GenSigSendType" SG_ 1426 WarningLevel 3;
+BA_ "Accuracy" SG_ 1130 CompressorACReqSts "-";
+BA_ "Event trans." SG_ 1130 CompressorACReqSts 0;
+BA_ "GenSigStartValue" SG_ 1130 CompressorACReqSts 0;
+BA_ "GenSigInactiveValue" SG_ 1130 CompressorACReqSts 0;
+BA_ "GenSigSendType" SG_ 1130 CompressorACReqSts 3;
+BA_ "Accuracy" SG_ 1130 MaxDefrostSts "-";
+BA_ "Event trans." SG_ 1130 MaxDefrostSts 0;
+BA_ "GenSigStartValue" SG_ 1130 MaxDefrostSts 0;
+BA_ "GenSigInactiveValue" SG_ 1130 MaxDefrostSts 0;
+BA_ "GenSigSendType" SG_ 1130 MaxDefrostSts 3;
+BA_ "Accuracy" SG_ 1130 PowerModeSts_Climate "-";
+BA_ "Event trans." SG_ 1130 PowerModeSts_Climate 0;
+BA_ "GenSigStartValue" SG_ 1130 PowerModeSts_Climate 0;
+BA_ "GenSigInactiveValue" SG_ 1130 PowerModeSts_Climate 0;
+BA_ "GenSigSendType" SG_ 1130 PowerModeSts_Climate 3;
+BA_ "Accuracy" SG_ 1130 StopStartEnable "-";
+BA_ "Event trans." SG_ 1130 StopStartEnable 0;
+BA_ "GenSigStartValue" SG_ 1130 StopStartEnable 1;
+BA_ "GenSigInactiveValue" SG_ 1130 StopStartEnable 0;
+BA_ "GenSigSendType" SG_ 1130 StopStartEnable 3;
+BA_ "Event trans." SG_ 1462 SWSError 0;
+BA_ "GenSigStartValue" SG_ 1462 SWSError 0;
+BA_ "GenSigInactiveValue" SG_ 1462 SWSError 0;
+BA_ "GenSigSendType" SG_ 1462 SWSError 3;
+BA_ "Event trans." SG_ 1268 PAMAboveSpeed 0;
+BA_ "GenSigStartValue" SG_ 1268 PAMAboveSpeed 0;
+BA_ "GenSigInactiveValue" SG_ 1268 PAMAboveSpeed 0;
+BA_ "GenSigSendType" SG_ 1268 PAMAboveSpeed 1;
+BA_ "Accuracy" SG_ 1268 PAMSystemFault "-";
+BA_ "Event trans." SG_ 1268 PAMSystemFault 0;
+BA_ "GenSigStartValue" SG_ 1268 PAMSystemFault 0;
+BA_ "GenSigInactiveValue" SG_ 1268 PAMSystemFault 0;
+BA_ "GenSigSendType" SG_ 1268 PAMSystemFault 1;
+BA_ "Event trans." SG_ 1268 PAMSystemSts 0;
+BA_ "GenSigStartValue" SG_ 1268 PAMSystemSts 0;
+BA_ "GenSigInactiveValue" SG_ 1268 PAMSystemSts 0;
+BA_ "GenSigSendType" SG_ 1268 PAMSystemSts 1;
+BA_ "Event trans." SG_ 1268 RearSensorSts 0;
+BA_ "GenSigStartValue" SG_ 1268 RearSensorSts 0;
+BA_ "GenSigInactiveValue" SG_ 1268 RearSensorSts 0;
+BA_ "GenSigSendType" SG_ 1268 RearSensorSts 1;
+BA_ "Event trans." SG_ 1458 BUBFailSts 0;
+BA_ "GenSigStartValue" SG_ 1458 BUBFailSts 0;
+BA_ "GenSigInactiveValue" SG_ 1458 BUBFailSts 0;
+BA_ "GenSigSendType" SG_ 1458 BUBFailSts 3;
+BA_ "Event trans." SG_ 1458 GPSFailSts 0;
+BA_ "GenSigStartValue" SG_ 1458 GPSFailSts 0;
+BA_ "GenSigInactiveValue" SG_ 1458 GPSFailSts 0;
+BA_ "GenSigSendType" SG_ 1458 GPSFailSts 3;
+BA_ "Event trans." SG_ 1458 LTESts 0;
+BA_ "GenSigStartValue" SG_ 1458 LTESts 0;
+BA_ "GenSigInactiveValue" SG_ 1458 LTESts 0;
+BA_ "GenSigSendType" SG_ 1458 LTESts 3;
+BA_ "Event trans." SG_ 1458 NetConnection 0;
+BA_ "GenSigStartValue" SG_ 1458 NetConnection 0;
+BA_ "GenSigInactiveValue" SG_ 1458 NetConnection 0;
+BA_ "GenSigSendType" SG_ 1458 NetConnection 3;
+BA_ "Event trans." SG_ 1458 PowerModeSts_TBM 0;
+BA_ "GenSigStartValue" SG_ 1458 PowerModeSts_TBM 0;
+BA_ "GenSigInactiveValue" SG_ 1458 PowerModeSts_TBM 0;
+BA_ "GenSigSendType" SG_ 1458 PowerModeSts_TBM 3;
+BA_ "Event trans." SG_ 1458 SignalStrength 0;
+BA_ "GenSigStartValue" SG_ 1458 SignalStrength 0;
+BA_ "GenSigInactiveValue" SG_ 1458 SignalStrength 0;
+BA_ "GenSigSendType" SG_ 1458 SignalStrength 3;
+BA_ "Event trans." SG_ 1458 SOSFailSts 0;
+BA_ "GenSigStartValue" SG_ 1458 SOSFailSts 0;
+BA_ "GenSigInactiveValue" SG_ 1458 SOSFailSts 0;
+BA_ "GenSigSendType" SG_ 1458 SOSFailSts 3;
+BA_ "Event trans." SG_ 1458 SystemFailSts 0;
+BA_ "GenSigStartValue" SG_ 1458 SystemFailSts 0;
+BA_ "GenSigInactiveValue" SG_ 1458 SystemFailSts 0;
+BA_ "GenSigSendType" SG_ 1458 SystemFailSts 3;
+BA_ "Accuracy" SG_ 1470 PowerModeSts_Telematic "-";
+BA_ "Event trans." SG_ 1470 PowerModeSts_Telematic 0;
+BA_ "GenSigStartValue" SG_ 1470 PowerModeSts_Telematic 0;
+BA_ "GenSigInactiveValue" SG_ 1470 PowerModeSts_Telematic 0;
+BA_ "GenSigSendType" SG_ 1470 PowerModeSts_Telematic 3;
+BA_ "Accuracy" SG_ 1470 PowerSts_Telematic "-";
+BA_ "Event trans." SG_ 1470 PowerSts_Telematic 0;
+BA_ "GenSigStartValue" SG_ 1470 PowerSts_Telematic 0;
+BA_ "GenSigInactiveValue" SG_ 1470 PowerSts_Telematic 0;
+BA_ "GenSigSendType" SG_ 1470 PowerSts_Telematic 3;
+BA_ "Event trans." SG_ 750 Command_01Sts 0;
+BA_ "GenSigStartValue" SG_ 750 Command_01Sts 0;
+BA_ "GenSigInactiveValue" SG_ 750 Command_01Sts 0;
+BA_ "GenSigSendType" SG_ 750 Command_01Sts 3;
+BA_ "Event trans." SG_ 750 Command_02Sts 0;
+BA_ "GenSigStartValue" SG_ 750 Command_02Sts 0;
+BA_ "GenSigInactiveValue" SG_ 750 Command_02Sts 0;
+BA_ "GenSigSendType" SG_ 750 Command_02Sts 3;
+BA_ "Event trans." SG_ 750 Command_03Sts 0;
+BA_ "GenSigStartValue" SG_ 750 Command_03Sts 0;
+BA_ "GenSigInactiveValue" SG_ 750 Command_03Sts 0;
+BA_ "GenSigSendType" SG_ 750 Command_03Sts 3;
+BA_ "Event trans." SG_ 750 Command_04Sts 0;
+BA_ "GenSigStartValue" SG_ 750 Command_04Sts 0;
+BA_ "GenSigInactiveValue" SG_ 750 Command_04Sts 0;
+BA_ "GenSigSendType" SG_ 750 Command_04Sts 3;
+BA_ "Event trans." SG_ 750 Command_05Sts 0;
+BA_ "GenSigStartValue" SG_ 750 Command_05Sts 0;
+BA_ "GenSigInactiveValue" SG_ 750 Command_05Sts 0;
+BA_ "GenSigSendType" SG_ 750 Command_05Sts 3;
+BA_ "Event trans." SG_ 750 Command_06Sts 0;
+BA_ "GenSigStartValue" SG_ 750 Command_06Sts 0;
+BA_ "GenSigInactiveValue" SG_ 750 Command_06Sts 0;
+BA_ "GenSigSendType" SG_ 750 Command_06Sts 3;
+BA_ "Event trans." SG_ 750 Command_07Sts 0;
+BA_ "GenSigStartValue" SG_ 750 Command_07Sts 0;
+BA_ "GenSigInactiveValue" SG_ 750 Command_07Sts 0;
+BA_ "GenSigSendType" SG_ 750 Command_07Sts 3;
+BA_ "Event trans." SG_ 750 Command_08Sts 0;
+BA_ "GenSigStartValue" SG_ 750 Command_08Sts 0;
+BA_ "GenSigInactiveValue" SG_ 750 Command_08Sts 0;
+BA_ "GenSigSendType" SG_ 750 Command_08Sts 3;
+BA_ "Event trans." SG_ 750 Command_09Sts 0;
+BA_ "GenSigStartValue" SG_ 750 Command_09Sts 0;
+BA_ "GenSigInactiveValue" SG_ 750 Command_09Sts 0;
+BA_ "GenSigSendType" SG_ 750 Command_09Sts 3;
+BA_ "Event trans." SG_ 750 Command_10Sts 0;
+BA_ "GenSigStartValue" SG_ 750 Command_10Sts 0;
+BA_ "GenSigInactiveValue" SG_ 750 Command_10Sts 0;
+BA_ "GenSigSendType" SG_ 750 Command_10Sts 3;
+BA_ "Event trans." SG_ 750 Command_11Sts 0;
+BA_ "GenSigStartValue" SG_ 750 Command_11Sts 0;
+BA_ "GenSigInactiveValue" SG_ 750 Command_11Sts 0;
+BA_ "GenSigSendType" SG_ 750 Command_11Sts 3;
+BA_ "Event trans." SG_ 750 Command_12Sts 0;
+BA_ "GenSigStartValue" SG_ 750 Command_12Sts 0;
+BA_ "GenSigInactiveValue" SG_ 750 Command_12Sts 0;
+BA_ "GenSigSendType" SG_ 750 Command_12Sts 3;
+BA_ "Event trans." SG_ 750 Command_13Sts 0;
+BA_ "GenSigStartValue" SG_ 750 Command_13Sts 0;
+BA_ "GenSigInactiveValue" SG_ 750 Command_13Sts 0;
+BA_ "GenSigSendType" SG_ 750 Command_13Sts 3;
+BA_ "Event trans." SG_ 750 Command_14Sts 0;
+BA_ "GenSigStartValue" SG_ 750 Command_14Sts 0;
+BA_ "GenSigInactiveValue" SG_ 750 Command_14Sts 0;
+BA_ "GenSigSendType" SG_ 750 Command_14Sts 3;
+BA_ "Event trans." SG_ 750 Command_15Sts 0;
+BA_ "GenSigStartValue" SG_ 750 Command_15Sts 0;
+BA_ "GenSigInactiveValue" SG_ 750 Command_15Sts 0;
+BA_ "GenSigSendType" SG_ 750 Command_15Sts 3;
+BA_ "Accuracy" SG_ 1892 Day1 "-";
+BA_ "Event trans." SG_ 1892 Day1 1;
+BA_ "GenSigStartValue" SG_ 1892 Day1 0;
+BA_ "GenSigInactiveValue" SG_ 1892 Day1 0;
+BA_ "GenSigSendType" SG_ 1892 Day1 7;
+BA_ "Accuracy" SG_ 1892 Day2 "-";
+BA_ "Event trans." SG_ 1892 Day2 1;
+BA_ "GenSigStartValue" SG_ 1892 Day2 0;
+BA_ "GenSigInactiveValue" SG_ 1892 Day2 0;
+BA_ "GenSigSendType" SG_ 1892 Day2 7;
+BA_ "Accuracy" SG_ 1892 Hour1 "-";
+BA_ "Event trans." SG_ 1892 Hour1 1;
+BA_ "GenSigStartValue" SG_ 1892 Hour1 0;
+BA_ "GenSigInactiveValue" SG_ 1892 Hour1 0;
+BA_ "GenSigSendType" SG_ 1892 Hour1 7;
+BA_ "Accuracy" SG_ 1892 Hour2 "-";
+BA_ "Event trans." SG_ 1892 Hour2 1;
+BA_ "GenSigStartValue" SG_ 1892 Hour2 0;
+BA_ "GenSigInactiveValue" SG_ 1892 Hour2 0;
+BA_ "GenSigSendType" SG_ 1892 Hour2 7;
+BA_ "Accuracy" SG_ 1892 Minute1 "-";
+BA_ "Event trans." SG_ 1892 Minute1 1;
+BA_ "GenSigStartValue" SG_ 1892 Minute1 0;
+BA_ "GenSigInactiveValue" SG_ 1892 Minute1 0;
+BA_ "GenSigSendType" SG_ 1892 Minute1 7;
+BA_ "Accuracy" SG_ 1892 Minute2 "-";
+BA_ "Event trans." SG_ 1892 Minute2 1;
+BA_ "GenSigStartValue" SG_ 1892 Minute2 0;
+BA_ "GenSigInactiveValue" SG_ 1892 Minute2 0;
+BA_ "GenSigSendType" SG_ 1892 Minute2 7;
+BA_ "Accuracy" SG_ 1892 Month1 "-";
+BA_ "Event trans." SG_ 1892 Month1 1;
+BA_ "GenSigStartValue" SG_ 1892 Month1 0;
+BA_ "GenSigInactiveValue" SG_ 1892 Month1 0;
+BA_ "GenSigSendType" SG_ 1892 Month1 7;
+BA_ "Accuracy" SG_ 1892 Month2 "-";
+BA_ "Event trans." SG_ 1892 Month2 1;
+BA_ "GenSigStartValue" SG_ 1892 Month2 0;
+BA_ "GenSigInactiveValue" SG_ 1892 Month2 0;
+BA_ "GenSigSendType" SG_ 1892 Month2 7;
+BA_ "Accuracy" SG_ 1892 Year1 "-";
+BA_ "Event trans." SG_ 1892 Year1 1;
+BA_ "GenSigStartValue" SG_ 1892 Year1 0;
+BA_ "GenSigInactiveValue" SG_ 1892 Year1 0;
+BA_ "GenSigSendType" SG_ 1892 Year1 7;
+BA_ "Accuracy" SG_ 1892 Year2 "-";
+BA_ "Event trans." SG_ 1892 Year2 1;
+BA_ "GenSigStartValue" SG_ 1892 Year2 0;
+BA_ "GenSigInactiveValue" SG_ 1892 Year2 0;
+BA_ "GenSigSendType" SG_ 1892 Year2 7;
+BA_ "Accuracy" SG_ 1892 Year3 "-";
+BA_ "Event trans." SG_ 1892 Year3 1;
+BA_ "GenSigStartValue" SG_ 1892 Year3 0;
+BA_ "GenSigInactiveValue" SG_ 1892 Year3 0;
+BA_ "GenSigSendType" SG_ 1892 Year3 7;
+BA_ "Accuracy" SG_ 1892 Year4 "-";
+BA_ "Event trans." SG_ 1892 Year4 1;
+BA_ "GenSigStartValue" SG_ 1892 Year4 0;
+BA_ "GenSigInactiveValue" SG_ 1892 Year4 0;
+BA_ "GenSigSendType" SG_ 1892 Year4 7;
+BA_ "Accuracy" SG_ 1472 AverageFuelConsumptionAPlus "-";
+BA_ "Event trans." SG_ 1472 AverageFuelConsumptionAPlus 0;
+BA_ "GenSigStartValue" SG_ 1472 AverageFuelConsumptionAPlus 0;
+BA_ "GenSigInactiveValue" SG_ 1472 AverageFuelConsumptionAPlus 0;
+BA_ "GenSigSendType" SG_ 1472 AverageFuelConsumptionAPlus 3;
+BA_ "Accuracy" SG_ 1472 AverageSpeedAPlus "-";
+BA_ "Event trans." SG_ 1472 AverageSpeedAPlus 0;
+BA_ "GenSigStartValue" SG_ 1472 AverageSpeedAPlus 0;
+BA_ "GenSigInactiveValue" SG_ 1472 AverageSpeedAPlus 0;
+BA_ "GenSigSendType" SG_ 1472 AverageSpeedAPlus 3;
+BA_ "Accuracy" SG_ 1472 PartialOdometerAPlus "-";
+BA_ "Event trans." SG_ 1472 PartialOdometerAPlus 0;
+BA_ "GenSigStartValue" SG_ 1472 PartialOdometerAPlus 0;
+BA_ "GenSigInactiveValue" SG_ 1472 PartialOdometerAPlus 0;
+BA_ "GenSigSendType" SG_ 1472 PartialOdometerAPlus 3;
+BA_ "Accuracy" SG_ 1472 TravelingTimeAPlus_Hour "-";
+BA_ "Event trans." SG_ 1472 TravelingTimeAPlus_Hour 0;
+BA_ "GenSigStartValue" SG_ 1472 TravelingTimeAPlus_Hour 0;
+BA_ "GenSigInactiveValue" SG_ 1472 TravelingTimeAPlus_Hour 0;
+BA_ "GenSigSendType" SG_ 1472 TravelingTimeAPlus_Hour 3;
+BA_ "Accuracy" SG_ 1472 TravelingTimeAPlus_Minute "-";
+BA_ "Event trans." SG_ 1472 TravelingTimeAPlus_Minute 0;
+BA_ "GenSigStartValue" SG_ 1472 TravelingTimeAPlus_Minute 0;
+BA_ "GenSigInactiveValue" SG_ 1472 TravelingTimeAPlus_Minute 0;
+BA_ "GenSigSendType" SG_ 1472 TravelingTimeAPlus_Minute 3;
+BA_ "Accuracy" SG_ 1472 TravelingTimeAPlus_Second "-";
+BA_ "Event trans." SG_ 1472 TravelingTimeAPlus_Second 1;
+BA_ "GenSigStartValue" SG_ 1472 TravelingTimeAPlus_Second 0;
+BA_ "GenSigInactiveValue" SG_ 1472 TravelingTimeAPlus_Second 0;
+BA_ "GenSigSendType" SG_ 1472 TravelingTimeAPlus_Second 7;
+BA_ "Accuracy" SG_ 1888 AutonomyDistance "-";
+BA_ "Event trans." SG_ 1888 AutonomyDistance 1;
+BA_ "GenSigStartValue" SG_ 1888 AutonomyDistance 0;
+BA_ "GenSigInactiveValue" SG_ 1888 AutonomyDistance 0;
+BA_ "GenSigSendType" SG_ 1888 AutonomyDistance 7;
+BA_ "Accuracy" SG_ 1888 InstantaneousFuelConsumption1 "-";
+BA_ "Event trans." SG_ 1888 InstantaneousFuelConsumption1 1;
+BA_ "GenSigStartValue" SG_ 1888 InstantaneousFuelConsumption1 0;
+BA_ "GenSigInactiveValue" SG_ 1888 InstantaneousFuelConsumption1 0;
+BA_ "GenSigSendType" SG_ 1888 InstantaneousFuelConsumption1 7;
+BA_ "Accuracy" SG_ 1888 InstantaneousFuelConsumption2 "-";
+BA_ "Event trans." SG_ 1888 InstantaneousFuelConsumption2 1;
+BA_ "GenSigStartValue" SG_ 1888 InstantaneousFuelConsumption2 0;
+BA_ "GenSigInactiveValue" SG_ 1888 InstantaneousFuelConsumption2 0;
+BA_ "GenSigSendType" SG_ 1888 InstantaneousFuelConsumption2 7;
+BA_ "Accuracy" SG_ 1888 InstantaneousFuelConsumption3 "-";
+BA_ "Event trans." SG_ 1888 InstantaneousFuelConsumption3 1;
+BA_ "GenSigStartValue" SG_ 1888 InstantaneousFuelConsumption3 0;
+BA_ "GenSigInactiveValue" SG_ 1888 InstantaneousFuelConsumption3 0;
+BA_ "GenSigSendType" SG_ 1888 InstantaneousFuelConsumption3 7;
+BA_ "Accuracy" SG_ 1888 TotalOdometer "-";
+BA_ "Event trans." SG_ 1888 TotalOdometer 1;
+BA_ "GenSigStartValue" SG_ 1888 TotalOdometer 0;
+BA_ "GenSigInactiveValue" SG_ 1888 TotalOdometer 0;
+BA_ "GenSigSendType" SG_ 1888 TotalOdometer 7;
+BA_ "Accuracy" SG_ 1476 AverageFuelConsumptionBPlus "-";
+BA_ "Event trans." SG_ 1476 AverageFuelConsumptionBPlus 0;
+BA_ "GenSigStartValue" SG_ 1476 AverageFuelConsumptionBPlus 0;
+BA_ "GenSigInactiveValue" SG_ 1476 AverageFuelConsumptionBPlus 0;
+BA_ "GenSigSendType" SG_ 1476 AverageFuelConsumptionBPlus 3;
+BA_ "Accuracy" SG_ 1476 AverageSpeedBPlus "+/- 0,1";
+BA_ "Event trans." SG_ 1476 AverageSpeedBPlus 0;
+BA_ "GenSigStartValue" SG_ 1476 AverageSpeedBPlus 0;
+BA_ "GenSigInactiveValue" SG_ 1476 AverageSpeedBPlus 0;
+BA_ "GenSigSendType" SG_ 1476 AverageSpeedBPlus 3;
+BA_ "Accuracy" SG_ 1476 PartialOdometerBPlus "+/- 0,1";
+BA_ "Event trans." SG_ 1476 PartialOdometerBPlus 0;
+BA_ "GenSigStartValue" SG_ 1476 PartialOdometerBPlus 0;
+BA_ "GenSigInactiveValue" SG_ 1476 PartialOdometerBPlus 0;
+BA_ "GenSigSendType" SG_ 1476 PartialOdometerBPlus 3;
+BA_ "Accuracy" SG_ 1476 TravelingTimeBPlus_Hour "-";
+BA_ "Event trans." SG_ 1476 TravelingTimeBPlus_Hour 0;
+BA_ "GenSigStartValue" SG_ 1476 TravelingTimeBPlus_Hour 0;
+BA_ "GenSigInactiveValue" SG_ 1476 TravelingTimeBPlus_Hour 0;
+BA_ "GenSigSendType" SG_ 1476 TravelingTimeBPlus_Hour 3;
+BA_ "Accuracy" SG_ 1476 TravelingTimeBPlus_Minute "-";
+BA_ "Event trans." SG_ 1476 TravelingTimeBPlus_Minute 0;
+BA_ "GenSigStartValue" SG_ 1476 TravelingTimeBPlus_Minute 0;
+BA_ "GenSigInactiveValue" SG_ 1476 TravelingTimeBPlus_Minute 0;
+BA_ "GenSigSendType" SG_ 1476 TravelingTimeBPlus_Minute 3;
+BA_ "Accuracy" SG_ 1476 TravelingTimeBPlus_Second "-";
+BA_ "Event trans." SG_ 1476 TravelingTimeBPlus_Second 1;
+BA_ "GenSigStartValue" SG_ 1476 TravelingTimeBPlus_Second 0;
+BA_ "GenSigInactiveValue" SG_ 1476 TravelingTimeBPlus_Second 0;
+BA_ "GenSigSendType" SG_ 1476 TravelingTimeBPlus_Second 7;
+BA_ "Event trans." SG_ 992 VIN_DATA 1;
+BA_ "GenSigStartValue" SG_ 992 VIN_DATA 0;
+BA_ "GenSigInactiveValue" SG_ 992 VIN_DATA 0;
+BA_ "GenSigSendType" SG_ 992 VIN_DATA 7;
+BA_ "Event trans." SG_ 992 VIN_MSG 1;
+BA_ "GenSigStartValue" SG_ 992 VIN_MSG 3;
+BA_ "GenSigInactiveValue" SG_ 992 VIN_MSG 0;
+BA_ "GenSigSendType" SG_ 992 VIN_MSG 7;
+BA_ "NmType" "FIAT";
+BA_ "Baudrate" 125000;
+BA_ "DBName" "CAN_BH_Vehicle";
+BA_ "VersionWeek" 10;
+BA_ "VersionYear" 24;
+VAL_ 1985 VehicleArchitectureInfo 0 "Architecture_Not_Available" 1 "PowernetI" 2 "PowernetII" 3 "CUSW" 4 "AtlantisLow" 5 "AtlantisMidCore" 6 "AtlantisHigh" 7 "AtlantisMidAlfa";
+VAL_ 1506 LockUnlockVehicleSts 0 "All_Door_Unlocked" 1 "Driver_Door_Unlocked" 2 "Locked" 3 "Passenger_Door_Unlocked" 4 "Driver_And_Passenger_Doors_Unlocked" 5 "Rear_Door_Unlocked" 6 "Front_Door_Unlocked";
+VAL_ 746 ParkingLightsSts 0 "OFF" 1 "ON";
+VAL_ 1327 BSG_States 0 "Neutral" 1 "e_Starter" 2 "e_Assist" 3 "e_Alternator" 4 "e_Regen";
+VAL_ 1327 SOC_Li 255 "SNA";
+VAL_ 224 DisplayedSpeedSign 0 "Sign_Not_Detected" 1 "Speed_Limit_1" 2 "Speed_Limit_2" 3 "Speed_Limit_3" 4 "Speed_Limit_4" 5 "Speed_Limit_5" 6 "Speed_Limit_6" 7 "Speed_Limit_7" 8 "Speed_Limit_8" 9 "Speed_Limit_9" 10 "Speed_Limit_10" 11 "Speed_Limit_11" 12 "Speed_Limit_12" 13 "Speed_Limit_13" 14 "Speed_Limit_14" 15 "Speed_Limit_15" 16 "Speed_Limit_16" 17 "Speed_Limit_17" 18 "Speed_Limit_18" 19 "Speed_Limit_19" 20 "Speed_Limit_20" 21 "Speed_Limit_21" 22 "Speed_Limit_22" 23 "Speed_Limit_23" 24 "Speed_Limit_24" 25 "Speed_Limit_25" 26 "Speed_Limit_26" 27 "Speed_Limit_27" 28 "Speed_Limit_28" 29 "Speed_Limit_29" 30 "Speed_Limit_30" 31 "Speed_Limit_31" 32 "Speed_Limit_32" 33 "Speed_Limit_33" 34 "Speed_Limit_34" 35 "Speed_Limit_35" 36 "Speed_Limit_36" 37 "Speed_Limit_37" 38 "Speed_Limit_38" 39 "Speed_Limit_39" 40 "Speed_Limit_40" 41 "Speed_Limit_41" 42 "Speed_Limit_42" 43 "Speed_Limit_43" 44 "Speed_Limit_44" 45 "Speed_Limit_45" 46 "Speed_Limit_46" 47 "Speed_Limit_47" 48 "Speed_Limit_48" 49 "Speed_Limit_49" 50 "Speed_Limit_50" 51 "Speed_Limit_51" 52 "Speed_Limit_52" 53 "Speed_Limit_53" 54 "Speed_Limit_54" 55 "Speed_Limit_55" 56 "Speed_Limit_56" 57 "Speed_Limit_57" 58 "Speed_Limit_58" 59 "Speed_Limit_59" 60 "Speed_Limit_60" 61 "Speed_Limit_61" 62 "Speed_Limit_62" 63 "Speed_Limit_63" 64 "Speed_Limit_64" 65 "Speed_Limit_65" 66 "Speed_Limit_66" 67 "Speed_Limit_67" 68 "Speed_Limit_68" 69 "Speed_Limit_69" 70 "Speed_Limit_70" 71 "Speed_Limit_71" 72 "Speed_Limit_72" 73 "Speed_Limit_73" 74 "Speed_Limit_74" 75 "Speed_Limit_75" 76 "Speed_Limit_76" 77 "Speed_Limit_77" 78 "Speed_Limit_78" 79 "Speed_Limit_79" 80 "Speed_Limit_80" 81 "Speed_Limit_81" 82 "Speed_Limit_82" 83 "Speed_Limit_83" 84 "Speed_Limit_84" 85 "Speed_Limit_85" 86 "Speed_Limit_86" 87 "Speed_Limit_87" 88 "Speed_Limit_88" 89 "Speed_Limit_89" 90 "Speed_Limit_90" 91 "Speed_Limit_91" 92 "Speed_Limit_92" 93 "Speed_Limit_93" 94 "Speed_Limit_94" 95 "Speed_Limit_95" 96 "Speed_Limit_96" 97 "Speed_Limit_97" 98 "Speed_Limit_98" 99 "Speed_Limit_99" 100 "Speed_Limit_100" 101 "Speed_Limit_101" 102 "Speed_Limit_102" 103 "Speed_Limit_103" 104 "Speed_Limit_104" 105 "Speed_Limit_105" 106 "Speed_Limit_106" 107 "Speed_Limit_107" 108 "Speed_Limit_108" 109 "Speed_Limit_109" 110 "Speed_Limit_110" 111 "Speed_Limit_111" 112 "Speed_Limit_112" 113 "Speed_Limit_113" 114 "Speed_Limit_114" 115 "Speed_Limit_115" 116 "Speed_Limit_116" 117 "Speed_Limit_117" 118 "Speed_Limit_118" 119 "Speed_Limit_119" 120 "Speed_Limit_120" 121 "Speed_Limit_121" 122 "Speed_Limit_122" 123 "Speed_Limit_123" 124 "Speed_Limit_124" 125 "Speed_Limit_125" 126 "Speed_Limit_126" 127 "Speed_Limit_127" 128 "Speed_Limit_128" 129 "Speed_Limit_129" 130 "Speed_Limit_130" 131 "Speed_Limit_131" 132 "Speed_Limit_132" 133 "Speed_Limit_133" 134 "Speed_Limit_134" 135 "Speed_Limit_135" 136 "Speed_Limit_136" 137 "Speed_Limit_137" 138 "Speed_Limit_138" 139 "Speed_Limit_139" 140 "Speed_Limit_140" 141 "Speed_Limit_141" 142 "Speed_Limit_142" 143 "Speed_Limit_143" 144 "Speed_Limit_144" 145 "Speed_Limit_145" 146 "Speed_Limit_146" 147 "Speed_Limit_147" 148 "Speed_Limit_148" 149 "Speed_Limit_149" 150 "Speed_Limit_150" 151 "Speed_Limit_151" 152 "Speed_Limit_152" 153 "Speed_Limit_153" 154 "Speed_Limit_154" 155 "Speed_Limit_155" 156 "Speed_Limit_156" 157 "Speed_Limit_157" 158 "Speed_Limit_158" 159 "Speed_Limit_159" 160 "Speed_Limit_160" 161 "Speed_Limit_161" 162 "Speed_Limit_162" 163 "Speed_Limit_163" 164 "Speed_Limit_164" 165 "Speed_Limit_165" 166 "Speed_Limit_166" 167 "Speed_Limit_167" 168 "Speed_Limit_168" 169 "Speed_Limit_169" 170 "Speed_Limit_170" 171 "Speed_Limit_171" 172 "Speed_Limit_172" 173 "Speed_Limit_173" 174 "Speed_Limit_174" 175 "Speed_Limit_175" 176 "Speed_Limit_176" 177 "Speed_Limit_177" 178 "Speed_Limit_178" 179 "Speed_Limit_179" 180 "Speed_Limit_180" 181 "Speed_Limit_181" 182 "Speed_Limit_182" 183 "Speed_Limit_183" 184 "Speed_Limit_184" 185 "Speed_Limit_185" 186 "Speed_Limit_186" 187 "Speed_Limit_187" 188 "Speed_Limit_188" 189 "Speed_Limit_189" 190 "Speed_Limit_190" 191 "Speed_Limit_191" 192 "Speed_Limit_192" 193 "Speed_Limit_193" 194 "Speed_Limit_194" 195 "Speed_Limit_195" 196 "Speed_Limit_196" 197 "Speed_Limit_197" 198 "Speed_Limit_198" 199 "Speed_Limit_199" 200 "Speed_Limit_200" 201 "Speed_Limit_201" 202 "Speed_Limit_202" 203 "Speed_Limit_203" 204 "Speed_Limit_204" 205 "Speed_Limit_205" 206 "Speed_Limit_206" 207 "Speed_Limit_207" 208 "Speed_Limit_208" 209 "Speed_Limit_209" 210 "Speed_Limit_210" 211 "Speed_Limit_211" 212 "Speed_Limit_212" 213 "Speed_Limit_213" 214 "Speed_Limit_214" 215 "Speed_Limit_215" 216 "Speed_Limit_216" 217 "Speed_Limit_217" 218 "Speed_Limit_218" 219 "Speed_Limit_219" 220 "Speed_Limit_220" 221 "Speed_Limit_221" 222 "Speed_Limit_222" 223 "Speed_Limit_223" 224 "Speed_Limit_224" 225 "Speed_Limit_225" 226 "Speed_Limit_226" 227 "Speed_Limit_227" 228 "Speed_Limit_228" 229 "Speed_Limit_229" 230 "Speed_Limit_230" 231 "Speed_Limit_231" 232 "Speed_Limit_232" 233 "Speed_Limit_233" 254 "Speed_Limit_Unlimited" 255 "End_Speed_Limit";
+VAL_ 1522 SLI_CS_CONFIDENCE_LEVEL 127 "Unknown";
+VAL_ 1522 SLI_CS_COUNTRY_CODE 1023 "Unknown";
+VAL_ 1522 SLI_CS_ROAD_TYPE 0 "City" 1 "Highway" 2 "Expressway" 3 "NonUrbanRoads" 4 "BicyleRoad" 5 "Pedestrian" 6 "School" 7 "SharedSpace" 15 "Unknown";
+VAL_ 1522 SLI_CS_SPEED_LIMIT 0 "Unknown" 255 "Unlimited";
+VAL_ 852 AHBFeature 0 "OFF" 1 "ON";
+VAL_ 852 AlertLightsON 0 "OFF" 1 "ON";
+VAL_ 852 DRLFault 0 "False" 1 "True";
+VAL_ 852 FollowMeHomeReqSts 0 "Not_Active" 1 "Active";
+VAL_ 852 FrontFogLightSts 0 "OFF" 1 "ON";
+VAL_ 852 HighBeamSts 0 "OFF" 1 "ON";
+VAL_ 852 L_TurnLightActivationSts 0 "Not_Active" 1 "Active";
+VAL_ 852 LHParkingLightSts 0 "OFF" 1 "ON";
+VAL_ 852 LHTurnLightFault 0 "False" 1 "True";
+VAL_ 852 LHTurnSignalSts 0 "OFF" 1 "ON";
+VAL_ 852 LowBeamFault 0 "False" 1 "True";
+VAL_ 852 LowBeamSts 0 "OFF" 1 "ON";
+VAL_ 852 ParkingLightFault 0 "False" 1 "True";
+VAL_ 852 PlateLightFault 0 "False" 1 "True";
+VAL_ 852 R_TurnLightActivationSts 0 "Not_Active" 1 "Active";
+VAL_ 852 RearFogLightFault 0 "False" 1 "True";
+VAL_ 852 RearFogLightSts 0 "OFF" 1 "ON";
+VAL_ 852 ReverseGearLightFault 0 "False" 1 "True";
+VAL_ 852 RHeatedWindowSts 0 "OFF" 1 "ON";
+VAL_ 852 RHParkingLightSts 0 "OFF" 1 "ON";
+VAL_ 852 RHTurnLightFault 0 "False" 1 "True";
+VAL_ 852 RHTurnSignalSts 0 "OFF" 1 "ON";
+VAL_ 852 StopLightFault 0 "False" 1 "True";
+VAL_ 852 StopLightSts 0 "OFF" 1 "ON";
+VAL_ 1270 AHBFault 0 "OFF" 1 "ON";
+VAL_ 1270 DisplaySts 0 "LaneSense_OFF" 1 "LaneSense_ON_HF_ NotA" 2 "SingleLine_Left " 3 "SingleLine_Right" 4 "ON_HF_NotA_NHTSA_on_Left" 5 "ON_HF_NotA_NHTSA _on_Right" 6 "ON_HF_Armed" 7 "ON_HF_Left_SingleLine_Left" 8 "ON_HF_Left_side" 9 "ON_HF_Right_SingleLine_Right " 10 "ON_HF_Right_side" 11 "ON_HF_Left_ NHTSA_on_Left" 12 "ON_HF_Right_NHTSA_on_Right" 13 "ON" 14 "ON_HF_Left_RoadEdge" 15 "ON_HF_Right_RoadEdge" 16 "ON_HF_SingleLeft_NHTSA_RoadEdge" 17 "ON_HF_SingleRight_NHTSA_RoadEdge" 18 "ON_HF_SingleLeft_RoadEdge" 19 "ON_HF_SingleRight_RoadEdge" 20 "ON_HF_SingleLeft_NHTSA" 21 "ON_HF_SingleRight_NHTSA" 22 "ON_HF_Left_NHTSA_RoadEdge" 23 "ON_HF_Right_NHTSA_RoadEdge" 24 "ON_HF_Stay_In_Lane_White" 25 "ON_HF_Stay_In_Lane_Green" 26 "ON_HF_Stay_In_Lane_Yellow" 27 "ON_HF_Stay_In_Lane_Yellow_Flashing" 88 "ELK_HF_Left_NHTSA_on_Left" 89 "ELK_HF_Right_NHTSA_on_Right" 90 "ELK_HF_Left_NHTSA_RoadEdge" 91 "ELK_HF_Right_NHTSA_RoadEdge" 92 "ELK_HF_Left_RoadEdge" 93 "ELK_HF_Right_RoadEdge" 94 "ELK_HF_Left" 95 "ELK_HF_Right" 97 "ON_HF_NotA_NoHands" 98 "SingleLine_Left_marker_NoHands" 99 "SingleLine_Right_marker_NoHands" 100 "ON_HF_NotA_NHTSA_on_Left_NoHand" 101 "ON_HF_NotA_NHTSA_on_Right_NoHand" 102 "ON_HF_Armed_NoHands" 103 "ON_HF_Left_SingleLine_Left_NoHand" 104 "ON_HF_Left_NoHands" 105 "ON_HF_Right_ SingleLine_R_NoHand" 106 "ON_HF_Right_NoHands" 107 "ON_HF_Left_NHTSA_on_Left_NoHand" 108 "ON_HF_Right_NHTSA_on_R_NoHand" 109 "ON_HF_SingleLeft_NHTSA_NoHand" 110 "ON_HF_SingleRight_NHTSA_NoHand" 111 "ON_HF_Left_RoadEdgeNoHand" 112 "ON_HF_Right_RoadEdgeNoHand" 113 "ON_HF_SingleLeft_RoadEdgeNoHand" 114 "ON_HF_SingleRight_RoadEdgeNoHand" 115 "ON_HF_Left_NHTSA_RoadEdgeNoHand" 116 "ON_HF_Right_NHTSA_RoadEdgeNoHand" 117 "ON_HF_SLeft_NHTSARoadEdgeNoHand" 118 "ON_HF_SRight_NHTSARoadEdgeNoHand" 119 "ECE_ON_HF_Left_NHTSA_on_Left" 120 "ECE_ON_HF_Right_NHTSA_on_Right" 160 "Sensor_Blinded" 161 "LaneSense_Temp _Unavailable " 162 "Blinded_LaneSense_AHBC_ON" 163 "Sensor_Blockage" 240 "LaneSense_Fault" 255 "SNA";
+VAL_ 1270 LDW_CameraBlinded 0 "Fail_Not_Present" 1 "Fail_Present";
+VAL_ 1270 LDW_CameraBlocked 0 "Fail_Not_Present" 1 "Fail_Present";
+VAL_ 1270 SensorBlinded 0 "OFF" 1 "ON";
+VAL_ 1442 HandsOffSts 0 "Hands_Off_Not_Detected" 1 "Hands_Off_Step1" 2 "Hands_Off_Step2" 3 "Hands_Off_Step3" 4 "Hands_Off_Step4" 5 "Hands_Off_Step5" 6 "Hands_Off_Step6" 15 "Final_State";
+VAL_ 1468 AutoHighBeamEnable 0 "Not_Enable" 1 "Enable";
+VAL_ 1468 AutomaticResetTripB 0 "Never" 1 "Always" 2 "2 hours" 3 "8 hours";
+VAL_ 1468 BackLightLevel 0 "Level_1" 1 "Level_2" 2 "Level_3" 3 "Level_4" 4 "Level_5" 5 "Level_6" 6 "Level_7" 7 "Level_8";
+VAL_ 1468 ConsumptionUnit 0 "Km_Per_Litre" 1 "Litres_Per_100Km" 2 "Miles_Per_Gallon_UK" 3 "Miles_Per_Gallon_US" 4 "not_used" 5 "not_used" 6 "not_used" 7 "not_used";
+VAL_ 1468 CorneringEnable 0 "True" 1 "False";
+VAL_ 1468 DistanceUnit 0 "km" 1 "miles";
+VAL_ 1468 ExternalLightSensorLevel 0 "Level_3" 1 "Level_2" 2 "Level_1" 3 "Level_0";
+VAL_ 1468 HourMode 0 "0_24_h" 1 "0_12_h";
+VAL_ 1468 LanguageSelection 0 "Italian" 1 "Deutsch" 2 "English" 3 "Espanol" 4 "Francais" 5 "Portugues" 6 "Polish" 7 "Dutch" 8 "Brazilian" 9 "Turkish" 10 "Mexican" 11 "English_US" 12 "Canadian" 13 "Russian" 14 "Chinese" 15 "Japanese" 16 "Korean" 17 "Arabic" 18 "Czech" 19 "Slovakian" 20 "Hungarian" 21 "Hindi";
+VAL_ 1468 PamChimeVolumeRear 0 "Low" 1 "Medium" 2 "High";
+VAL_ 1468 RainSensorLevel 0 "Not_Enable" 1 "Enable";
+VAL_ 1468 SpeedLockDoorEnable 0 "Not_Enable" 1 "Enable";
+VAL_ 1468 TemperatureUnit 0 "°C" 1 "°F";
+VAL_ 1486 FlashLightWLock 0 "Off" 1 "On";
+VAL_ 1486 FSFCWPlusActivationMode 0 "Near" 1 "Med" 2 "Far";
+VAL_ 1486 FSFCWPlusSetting 0 "Off" 1 "Audio" 2 "Brake" 3 "Audio_Brake" 4 "Not_Request";
+VAL_ 1486 LDW_Intensity 0 "Low" 1 "Med" 2 "High";
+VAL_ 1486 LDW_Sensibility 0 "Early" 1 "Med" 2 "Late";
+VAL_ 1486 TSREnable 0 "Not_Active" 1 "Active";
+VAL_ 1294 Drowsy_Driver_Alert 0 "Off" 1 "On";
+VAL_ 1294 Speed_Unit 0 "mph" 1 "kph";
+VAL_ 1485 GreetingLightsLevel 0 "0sec" 1 "30sec" 2 "60sec" 3 "90sec";
+VAL_ 1485 New_Spd_Zone_Ind 0 "Off" 1 "Visual" 2 "Chime" 3 "Visual_Chime";
+VAL_ 1485 Traffic_Sign_Warn 0 "Off" 1 "Visual" 2 "Visual_Chime";
+VAL_ 2654208000 ActiveLoadMaster 0 "No_Active_loads_in_master" 1 "Active_loads_in_master";
+VAL_ 2654208000 D_ES_BCM 0 "Error_Active_State" 1 "Error_Passive_Warning_State" 2 "Bus_Off_State" 3 "Not_Used";
+VAL_ 2654208000 EOL_BCM 0 "No_EOL_Programming" 1 "EOL_Programming";
+VAL_ 2654208000 GenericFailSts_BCM 0 "No_FunctionalFailPresent" 1 "FunctionalFailPresent";
+VAL_ 2654208000 Node0 0 "Not_active" 1 "Active";
+VAL_ 2654208000 Node1 0 "Not_active" 1 "Active";
+VAL_ 2654208000 Node10 0 "Not_active" 1 "Active";
+VAL_ 2654208000 Node11 0 "Not_active" 1 "Active";
+VAL_ 2654208000 Node12 0 "Not_active" 1 "Active";
+VAL_ 2654208000 Node13 0 "Not_active" 1 "Active";
+VAL_ 2654208000 Node14 0 "Not_active" 1 "Active";
+VAL_ 2654208000 Node15 0 "Not_active" 1 "Active";
+VAL_ 2654208000 Node16 0 "Not_active" 1 "Active";
+VAL_ 2654208000 Node17 0 "Not_active" 1 "Active";
+VAL_ 2654208000 Node18 0 "Not_active" 1 "Active";
+VAL_ 2654208000 Node19 0 "Not_active" 1 "Active";
+VAL_ 2654208000 Node2 0 "Not_active" 1 "Active";
+VAL_ 2654208000 Node20 0 "Not_active" 1 "Active";
+VAL_ 2654208000 Node21 0 "Not_active" 1 "Active";
+VAL_ 2654208000 Node22 0 "Not_active" 1 "Active";
+VAL_ 2654208000 Node23 0 "Not_active" 1 "Active";
+VAL_ 2654208000 Node24 0 "Not_active" 1 "Active";
+VAL_ 2654208000 Node25 0 "Not_active" 1 "Active";
+VAL_ 2654208000 Node26 0 "Not_active" 1 "Active";
+VAL_ 2654208000 Node27 0 "Not_active" 1 "Active";
+VAL_ 2654208000 Node28 0 "Not_active" 1 "Active";
+VAL_ 2654208000 Node29 0 "Not_active" 1 "Active";
+VAL_ 2654208000 Node3 0 "Not_active" 1 "Active";
+VAL_ 2654208000 Node30 0 "Not_active" 1 "Active";
+VAL_ 2654208000 Node31 0 "Not_active" 1 "Active";
+VAL_ 2654208000 Node4 0 "Not_active" 1 "Active";
+VAL_ 2654208000 Node5 0 "Not_active" 1 "Active";
+VAL_ 2654208000 Node6 0 "Not_active" 1 "Active";
+VAL_ 2654208000 Node7 0 "Not_active" 1 "Active";
+VAL_ 2654208000 Node8 0 "Not_active" 1 "Active";
+VAL_ 2654208000 Node9 0 "Not_active" 1 "Active";
+VAL_ 2654208000 P_ES 0 "Fail_Not_Present" 1 "Fail_Present";
+VAL_ 2654208000 SystemCommand 0 "Wake_up" 1 "Not_Used" 2 "StayActive" 3 "Sleep";
+VAL_ 2654208000 Zero_byte_BCM 0 "Fixed";
+VAL_ 2654208010 ActiveLoadSlave_Climate 0 "No_Active_Loads_in_Slave" 1 "Active_Loads_in_Slave";
+VAL_ 2654208010 CurrentFailSts_Climate 0 "No_Fail_Present" 1 "Fail_Present";
+VAL_ 2654208010 D_ES_Climate 0 "Error_Active_State" 1 "Error_Passive_Warning_State" 2 "Bus_Off_State" 3 "Not_Used";
+VAL_ 2654208010 EOL_Climate 0 "No_EOL_Programming" 1 "EOL_Programming";
+VAL_ 2654208010 GenericFailSts_Climate 0 "No_Fail_Present" 1 "Fail_Present";
+VAL_ 2654208010 SystemStatus_Climate 0 "Wake_up" 1 "Not_Used" 2 "StayActive" 3 "Not_Used";
+VAL_ 2654208010 Zero_byte_Climate 0 "Fixed";
+VAL_ 2654208003 ActiveLoadSlave_IPC 0 "No_Active_Loads_in_Slave" 1 "Active_Loads_in_Slave";
+VAL_ 2654208003 CurrentFailSts_IPC 0 "No_Fail_Present" 1 "Fail_Present";
+VAL_ 2654208003 D_ES_IPC 0 "Error_Active_State" 1 "Error_Passive_Warning_State" 2 "Bus_Off_State" 3 "Not_Used";
+VAL_ 2654208003 EOL_IPC 0 "No_EOL_Programming" 1 "EOL_Programming";
+VAL_ 2654208003 GenericFailSts_IPC 0 "No_Fail_Present" 1 "Fail_Present";
+VAL_ 2654208003 SystemStatus_IPC 0 "Wake_up" 1 "Not_Used" 2 "StayActive" 3 "Not_Used";
+VAL_ 2654208003 Zero_byte_IPC 0 "Fixed";
+VAL_ 2654208005 ActiveLoadSlave_RRM 0 "No_Active_Loads_in_Slave" 1 "Active_Loads_in_Slave";
+VAL_ 2654208005 CurrentFailSts_RRM 0 "No_Fail_Present" 1 "Fail_Present";
+VAL_ 2654208005 D_ES_RRM 0 "Error_Active_State" 1 "Error_Passive_Warning_State" 2 "Bus_Off_State" 3 "Not_Used";
+VAL_ 2654208005 EOL_RRM 0 "No_EOL_Programming" 1 "EOL_Programming";
+VAL_ 2654208005 GenericFailSts_RRM 0 "No_Fail_Present" 1 "Fail_Present";
+VAL_ 2654208005 SystemStatus_RRM 0 "Wake_up" 1 "Not_Used" 2 "StayActive" 3 "Not_Used";
+VAL_ 2654208005 Zero_byte_RRM 0 "Fixed";
+VAL_ 2654208035 ActiveLoadSlave_TBM 0 "No_Active_Loads_in_Slave" 1 "Active_Loads_in_Slave";
+VAL_ 2654208035 CurrentFailSts_TBM 0 "No_Fail_Present" 1 "Fail_Present";
+VAL_ 2654208035 D_ES_TBM 0 "Error_Active_State" 1 "Error_Passive_Warning_State" 2 "Bus_Off_State" 3 "Not_Used";
+VAL_ 2654208035 EOL_TBM 0 "No_EOL_Programming" 1 "EOL_Programming";
+VAL_ 2654208035 GenericFailSts_TBM 0 "No_Fail_Present" 1 "Fail_Present";
+VAL_ 2654208035 SystemStatus_TBM 0 "Wake_up" 1 "Not_Used" 2 "StayActive" 3 "Not_Used";
+VAL_ 2654208035 Zero_byte_TBM 0 "Fixed";
+VAL_ 950 Alert_CHR 0 "No_object_detected" 1 "1_Arc" 2 "2_Arc" 3 "3_Arc" 4 "4_Arc" 5 "5_Arc" 6 "6_Arc" 7 "SNA";
+VAL_ 950 Alert_LHR 0 "No_object_detected" 1 "1_Arc" 2 "2_Arc" 7 "SNA";
+VAL_ 950 Alert_RHR 0 "No_object_detected" 1 "1_Arc" 2 "2_Arc" 7 "SNA";
+VAL_ 950 ChimeActivation_LHR 0 "NotActive" 1 "Active";
+VAL_ 950 ChimeActivation_RHR 0 "NotActive" 1 "Active";
+VAL_ 950 ChimeType_Rear 0 "Type4" 1 "Type5";
+VAL_ 950 DisplayActivation 0 "NotActive" 1 "Active";
+VAL_ 148 RadioCodeReq 0 "CodeReadRequest" 1 "CodeStoreRequest" 2 "Test_BC" 3 "Not_Used";
+VAL_ 150 RadioCodeRsp 0 "CodeResponse" 1 "CodeStoredAndVerified" 2 "Test_BC_Response" 3 "Not_Used";
+VAL_ 196 Driver_Side 0 "Left_Side" 1 "Right_Side";
+VAL_ 1890 DaysToService 511 "SNA";
+VAL_ 1890 DistanceToService 131071 "SNA";
+VAL_ 854 BonnetSts 0 "Closed" 1 "Open";
+VAL_ 854 BrakeFluidLevelSts 0 "OK" 1 "Low_level";
+VAL_ 854 BrakePedalSwitchNOSts 0 "Not_Active" 1 "Active";
+VAL_ 854 DriverDoorSts 0 "Closed" 1 "Open";
+VAL_ 854 FuelLevel 255 "SNA";
+VAL_ 854 FuelLevelFailSts 0 "Fail_Not_Present" 1 "Fail_Present";
+VAL_ 854 LHRDoorSts 0 "Closed" 1 "Open";
+VAL_ 854 LowFuelWarningSts 0 "OFF" 1 "ON";
+VAL_ 854 NightAndDaySensorFailSts 0 "Fail_Not_Present" 1 "Fail_Present";
+VAL_ 854 ParkBrakeSts 0 "OFF" 1 "ON";
+VAL_ 854 PowerModeSts 0 "Standard_Power" 1 "Logistic_Mode_ON" 2 "Logistic_Mode_PR" 3 "LogisticModeON_and_EngineON";
+VAL_ 854 PsngrDoorSts 0 "Closed" 1 "Open";
+VAL_ 854 RainSensorFailSts 0 "Fail_not_present" 1 "Fail_present";
+VAL_ 854 RearTrunkEnableLastElSts 0 "Disabled" 1 "Enabled";
+VAL_ 854 RHatchSts 0 "Closed" 1 "Open";
+VAL_ 854 RHRDoorSts 0 "Closed" 1 "Open";
+VAL_ 854 StopStartActivationSts 0 "Activated" 1 "Deactivated" 2 "Not_Used" 3 "Not_Used";
+VAL_ 854 StopStartVisualizationCode 0 "No_Visualization" 1 "Code_1" 2 "Code_2" 3 "Code_3" 4 "Code_4" 5 "Code_5" 6 "Code_6" 7 "Code_7";
+VAL_ 854 SysEOLSts 0 "EOL_Ready" 1 "EOL_Not_Ready";
+VAL_ 1132 BatteryChargeSts 15 "SNA";
+VAL_ 1132 CmdIgn_FailSts 0 "Fail_Not_Present" 1 "Fail_Present" 3 "SNA";
+VAL_ 1132 CmdIgnSts 0 "Initialization" 1 "IGN_LK" 3 "ACC" 4 "RUN" 5 "START" 7 "SNA";
+VAL_ 1132 ExternalTemperatureC 511 "SNA";
+VAL_ 1132 ExternalTemperatureF 511 "SNA";
+VAL_ 1132 ExternalTemperatureFailSts 0 "Fail_Not_Present" 1 "Fail_Present";
+VAL_ 1132 Int_Relay_FailSts 0 "Fail_Not_Present" 1 "Fail_Present" 3 "SNA";
+VAL_ 1132 InternalLightLevel 0 "Level_1" 1 "Level_2" 2 "Level_3" 3 "Level_4" 4 "Level_5" 5 "Level_6" 6 "Level_7" 7 "Level_8" 8 "Level_9" 9 "Level_10" 10 "Level_11" 11 "Level_12" 12 "Level_13" 13 "Level_14" 14 "Level_15" 15 "Level_16";
+VAL_ 1132 InternalLightSts 0 "Not_Active" 1 "Active";
+VAL_ 1132 TurnIndicationSts 0 "Center" 1 "Right" 2 "Left" 3 "SNA";
+VAL_ 994 AlternatorFail 0 "Alternator_Fail" 1 "Alternator_Not_In_Fail";
+VAL_ 994 EngineWaterTemp 255 "SNA";
+VAL_ 994 EngineWaterTempFailSts 0 "Fail_Not_Present" 1 "Fail_Present";
+VAL_ 994 PowertrainPrplsnActv 0 "Off" 1 "Active";
+VAL_ 994 VehicleSpeedVSOSig 8191 "SNA";
+VAL_ 994 VehicleSpeedVSOSigFailSts 0 "Fail_not_present" 1 "Fail_present";
+VAL_ 996 ReverseGearSts 0 "Not_Inserted" 1 "Inserted" 2 "Not_Used" 3 "SNA";
+VAL_ 998 AirTemp_Outsd 255 "SNA";
+VAL_ 998 EngineSpeed 16383 "SNA";
+VAL_ 998 EngineSpeedFailSts 0 "Fail_not_present" 1 "Fail_present";
+VAL_ 1426 DDAFailSts 0 "Fail_Not_Present" 1 "Fail_Present";
+VAL_ 1426 MutingReq 0 "Not_Active" 1 "Active";
+VAL_ 1426 WarningLevel 0 "No_Warning" 1 "Learning" 2 "Level_1" 3 "Level_2" 4 "Level_3" 5 "SysResetted" 6 "Generic_Warning";
+VAL_ 1130 CompressorACReqSts 0 "Not_Active" 1 "Active";
+VAL_ 1130 MaxDefrostSts 0 "OFF" 1 "ON";
+VAL_ 1130 PowerModeSts_Climate 0 "Standard_Power" 1 "Logistic_Mode_On" 2 "Logistic_Mode_PR" 3 "Not_Used";
+VAL_ 1130 StopStartEnable 0 "False" 1 "True";
+VAL_ 1462 SWSError 0 "No_Errors" 1 "Error_Present";
+VAL_ 1268 PAMAboveSpeed 0 "False" 1 "True";
+VAL_ 1268 PAMSystemFault 0 "False" 1 "Temporary_Failure" 2 "External_Failure" 3 "System_Failure";
+VAL_ 1268 PAMSystemSts 0 "OFF" 1 "ON_Active" 2 "ON_Inactive" 3 "ON_Disabled";
+VAL_ 1268 RearSensorSts 0 "Active" 1 "Not_Active_blocked" 2 "Not_Active_failure" 3 "SNA";
+VAL_ 1458 BUBFailSts 0 "No_Fail" 1 "BUB_Maintainance_Fail" 2 "BUB_Down_Fail";
+VAL_ 1458 GPSFailSts 0 "Fail_Not_Present" 1 "Fail_Present";
+VAL_ 1458 LTESts 0 "No_Network" 1 "2G" 2 "3G" 3 "4G" 4 "E" 5 "H_Plus" 6 "Unknown";
+VAL_ 1458 NetConnection 0 "Not_Connected" 1 "Connected" 2 "Connection_Ongoing" 3 "Connection_Failed";
+VAL_ 1458 PowerModeSts_TBM 0 "Standard_Power" 1 "Logistic_Mode_On" 2 "Logistic_Mode_PR" 3 "Not_Used";
+VAL_ 1458 SignalStrength 0 "0" 1 "1" 2 "2" 3 "3" 4 "4" 5 "5" 7 "SNA";
+VAL_ 1458 SOSFailSts 0 "Fail_Not_Present" 1 "Fail_Present";
+VAL_ 1458 SystemFailSts 0 "Fail_Not_Present" 1 "Fail_Present";
+VAL_ 1470 PowerModeSts_Telematic 0 "Standard_Power" 1 "Logistic_Mode_ON" 2 "Logistic_Mode_PR" 3 "Not_Used";
+VAL_ 1470 PowerSts_Telematic 0 "Sleep" 1 "Standby" 2 "Timed" 3 "Idle" 4 "Full_Operation" 5 "Logistic_On" 6 "Bench" 7 "Partial_Operation";
+VAL_ 750 Command_01Sts 0 "Not_Pressed" 1 "Pressed" 3 "SNA";
+VAL_ 750 Command_02Sts 0 "Not_Pressed" 1 "Pressed" 3 "SNA";
+VAL_ 750 Command_03Sts 0 "Not_Pressed" 1 "Pressed" 3 "SNA";
+VAL_ 750 Command_04Sts 0 "Not_Pressed" 1 "Pressed" 3 "SNA";
+VAL_ 750 Command_05Sts 0 "Not_Pressed" 1 "Pressed" 3 "SNA";
+VAL_ 750 Command_06Sts 0 "Not_Pressed" 1 "Pressed" 3 "SNA";
+VAL_ 750 Command_07Sts 0 "Not_Pressed" 1 "Pressed" 3 "SNA";
+VAL_ 750 Command_08Sts 0 "Not_Pressed" 1 "Pressed" 3 "SNA";
+VAL_ 750 Command_09Sts 0 "Not_Pressed" 1 "Pressed" 3 "SNA";
+VAL_ 750 Command_10Sts 0 "Not_Pressed" 1 "Pressed" 3 "SNA";
+VAL_ 750 Command_11Sts 0 "Not_Pressed" 1 "Pressed" 3 "SNA";
+VAL_ 750 Command_12Sts 0 "Not_Pressed" 1 "Pressed" 3 "SNA";
+VAL_ 750 Command_13Sts 0 "Not_Pressed" 1 "Pressed" 3 "SNA";
+VAL_ 750 Command_14Sts 0 "Not_Pressed" 1 "Pressed" 3 "SNA";
+VAL_ 750 Command_15Sts 0 "Not_Pressed" 1 "Pressed" 3 "SNA";
+VAL_ 1472 AverageFuelConsumptionAPlus 1023 "SNA";
+VAL_ 1472 AverageSpeedAPlus 255 "SNA";
+VAL_ 1472 PartialOdometerAPlus 1048575 "SNA";
+VAL_ 1888 AutonomyDistance 2047 "SNA";
+VAL_ 1888 InstantaneousFuelConsumption1 15 "SNA";
+VAL_ 1888 InstantaneousFuelConsumption2 15 "SNA";
+VAL_ 1888 InstantaneousFuelConsumption3 15 "SNA";
+VAL_ 1476 AverageFuelConsumptionBPlus 1023 "SNA";
+VAL_ 1476 AverageSpeedBPlus 255 "SNA";
+VAL_ 1476 PartialOdometerBPlus 1048575 "SNA";
+VAL_ 992 VIN_MSG 0 "VIN_LO" 1 "VIN_MID" 2 "VIN_HI" 3 "SNA";
+

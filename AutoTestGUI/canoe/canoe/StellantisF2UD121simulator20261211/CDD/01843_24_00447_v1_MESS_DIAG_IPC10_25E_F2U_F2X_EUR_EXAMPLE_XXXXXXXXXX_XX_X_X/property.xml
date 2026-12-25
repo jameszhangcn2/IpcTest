@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<DocProp xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="DocProp.xsd">
+	<CANdelaTemplate>
+		<Name>CANdelaPSATemplate_ODX_Reference</Name>
+		<Version>17.0</Version>
+	</CANdelaTemplate>
+	<ProtocolStandard>UDS</ProtocolStandard>
+	<RevisionHistory>
+		<Entry>
+			<Label>1.0</Label>
+			<Date>2024-06-14T13:49:48+01:00</Date>
+			<Modification>	
+Creation of the version 1.0 of the messaging MSG_Diag_IPC35E_SEAR2 based on the messaging CMB_LCD_MATRIX_ENTRY version 8.0 using the new Template.</Modification>
+			<Reason/>
+			<Author>Abderrahim OUBAHMANE</Author>
+		</Entry>
+	</RevisionHistory>
+	<Variants>
+		<ECUName>MSG_Diag_IPC35E_SEAR2_0000004896_00_1_0</ECUName>
+		<ECUVariants>
+			<Variant>MSG_Diag_IPC35E_SEAR2</Variant>
+		</ECUVariants>
+	</Variants>
+	<Interfaces>
+		<Interface name="UDS_CAN_LS_CPS" reqId="0x075F" respId="0x065F"/>
+	</Interfaces>
+	<AdditionalProps>
+		<Prop name="ForcePSAExtension" value="Yes"/>
+		<Prop name="AGL_Version" value="30"/>
+		<Prop name="LastImportSuccessFull" value="NoImportExecuted"/>
+	</AdditionalProps>
+	<ODXExportVersion>
+		<Version>1701.0.4.0</Version>
+	</ODXExportVersion>
+	<PatchInstallerVersion>
+		<Version>17 Release PatchInstaller 04 (PSA) 2023-02-01</Version>
+	</PatchInstallerVersion>
+</DocProp>

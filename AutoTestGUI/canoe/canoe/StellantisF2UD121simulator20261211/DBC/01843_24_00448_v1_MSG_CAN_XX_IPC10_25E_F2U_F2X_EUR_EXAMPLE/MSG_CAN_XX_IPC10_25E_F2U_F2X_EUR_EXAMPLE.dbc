@@ -1,0 +1,1283 @@
+VERSION ""
+
+
+NS_ : 
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: CLUSTER BCM VCU eTOGGLE ECM TCU ESP AIRBAG ESCL FATC EDCT AVAS
+
+
+BO_ 288 HS3_JOURNAL_ALERTES: 8 CLUSTER
+ SG_ ALERTES : 15|56@0+ (1,0) [0|7.20575940379279E+016] ""  BCM
+ SG_ NUMERO_BLOC : 7|2@0+ (1,0) [0|3] ""  BCM
+ SG_ NB_BLOC : 5|2@0+ (1,0) [0|3] ""  BCM
+ SG_ ACCES_JDA : 3|2@0+ (1,0) [0|3] ""  BCM
+
+BO_ 146 ELECTRON_BCM_092: 1 BCM
+ SG_ MODE_DIAG : 6|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ EFFAC_DEFAUT_DIAG : 0|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ DIAG_INTEGRA_ELEC : 7|1@0+ (1,0) [0|1] ""  CLUSTER
+
+BO_ 296 HS3_CDE_CMB_SIGNALISATION: 8 BCM
+ SG_ FEUX_POS : 7|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ ON_CMB : 50|1@0+ (1,0) [0|1] ""  CLUSTER
+
+BO_ 360 CDE_COMBINE_TEMOINS: 8 BCM
+ SG_ GENE_DEF : 16|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ CBAT_DEF : 17|1@0+ (1,0) [0|1] ""  CLUSTER
+
+BO_ 513 VCU_CTRL_INPUT_201h: 8 VCU
+ SG_ VCU_RIDE_POWER_CONSUMPTION : 7|9@0+ (1,0) [0|500] "Wh/Km"  CLUSTER
+ SG_ VCU_PWT_STAT_READY_DRIVE : 57|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ VCU_PWT_STAT_CHARGE : 23|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ VCU_PROCESS_COUNTER_201 : 43|4@0+ (1,0) [0|15] ""  CLUSTER
+ SG_ VCU_CTRL_GEAR_POS_INFO : 34|3@0+ (1,0) [0|7] ""  CLUSTER
+ SG_ VCU_CHKSUM_201 : 11|4@0+ (1,0) [0|15] ""  CLUSTER
+ SG_ HVBAT_THERMAL_RUNAWAY : 60|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ HVBAT_SOC : 31|10@0+ (0.1,0) [0|100] "%"  CLUSTER
+ SG_ HVBAT_CHARGING_STATUS : 21|3@0+ (1,0) [0|7] ""  CLUSTER
+
+BO_ 520 ECM_208: 8 VCU
+ SG_ ETAT_RVV_LVV : 35|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ DIAG_MUX_ON_PWT : 38|1@0+ (1,0) [0|1] ""  CLUSTER
+
+BO_ 530 BCCM_DATE_TIME_212h: 8 BCM
+ SG_ YEAR_MASTER : 14|6@0+ (1,2000) [2000|2063] ""  CLUSTER
+ SG_ TIME_VALIDITY_CHECK : 39|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ SECOND_MASTER : 29|6@0+ (1,0) [0|59] "secs"  CLUSTER
+ SG_ MONTH_MASTER : 2|4@0+ (1,0) [1|12] "Month"  CLUSTER
+ SG_ MINUTE_MASTER : 19|6@0+ (1,0) [0|59] "mins"  CLUSTER
+ SG_ HOUR_MASTER : 8|5@0+ (1,0) [0|23] "Hrs"  CLUSTER
+ SG_ DAY_MASTER : 7|5@0+ (1,0) [1|31] "Day"  CLUSTER
+
+BO_ 537 HS3_AUTO_GEARBOX_SWITCH_REQ: 4 BCM
+ SG_ TGLM_LED_N_REQUEST : 21|3@0+ (1,0) [0|7] ""  CLUSTER
+ SG_ TGLM_LED_MODE_REQUEST : 31|3@0+ (1,0) [0|7] ""  CLUSTER
+
+BO_ 539 HS4_ECRAN_INFO_PROFILS_2: 8 CLUSTER
+ SG_ DMD_MENU_PRIVACY_MODE : 23|2@0+ (1,0) [0|3] ""  BCM
+
+BO_ 545 VCU_221h: 8 VCU
+ SG_ VCU_VACCUM_FAULT : 23|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ VCU_SYS_VECH_WARNING : 2|3@0+ (1,0) [0|7] ""  CLUSTER
+ SG_ VCU_SYS_VECH_FAIL_SAFE_MODE : 5|3@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ VCU_SERVICE_LAMP_INDICATION : 11|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ VCU_PROCESS_COUNTER_221 : 43|4@0+ (1,0) [0|15] ""  CLUSTER
+ SG_ VCU_PRESS_BRAKE_ALRT : 21|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ VCU_POWER_METER_POWER_INDIC : 63|7@0+ (1,0) [0|100] "%"  CLUSTER
+ SG_ VCU_POWER_METER_CHARGE_INDIC : 55|7@0+ (1,0) [0|100] "%"  CLUSTER
+ SG_ VCU_MASTER_WARNING_LIGHT : 20|3@0+ (1,0) [0|7] ""  CLUSTER
+ SG_ VCU_DISTANCE_TO_EMPTY : 39|9@0+ (1,0) [0|500] "Km"  CLUSTER
+ SG_ VCU_CHKSUM_221 : 27|4@0+ (1,0) [0|15] ""  CLUSTER
+ SG_ CLUSTER_STOP_INDIC : 14|2@0+ (1,0) [0|3] ""  CLUSTER
+
+BO_ 566 HS3_DONNEES_BSI_LENTES_2: 8 BCM
+ SG_ ETAT_CPO_COND : 46|1@0+ (1,0) [0|1] ""  CLUSTER
+
+BO_ 601 HS3_AUTO_GEARBOX_SWITCH_STATUS: 3 eTOGGLE
+ SG_ TGLM_FAILURE_STATE : 9|2@0+ (1,0) [0|3] ""  CLUSTER
+
+BO_ 610 VCU_262: 1 ECM
+ SG_ ETAT_GMP_HYB : 7|4@0+ (1,0) [0|15] ""  CLUSTER
+
+BO_ 668 HS5_DIAG_TIM: 2 BCM
+ SG_ D_ALIM_FEUX_POS : 14|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ D_ALIM_FEUX_STOP : 15|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ D_FEUX_ANTIBR_BSG : 7|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ D_FEUX_MAR_BSG : 1|2@0+ (1,0) [0|3] ""  CLUSTER
+
+BO_ 752 SC_INFO_CLUSTER_2F0h: 8 CLUSTER
+ SG_ FCT_PRIVACY_MODE : 6|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ AUTO_FOLDING_REQ : 14|1@0+ (1,0) [0|1] ""  BCM
+ SG_ SLI_OVERSPEED_ALERT : 13|1@0+ (1,0) [0|1] ""  BCM
+ SG_ RESISTANCE_JAUGE_CARB : 9|9@0+ (1,0) [0|500] "ohm"  BCM
+ SG_ REQ_VOL_CTRL : 4|1@0+ (1,0) [0|1] ""  BCM
+ SG_ ODO_CLUSTER : 47|24@0+ (1,0) [0|16777215] "km"  BCM
+ SG_ MINI_CARB : 12|1@0+ (1,0) [0|1] ""  BCM
+ SG_ INFO_NIV_CARB : 16|8@0+ (0.5,0) [0|127] "L"  BCM
+ SG_ HBA_REQ : 24|1@0+ (1,0) [0|1] ""  BCM
+ SG_ DMD_RESET_DSGI : 15|1@0+ (1,0) [0|1] ""  BCM
+ SG_ DIAG_MINI_CARB : 11|2@0+ (1,0) [0|3] ""  BCM
+ SG_ CPT_PROCESS_4B_2F0 : 35|4@0+ (1,0) [0|15] ""  BCM
+ SG_ CHKSUM_TRAME_4B_2F0 : 39|4@0+ (1,0) [0|15] ""  BCM
+ SG_ BSD_STATUS : 7|1@0+ (1,0) [0|1] ""  BCM
+ SG_ AUTO_EPB_ACT_STATUS : 3|1@0+ (1,0) [0|1] ""  BCM
+ SG_ AEBS_REQ : 0|1@0+ (1,0) [0|1] ""  BCM
+
+BO_ 753 SC_FPAS_RPAS_INFO_BCM_2F1h: 8 BCM
+ SG_ RPAS_CHIME_REQ : 31|3@0+ (1,0) [0|7] ""  CLUSTER
+ SG_ RPAS_CAL_STATUS : 63|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ RPAS_ACTIVATION_STATUS : 9|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ KEY_BAT_LOW : 25|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ FPAS_CHIME_REQ : 28|3@0+ (1,0) [0|7] ""  CLUSTER
+ SG_ FPAS_CAL_STATUS : 33|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ FPAS_ACTIVATION_STATUS : 1|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ BSD_SAFETY_STATUS : 24|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ BSD_ACTIVATION_STATUS : 17|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ BAR_SECT_RIGHT_RPAS : 23|3@0+ (1,0) [0|7] ""  CLUSTER
+ SG_ BAR_SECT_RIGHT_FPAS : 7|3@0+ (1,0) [0|7] ""  CLUSTER
+ SG_ BAR_SECT_LEFT_RPAS : 15|3@0+ (1,0) [0|7] ""  CLUSTER
+ SG_ BAR_SECT_LEFT_FPAS : 20|3@0+ (1,0) [0|7] ""  CLUSTER
+ SG_ BAR_SECT_CENTER_RIGHT_RPAS : 39|3@0+ (1,0) [0|7] ""  CLUSTER
+ SG_ BAR_SECT_CENTER_RIGHT_FPAS : 36|3@0+ (1,0) [0|7] ""  CLUSTER
+ SG_ BAR_SECT_CENTER_LEFT_RPAS : 12|3@0+ (1,0) [0|7] ""  CLUSTER
+ SG_ BAR_SECT_CENTER_LEFT_FPAS : 4|3@0+ (1,0) [0|7] ""  CLUSTER
+
+BO_ 840 ECM_348: 8 ECM
+ SG_ REQ_MIL_FIXE : 50|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ REQ_MIL_CLNGNT : 51|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ RAP_ENGAGE_CALCULE : 7|4@0+ (1,0) [0|15] ""  CLUSTER
+ SG_ MODES_DEGRADES_MT : 47|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ ETAT_MT : 43|4@0+ (1,0) [0|15] ""  CLUSTER
+
+BO_ 841 V2_TCUA_349: 8 TCU
+ SG_ POS_LEVIER_BV : 27|4@0+ (1,0) [0|15] ""  CLUSTER
+
+BO_ 845 CDS_34D: 8 ESP
+ SG_ REQ_LAMPE_DEF_ESP : 4|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ REGUL_ESP_SEUL : 52|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ PENTE_STATIQUE : 61|6@0+ (1,-30) [-30|30] "%"  CLUSTER
+ SG_ ETAT_FNCT_HILL_ASSIST : 46|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ CPT_PROCESS_4B_ESP : 43|4@0+ (1,0) [0|15] ""  CLUSTER
+ SG_ CHKSUM_FRAME_4B_34D : 35|4@0+ (1,0) [0|15] ""  CLUSTER
+ SG_ ASR_DECONNECTE : 3|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ REQ_LAMPE_REGUL_ASR_ESP : 55|1@0+ (1,0) [0|1] ""  ECM
+
+BO_ 849 SC_DRV_INFO_AIRBAG_351h: 8 AIRBAG
+ SG_ ROW3_RR_SEAT_BELT_INDICATION : 22|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ ROW3_RR_OCC_SEAT_BELT : 30|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ ROW3_RL_SEAT_BELT_INDICATION : 21|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ ROW3_RL_OCC_SEAT_BELT : 31|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ ROW2_RR_SEAT_BELT_INDICATION : 9|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ ROW2_RR_OCC_SEAT_BELT : 17|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ ROW2_RL_SEAT_BELT_INDICATION : 8|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ ROW2_RL_OCC_SEAT_BELT : 18|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ ROW2_RC_SEAT_BELT_INDICATION : 23|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ ROW2_RC_OCC_SEAT_BELT : 16|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ PAS_AIRBAG_DEACT : 20|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ DRVR_SEAT_BELT : 15|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ DRVR_CODRVR_SEAT_BELT_WARN : 11|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ DRV_SEAT_BELT_TYPE_INDICATION : 27|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ CPT_PROCESS_4B_351 : 59|4@0+ (1,0) [0|15] ""  CLUSTER
+ SG_ CO_DRVR_OCC_SEAT_BELT : 13|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ CO_DRV_SEAT_BELT_INDICATION : 28|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ CHKSUM_TRAME_4B_351 : 63|4@0+ (1,0) [0|15] ""  CLUSTER
+ SG_ AIRBAG_WARNING : 7|3@0+ (1,0) [0|7] ""  CLUSTER
+
+BO_ 850 SC_DRV_INFO_BCM_352h: 8 BCM
+ SG_ INFO_BATT_MODE_ECO : 39|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ SHIFT_TO_P_OR_N_ALERT : 13|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ SHIFT_TO_P_ALERT : 17|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ SERVICE_TT : 30|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ SERVICE_REMAINDER : 22|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ RPAS_REVSRSING_SAFETY_STATUS : 31|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ PRESS_CLUTCH_INDICATION : 41|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ PRESS_BRAKE_INDICATION : 55|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ PEPS_KEY_STATUS : 32|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ NAV_UP_SWITCH : 45|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ NAV_DOWN_SWITCH : 43|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ MENU_OK_SWITCH : 47|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ LV_BATT_CHRG_WARN : 53|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ LDW_CHIME_ACTIVATION_REQUEST : 26|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ INFO_CMDM_MODE_VHL : 21|4@0+ (1,0) [0|15] ""  CLUSTER
+ SG_ FPAS_REVSRSING_SAFETY_STATUS : 16|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ DRV_INFO_TURN_RIGHT_LEFT : 11|4@0+ (1,0) [0|15] ""  CLUSTER
+ SG_ DRV_INFO_REAR_FOG : 2|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ DRV_INFO_POSITION_LAMP : 7|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ DRV_INFO_LOW_BEAM : 4|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ DRV_INFO_HIGH_BEAM : 5|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ DRV_INFO_FRONT_FOG : 3|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ DRV_INFO_CHMS_LMP : 15|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ DRV_INFO_BRK_LMP_RIGHT : 38|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ DRV_INFO_BRK_LMP_LEFT : 1|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ DRV_INFO_BONNET : 27|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ DRV_INFO_AUTO_HIGH_BEAM : 12|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ DOOR_AJAR_STATUS : 23|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ CSM_RIGHT_TRIP_SWITCH : 34|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ CPT_PROCESS_4B_352 : 59|4@0+ (1,0) [0|15] ""  CLUSTER
+ SG_ CHKSUM_TRAME_4B_352 : 63|4@0+ (1,0) [0|15] ""  CLUSTER
+ SG_ BSD_CHIME_REQ : 51|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ AUTO_WIPER_STATUS : 28|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ AUTO_HIGH_BEAM_FAILURE : 48|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ FORGOTTEN_KEY_ALERT : 24|1@0+ (1,0) [0|1] ""  CLUSTER
+
+BO_ 853 SC_DRV_INFO_EPS_355h: 8 BCM
+ SG_ EPS_PROCESS_COUNTER_355 : 59|4@0+ (1,0) [0|15] ""  CLUSTER
+ SG_ EPS_FAULT : 15|3@0+ (1,0) [0|7] ""  CLUSTER
+ SG_ EPS_CHKSUM_355 : 63|4@0+ (1,0) [0|15] ""  CLUSTER
+
+BO_ 865 HS3_BSI_INF_CFG: 8 BCM
+ SG_ PRES_PRIVACY_MODE : 53|1@0+ (1,0) [0|1] ""  CLUSTER
+
+BO_ 868 SC_INFOTAIN_IVI_364h: 8 BCM
+ SG_ IVI_Language_SELECTION : 6|7@0+ (1,0) [0|37] ""  CLUSTER
+ SG_ FLSH_CALIB_ERROR : 7|1@0+ (1,0) [0|1] ""  CLUSTER
+
+BO_ 880 BCM_370: 8 BCM
+ SG_ VRU_WARN_STATUS : 36|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ VRU_AEB_BRAKE_STATUS : 37|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ STEERWHL_HOLD_BY_DRV : 40|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ SLI_WARNING_VISUAL : 1|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ SLI_WARNING_ACOUSTIC : 49|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ SLI_STATUS : 9|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ SLI_SPEED_LIMIT_UNIT : 39|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ SLI_MAIN_SIGN1 : 23|8@0+ (1,0) [0|255] ""  CLUSTER
+ SG_ MFCM_OP_STATE : 45|4@0+ (1,0) [0|15] ""  CLUSTER
+ SG_ LDW_WARNING_VISUAL_TT : 47|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ LDW_STATE : 12|3@0+ (1,0) [0|7] ""  CLUSTER
+ SG_ LDW_LDP_SIDE_INFO : 46|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ LDP_WARNING_VISUAL_TT : 53|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ LDP_WARNING_VISUAL_TEXT : 33|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ GBX_GEAR_REQ_2 : 7|4@0+ (1,0) [0|15] ""  CLUSTER
+ SG_ FCW_AEB_FAULT_STATUS : 51|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ FAULT_INDICATION_STATUS : 55|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ FA_ETAT_FA : 31|3@0+ (1,0) [0|7] ""  CLUSTER
+ SG_ DAA3_STATUS : 28|3@0+ (1,0) [0|7] ""  CLUSTER
+ SG_ CPT_PROCESS_4B_370 : 59|4@0+ (1,0) [0|15] ""  CLUSTER
+ SG_ CIU_WARN_STATUS : 35|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ CIU_AEB_BRAKE_STATUS : 34|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ CHKSUM_FRAME_370 : 63|4@0+ (1,0) [0|15] ""  CLUSTER
+ SG_ BRK_SYS_ROLLER_BENCH_MODE : 3|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ AEBS_SW_LED_STATUS : 41|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ ACOUSTIC_WARNING : 25|2@0+ (1,0) [0|3] ""  CLUSTER
+
+BO_ 909 ABR_38D: 8 ESP
+ SG_ VVH_INDISP : 51|2@0+ (1,0) [0|2] ""  CLUSTER
+ SG_ VITESSE_VEHICULE_ROUES : 7|16@0+ (0.01,0) [0|655.34] "km/h"  CLUSTER
+ SG_ DISTANCE_ROUES : 23|16@0+ (0.1,0) [0|6553.5] "m"  CLUSTER
+ SG_ CPT_PROCESS_4B_38D : 47|4@0+ (1,0) [0|15] ""  CLUSTER
+ SG_ CHKSUM_TRME_DYN_UC_FREIN : 43|4@0+ (1,0) [0|15] ""  CLUSTER
+
+BO_ 922 INFOS_ODB_ZEV_2_39A: 8 CLUSTER
+ SG_ RTAB_ZEV_RANGE_CHRG_RATE : 63|8@0+ (2,0) [0|500] "km"  BCM
+ SG_ CONSO_MOY_ZEV_TRAJ : 42|9@0+ (0.1,0) [0|50] "kWh/100km"  BCM
+ SG_ CONSO_MOY_TRAJ : 35|9@0+ (0.1,0) [0|30] "L/100km"  BCM
+
+BO_ 941 SI_EASY_MOVE_3AD: 8 ESP
+ SG_ ETAT_MODE_SRRGE_AUTO : 29|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ ETAT_FNCT_FREIN_STATION_IHM : 43|4@0+ (1,0) [0|15] ""  CLUSTER
+ SG_ ETAT_FNCT_FREIN_STATION : 26|3@0+ (1,0) [0|7] ""  CLUSTER
+ SG_ ETAT_BOUTON_FSE : 54|3@0+ (1,0) [0|7] ""  CLUSTER
+ SG_ DEFAUT_FNCT_EASY_MOVE : 31|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ DEFAUT_EPB : 55|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ DDE_SNGL_APPUI_PDLE_FREIN : 19|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ DDE_SNGL_APP_BOUTON_FSE : 16|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ CPT_PROCESS_4B_EASY_MOVE_ESP : 63|4@0+ (1,0) [0|15] ""  CLUSTER
+ SG_ CHKSUM_TRME_DYN_EASY_MOVE_ESP : 59|4@0+ (1,0) [0|15] ""  CLUSTER
+ SG_ ALRT_VOY_ROUGE_FSE : 48|1@0+ (1,0) [0|1] ""  CLUSTER
+
+BO_ 973 FRE_3CD: 8 ESP
+ SG_ FREINAGE_EN_COURS : 49|2@0+ (1,0) [0|3] ""  CLUSTER
+
+BO_ 986 INFOS_ODB_ZEV_3_3DA: 7 CLUSTER
+ SG_ TEMPS_TRAJET : 7|16@0+ (1,0) [0|65535] "s"  BCM
+ SG_ DIST_PARCOURUE_TRAJET : 23|13@0+ (1,0) [0|5000] "km"  BCM
+
+BO_ 999 HS3_INFOS_MAINTENANCE_EV: 7 BCM
+ SG_ SIGN_MAINT : 3|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ SIGN_ECHEANCE : 2|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ PICTO_CLE : 5|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ NB_JOUR_MAINTENANCE : 11|12@0+ (1,0) [0|730] "day"  CLUSTER
+ SG_ K_MAINT : 31|16@0+ (20,0) [0|140000] "km"  CLUSTER
+
+BO_ 1024 BCM_400: 8 BCM
+ SG_ emergency_shut_off_CAN_signal : 7|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ PERTE_COM : 8|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ ETAT_IND_DSG : 11|3@0+ (1,0) [0|7] ""  CLUSTER
+ SG_ ETAT_GMP_DYN : 55|3@0+ (1,0) [0|7] ""  CLUSTER
+ SG_ DYN_SLOPE_VALUE : 21|6@0+ (1,-30) [-30|30] "%"  CLUSTER
+ SG_ DMD_MENU_PRIVACY_MODE_REM : 23|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ CS_PARAM_VHL_MOBILITY : 25|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ CPT_PROCESS_4B_400 : 59|4@0+ (1,0) [0|15] ""  CLUSTER
+ SG_ CHKSUM_FRAME_400 : 63|4@0+ (1,0) [0|15] ""  CLUSTER
+ SG_ BRK_ASSIST_GMP_LAMP_REQ : 52|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ DEFAILLANCE_CPO_COND : 33|2@0+ (1,0) [0|3] ""  CLUSTER
+
+BO_ 1025 ESCL_401: 8 ESCL
+ SG_ WARNING_ROTATE_STEERING_WHEEL : 1|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ FUNCTIONAL_FAILURE_ESCL : 2|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ CRITICAL_FAILURE_ESCL : 3|1@0+ (1,0) [0|1] ""  CLUSTER
+
+BO_ 1040 CLUSTER_410: 8 CLUSTER
+ SG_ UNITE_DISTANCE : 15|1@0+ (1,0) [0|1] ""  BCM
+ SG_ DRV_CLUSTER_SPEED : 7|8@0+ (1,0) [0|253] "km/h"  BCM
+ SG_ AMBIENT_LIGHT_REQ : 14|1@0+ (1,0) [0|1] ""  BCM
+ SG_ AUTONOMIE : 23|16@0+ (1,0) [0|2000] "km"  BCM
+ SG_ MINC : 13|1@0+ (1,0) [0|1] ""  BCM
+ SG_ P_TEM_LED_BAS_NIV_BATT : 12|1@0+ (1,0) [0|1] ""  BCM
+ SG_ REQ_DECON_ASR : 11|1@0+ (1,0) [0|1] ""  ESP
+
+BO_ 1042 BCM_412: 8 BCM
+ SG_ REAR_RIGHT_DOOR_INFO : 54|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ REAR_LEFT_DOOR_INFO : 53|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ MARCHE_AR_TCUM : 2|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ DRV_INFO_BOOT : 55|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ DRIVER_DOOR_INFO : 51|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ CONTACT_FREIN1_HS : 0|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ CONTACT_FREIN1 : 5|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ CONTACT_FREIN_PRK : 3|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ CO_DRIVER_DOOR_INFO : 52|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ BCCM_PROCESS_COUNTER_412 : 59|4@0+ (1,0) [0|15] ""  CLUSTER
+ SG_ BCCM_CHKSUM_412 : 63|4@0+ (1,0) [0|15] ""  CLUSTER
+
+BO_ 1059 DCDC_CONTROL_423: 8 VCU
+ SG_ DCDC_LV_OUTPUT : 5|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ DCDC_OBC_PROCESS_COUNTER_423 : 59|4@0+ (1,0) [0|15] ""  CLUSTER
+ SG_ DCDC_OBC_CHKSUM_423 : 63|4@0+ (1,0) [0|15] ""  CLUSTER
+
+BO_ 1061 IS_VIN_VDS_BSI_425h: 6 CLUSTER
+ SG_ VDS_6 : 47|8@0+ (1,0) [0|255] ""  BCM
+ SG_ VDS_5 : 39|8@0+ (1,0) [0|255] ""  BCM
+ SG_ VDS_4 : 31|8@0+ (1,0) [0|255] ""  BCM
+ SG_ VDS_3 : 23|8@0+ (1,0) [0|255] ""  BCM
+ SG_ VDS_2 : 15|8@0+ (1,0) [0|255] ""  BCM
+ SG_ VDS_1 : 7|8@0+ (1,0) [0|255] ""  BCM
+
+BO_ 1074 BCM_432: 8 BCM
+ SG_ VOLONTE_DEM_GENE : 57|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ STATUT_DMD_DEM : 43|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ SEV_DEM : 13|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ REVEIL_PRINCIPAL : 7|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ REVEIL_PREPA_DEM_MOT : 38|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ REVEIL_PRECHAUF_FLEX : 16|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ REVEIL_POST_VENTIL_MOT : 46|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ REVEIL_MES_HUILE_MOT : 36|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ REVEIL_ANTICIPATION_ADC : 4|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ POS_SHUNT_JDD : 54|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ FUEL_FLAP_OPENING_WAKEUP : 17|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ ETAT_RESEAU_ELEC : 63|4@0+ (1,0) [0|15] ""  CLUSTER
+ SG_ ETAT_PRINCIP_SEV : 49|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ DDE_COUP_MT : 1|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ CDE_APC_JDD : 52|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ CDE_ACC_JDD : 50|1@0+ (1,0) [0|1] ""  CLUSTER
+
+BO_ 1077 IS_VIN_VIS_BSI_435h: 8 CLUSTER
+ SG_ VIS_8 : 63|8@0+ (1,0) [0|255] ""  BCM
+ SG_ VIS_7 : 55|8@0+ (1,0) [0|255] ""  BCM
+ SG_ VIS_6 : 47|8@0+ (1,0) [0|255] ""  BCM
+ SG_ VIS_5 : 39|8@0+ (1,0) [0|255] ""  BCM
+ SG_ VIS_4 : 31|8@0+ (1,0) [0|255] ""  BCM
+ SG_ VIS_3 : 23|8@0+ (1,0) [0|255] ""  BCM
+ SG_ VIS_2 : 15|8@0+ (1,0) [0|255] ""  BCM
+ SG_ VIS_1 : 7|8@0+ (1,0) [0|255] ""  BCM
+
+BO_ 1090 SC_INFO_BCCM_442h: 8 BCM
+ SG_ FRONT_FLAP_STATE : 31|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ TYPE_DIR : 50|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ ODO_BCM_FBK_RESET : 55|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ KEY_POS : 6|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ DOOR_AUTOLOCK_STATUS : 48|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ CPT_PROCESS_4B_442 : 59|4@0+ (1,0) [0|15] ""  CLUSTER
+ SG_ CHKSUM_TRAME_4B_442 : 63|4@0+ (1,0) [0|15] ""  CLUSTER
+ SG_ BCM_MASTER_WARNING_LIGHT : 19|3@0+ (1,0) [0|7] ""  CLUSTER
+
+BO_ 1093 IS_VIN_WMI_BSI_445h: 3 CLUSTER
+ SG_ WMI_3 : 23|8@0+ (1,0) [0|255] ""  BCM
+ SG_ WMI_2 : 15|8@0+ (1,0) [0|255] ""  BCM
+ SG_ WMI_1 : 7|8@0+ (1,0) [0|255] ""  BCM
+
+BO_ 1109 ODO_ICM_BCM_455h: 8 BCM
+ SG_ ODO_BCM : 7|24@0+ (1,0) [0|16777214] "km"  CLUSTER
+ SG_ CPT_PROCESS_4B_V2_455 : 55|4@0+ (1,0) [0|15] ""  CLUSTER
+ SG_ CHKSUM_TRAME_455 : 31|4@0+ (1,0) [0|15] ""  CLUSTER
+
+BO_ 1128 ECM_468: 8 ECM
+ SG_ ETAT_CDT_VHL : 9|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ ETAT_AUTORISATION_DEM : 11|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ DEFAUT_ECM : 13|2@0+ (1,0) [0|3] ""  CLUSTER
+
+BO_ 1160 ECM_488: 8 BCM
+ SG_ TEMP_EAU_MOT : 7|8@0+ (1,-40) [-40|214] "Degree C"  CLUSTER
+ SG_ REQ_LAMPE_MIL : 26|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ DEFAUT_RVV_LVV : 30|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ CONSO_CARBURANT : 15|8@0+ (80,0) [0|20400] "mm3"  CLUSTER
+ SG_ ALRT_TEMP_EAU : 27|1@0+ (1,0) [0|1] ""  CLUSTER
+
+BO_ 1161 V2_BV_489: 8 TCU
+ SG_ PROG_BV_SELECT : 11|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ POS_LEVIER_BV_AFFICH : 3|4@0+ (1,0) [0|15] ""  CLUSTER
+
+BO_ 1170 IS_VIN_VDS_BSI_492h: 6 BCM
+ SG_ VDS_6 : 47|8@0+ (1,0) [0|255] ""  CLUSTER
+ SG_ VDS_5 : 39|8@0+ (1,0) [0|255] ""  CLUSTER
+ SG_ VDS_4 : 31|8@0+ (1,0) [0|255] ""  CLUSTER
+ SG_ VDS_3 : 23|8@0+ (1,0) [0|255] ""  CLUSTER
+ SG_ VDS_2 : 15|8@0+ (1,0) [0|255] ""  CLUSTER
+ SG_ VDS_1 : 7|8@0+ (1,0) [0|255] ""  CLUSTER
+
+BO_ 1186 VCU_4A2: 2 VCU
+ SG_ OBC_PLUG_STATE : 15|2@0+ (1,0) [0|3] ""  CLUSTER
+
+BO_ 1202 IS_VIN_VIS_BSI_4B2h: 8 BCM
+ SG_ VIS_8 : 63|8@0+ (1,0) [0|255] ""  CLUSTER
+ SG_ VIS_7 : 55|8@0+ (1,0) [0|255] ""  CLUSTER
+ SG_ VIS_6 : 47|8@0+ (1,0) [0|255] ""  CLUSTER
+ SG_ VIS_5 : 39|8@0+ (1,0) [0|255] ""  CLUSTER
+ SG_ VIS_4 : 31|8@0+ (1,0) [0|255] ""  CLUSTER
+ SG_ VIS_3 : 23|8@0+ (1,0) [0|255] ""  CLUSTER
+ SG_ VIS_2 : 15|8@0+ (1,0) [0|255] ""  CLUSTER
+ SG_ VIS_1 : 7|8@0+ (1,0) [0|255] ""  CLUSTER
+
+BO_ 1226 FATC_4CA: 8 FATC
+ SG_ FATC_SERVICE_LMP_REQ : 29|1@0+ (1,0) [0|1] ""  CLUSTER
+
+BO_ 1234 IS_VIN_WMI_BSI_4D2h: 3 BCM
+ SG_ WMI_3 : 23|8@0+ (1,0) [0|255] ""  CLUSTER
+ SG_ WMI_2 : 15|8@0+ (1,0) [0|255] ""  CLUSTER
+ SG_ WMI_1 : 7|8@0+ (1,0) [0|255] ""  CLUSTER
+
+BO_ 1257 BV_4E9: 5 EDCT
+ SG_ GBX_PARK_STATE : 1|2@0+ (1,0) [0|3] ""  CLUSTER
+
+BO_ 1272 ECM_4F8: 8 ECM
+ SG_ THERM_ENG_POWER_STATE : 25|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ PEM_POWER_STATE : 28|3@0+ (1,0) [0|7] ""  CLUSTER
+
+BO_ 1293 ABR_50D: 8 ESP
+ SG_ REQ_LAMPE_DEF_REF : 7|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ REQ_LAMPE_DEF_ASST_FREIN : 49|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ REQ_LAMPE_DEF_ABR : 0|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ DEFAUT_GEE_UCFREIN : 54|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ CPT_PROCESS_4B_50D : 63|4@0+ (1,0) [0|15] ""  CLUSTER
+ SG_ CHKSUM_TRME_DAT_UC_FREIN : 59|4@0+ (1,0) [0|15] ""  CLUSTER
+ SG_ ALRT_LIQU_FREIN : 1|1@0+ (1,0) [0|1] ""  CLUSTER
+
+BO_ 1294 CLIM_50E: 8 BCM
+ SG_ TYPE_REGUL_LONGI : 62|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ DDE_ACTIVATION_RVV_ACC : 63|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ DDE_ACTIVATION_LVV : 60|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ CONS_LIM_VITESSE_VEH : 55|8@0+ (1,0) [0|255] "km/h"  CLUSTER
+
+BO_ 1298 V2_BCM_512: 4 BCM
+ SG_ VEHICLE_LOCK_STATE : 12|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ STDE_DRV_DYN_MODE_REQ : 7|3@0+ (1,0) [0|7] ""  CLUSTER
+
+BO_ 1304 ECM_518: 8 ECM
+ SG_ PWT_ROLLER_BENCH_MODE : 13|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ PWT_COMBINED_POWER : 7|10@0+ (500,-255000) [-255000|255000] "W"  CLUSTER
+
+BO_ 1362 V2_BCM_552: 8 BCM
+ SG_ KILOMETRAGE : 39|24@0+ (1,0) [0|16777214] "km"  CLUSTER
+ SG_ CPT_TEMPOREL : 7|32@0+ (0.1,0) [0|429496729.3] "s"  CLUSTER
+
+BO_ 1390 BCM_56E: 7 BCM
+ SG_ ROLLER_BENCH_MODE_REQ : 46|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ CONSIGNE_GMP_DYN : 15|2@0+ (1,0) [0|3] ""  ECM,CLUSTER
+
+BO_ 1393 HS2_AVAS_571: 1 AVAS
+ SG_ DIAG_AVERT_SON_VEH_SIL : 6|1@0+ (1,0) [0|1] ""  CLUSTER
+
+BO_ 1394 BCM_572: 8 BCM
+ SG_ BAT_DEFAUT_T_BIN : 11|1@0+ (1,0) [0|1] ""  CLUSTER
+
+BO_ 1416 ECM_588: 8 ECM
+ SG_ RAP_CIBLE_TRANSMIS : 63|3@0- (1,0) [0|8] ""  CLUSTER
+ SG_ SENS_CHGMT_RAP : 60|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ IHM_DMD_DEBRAYAGE : 22|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ IHM_CLIGNO_ECO : 23|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ ETAT_FONCTION_STT : 41|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ DMD_NEUTRE_GSI : 17|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ DEFAUT_ECM_SFT : 47|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ ALRT_PRESS_HUILE : 16|1@0+ (1,0) [0|1] ""  CLUSTER
+
+BO_ 1426 BSI_592: 8 BCM
+ SG_ DMD_CHANGEMENT_ETAT_STT : 45|2@0+ (1,0) [0|3] ""  CLUSTER
+
+BO_ 1429 HVBAT_595h: 8 VCU
+ SG_ HVBAT_TIME_TO_CHRG_100_percent : 55|11@0+ (1,0) [0|1200] "min"  CLUSTER
+ SG_ HVBAT_TEMP_WARNING : 7|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ HVBAT_PROCESS_COUNTER_595 : 59|4@0+ (1,0) [0|15] ""  CLUSTER
+ SG_ HVBAT_CHKSUM_595 : 43|4@0+ (1,0) [0|15] ""  CLUSTER
+
+BO_ 1442 VCU_5A2: 8 ECM
+ SG_ THERMAL_RUNAWAY_ALERT : 17|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ AEE_TRIP_SUMMARY : 52|9@0+ (1,0) [0|500] "Wh/Km"  CLUSTER
+ SG_ AEE_TRIP_B : 39|9@0+ (1,0) [0|500] "Wh/Km"  CLUSTER
+ SG_ AEE_TRIP_A : 7|9@0+ (1,0) [0|500] "Wh/Km"  CLUSTER
+
+BO_ 1458 CONTEXTE_1_5B2: 8 BCM
+ SG_ TEMP_AIR_EXT : 23|8@0+ (0.5,-40) [-40|85] "Degree C"  CLUSTER
+ SG_ RAZ_MAINT_OK : 55|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ DIAG_TEMP_AIR_EXT : 54|2@0+ (1,0) [0|3] ""  CLUSTER
+
+BO_ 1474 BCM_5C2: 8 BCM
+ SG_ SIGN_ECHEANCE_EVO : 45|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ MAINT_CRITERIA : 46|1@0+ (1,0) [0|1] ""  CLUSTER
+ SG_ DLINE_MAINT_WO_OIL_CHGE : 55|9@0+ (1,0) [0|365] "day"  CLUSTER
+
+BO_ 1506 VCU_5E2: 8 ECM
+ SG_ STDE_DRV_DYN_MODE_FDBK : 24|1@0+ (1,0) [0|1] ""  CLUSTER
+
+BO_ 1511 CLUSTER_5E7: 8 CLUSTER
+ SG_ UNITE_VOLUME : 30|1@0+ (1,0) [0|1] ""  BCM
+ SG_ UNITE_TEMPERATURE : 31|1@0+ (1,0) [0|1] ""  BCM
+ SG_ UNITE_CONSO : 29|1@0+ (1,0) [0|1] ""  BCM
+ SG_ STOP : 23|1@0+ (1,0) [0|1] ""  BCM
+ SG_ SERVICE : 22|1@0+ (1,0) [0|1] ""  BCM
+ SG_ RESET_AEE_TRIP_B : 10|1@0+ (1,0) [0|1] ""  VCU
+ SG_ RESET_AEE_TRIP_A : 11|1@0+ (1,0) [0|1] ""  VCU
+ SG_ RAZM : 28|1@0+ (1,0) [0|1] ""  BCM
+ SG_ ODO_RESET : 14|2@0+ (1,0) [0|1] ""  BCM
+ SG_ NIV_CRB : 7|8@0+ (1,0) [0|100] "%"  BCM
+ SG_ ETAT_MELAV : 27|2@0+ (1,0) [0|3] ""  BCM
+ SG_ ESPACT : 21|1@0+ (1,0) [0|1] ""  BCM
+ SG_ DMD_ALLUMAGE_FA : 18|2@0+ (1,0) [0|3] ""  BCM
+ SG_ DMD_ALLUM_AFIL : 20|2@0+ (1,0) [0|3] ""  BCM
+ SG_ CRU_AEE_RESET : 12|1@0+ (1,0) [0|1] ""  VCU
+
+BO_ 1554 BCM_612: 8 BCM
+ SG_ MODE_CONF_VEH : 13|2@0+ (1,0) [0|3] ""  CLUSTER
+ SG_ CONFIG_VHL : 60|3@0+ (1,0) [0|7] ""  CLUSTER
+
+BO_ 1631 CLUSTER_DIAG_RES_65Fh: 8 CLUSTER
+ SG_ DATA_DIAG_RES_CLUSTER : 7|64@0+ (1,0) [0|1.84467440737096E+019] ""  BCM
+
+BO_ 104 INFOS_HYBRIDE_7_68: 8 CLUSTER
+ SG_ DIST_TRAJINST_TOT_ZEVPCT : 0|7@0+ (1,0) [0|100] "%"  BCM
+
+BO_ 1887 CLUSTER_DIAG_REQ_75Fh: 8 BCM
+ SG_ DATA_DIAG_REQ_CLUSTER : 7|64@0+ (1,0) [0|1.84467440737096E+019] ""  CLUSTER
+
+BO_ 2047 IS_DIAG_UDS_ON_CAN_7FFh: 8 BCM
+ SG_ DATA_DIAG_REQ_7FFh : 7|64@0+ (1,0) [0|1.84467440737096E+019] ""  CLUSTER
+
+BO_TX_BU_ 520 : VCU,ECM;
+BO_TX_BU_ 610 : ECM,VCU;
+BO_TX_BU_ 1304 : ECM,VCU;
+
+
+CM_ SG_ 288 ALERTES "STATUS of alarms to be displayed in the alarm log. See document /Messages and alarms STD";
+CM_ SG_ 288 NUMERO_BLOC "Identification of the ALERTES_VEHICULE data block";
+CM_ SG_ 288 NB_BLOC "Total number of ALERTES_VEHICULE data blocks required for the JDA function";
+CM_ SG_ 288 ACCES_JDA "Accessibility of the JdA menu";
+CM_ SG_ 668 D_ALIM_FEUX_POS "Diagnostic de l'alimentation des feux de position";
+CM_ SG_ 668 D_ALIM_FEUX_STOP "Diagnostic de l'alimentation des feux STOP";
+CM_ SG_ 668 D_FEUX_ANTIBR_BSG "Diagnostic des feux antibrouillard";
+CM_ SG_ 668 D_FEUX_MAR_BSG "Diagnostic du feu de marche arriere";
+CM_ SG_ 752 FCT_PRIVACY_MODE "Status memorized of the activation of the the function Privacy mode";
+CM_ SG_ 1024 emergency_shut_off_CAN_signal "Emergency shut off cluster alert request";
+CM_ SG_ 1090 FRONT_FLAP_STATE "State of the Front Flap";
+BA_DEF_ SG_  "GenSigStartValue" HEX 0 0;
+BA_DEF_ BO_  "DiagRequest" ENUM  "No","Yes";
+BA_DEF_ BO_  "DiagResponse" ENUM  "No","Yes";
+BA_DEF_ BO_  "DiagState" ENUM  "No","Yes";
+BA_DEF_ BO_  "GenMsgILSupport" ENUM  "No","Yes";
+BA_DEF_ BO_  "GenMsgDelayTime" INT 0 1000;
+BA_DEF_ BO_  "GenMsgStartDelayTime" INT 0 65535;
+BA_DEF_ BO_  "GenMsgCycleTime" INT 0 65535;
+BA_DEF_ BO_  "Periode" INT 0 0;
+BA_DEF_ BO_  "ModeTransmission" ENUM  "P","E","P+E";
+BA_DEF_ BO_  "GenMsgSendType" ENUM  "Cyclic","Spontaneous","IfActive","NoMsgSendType","not_used","Mixte";
+BA_DEF_ BO_  "Owner" STRING ;
+BA_DEF_ BU_  "NodeLayerModules" STRING ;
+BA_DEF_ BU_  "ILUsed" ENUM  "Yes","No";
+BA_DEF_  "BusType" STRING ;
+BA_DEF_  "DBName" STRING ;
+BA_DEF_DEF_  "GenSigStartValue" 0;
+BA_DEF_DEF_  "DiagRequest" "No";
+BA_DEF_DEF_  "DiagResponse" "No";
+BA_DEF_DEF_  "DiagState" "No";
+BA_DEF_DEF_  "GenMsgILSupport" "Yes";
+BA_DEF_DEF_  "GenMsgDelayTime" 0;
+BA_DEF_DEF_  "GenMsgStartDelayTime" 0;
+BA_DEF_DEF_  "GenMsgCycleTime" 0;
+BA_DEF_DEF_  "Periode" 100;
+BA_DEF_DEF_  "ModeTransmission" "P";
+BA_DEF_DEF_  "GenMsgSendType" "Cyclic";
+BA_DEF_DEF_  "Owner" "PSA-IVN";
+BA_DEF_DEF_  "NodeLayerModules" "CANoeILNLVector.dll";
+BA_DEF_DEF_  "ILUsed" "Yes";
+BA_DEF_DEF_  "BusType" "";
+BA_DEF_DEF_  "DBName" "RM";
+BA_ "BusType" "CAN";
+BA_ "DBName" "SEAR2_HSN1_CLUSTER";
+BA_ "Periode" BO_ 288 1000;
+BA_ "GenMsgCycleTime" BO_ 288 1000;
+BA_ "Periode" BO_ 146 0;
+BA_ "ModeTransmission" BO_ 146 1;
+BA_ "GenMsgSendType" BO_ 146 1;
+BA_ "Periode" BO_ 296 200;
+BA_ "ModeTransmission" BO_ 296 2;
+BA_ "GenMsgSendType" BO_ 296 5;
+BA_ "GenMsgCycleTime" BO_ 296 200;
+BA_ "Periode" BO_ 360 200;
+BA_ "ModeTransmission" BO_ 360 2;
+BA_ "GenMsgSendType" BO_ 360 5;
+BA_ "GenMsgCycleTime" BO_ 360 200;
+BA_ "Periode" BO_ 513 10;
+BA_ "GenMsgCycleTime" BO_ 513 10;
+BA_ "Periode" BO_ 520 10;
+BA_ "GenMsgCycleTime" BO_ 520 10;
+BA_ "Periode" BO_ 530 1000;
+BA_ "ModeTransmission" BO_ 530 2;
+BA_ "GenMsgSendType" BO_ 530 5;
+BA_ "GenMsgCycleTime" BO_ 530 1000;
+BA_ "Periode" BO_ 537 100;
+BA_ "ModeTransmission" BO_ 537 2;
+BA_ "GenMsgSendType" BO_ 537 5;
+BA_ "GenMsgCycleTime" BO_ 537 100;
+BA_ "Periode" BO_ 539 0;
+BA_ "ModeTransmission" BO_ 539 1;
+BA_ "GenMsgSendType" BO_ 539 1;
+BA_ "Periode" BO_ 545 100;
+BA_ "GenMsgCycleTime" BO_ 545 100;
+BA_ "Periode" BO_ 566 1000;
+BA_ "ModeTransmission" BO_ 566 2;
+BA_ "GenMsgSendType" BO_ 566 5;
+BA_ "GenMsgCycleTime" BO_ 566 1000;
+BA_ "Periode" BO_ 601 50;
+BA_ "ModeTransmission" BO_ 601 2;
+BA_ "GenMsgSendType" BO_ 601 5;
+BA_ "GenMsgCycleTime" BO_ 601 50;
+BA_ "Periode" BO_ 610 10;
+BA_ "GenMsgCycleTime" BO_ 610 10;
+BA_ "Periode" BO_ 668 1000;
+BA_ "ModeTransmission" BO_ 668 2;
+BA_ "GenMsgSendType" BO_ 668 5;
+BA_ "GenMsgCycleTime" BO_ 668 1000;
+BA_ "Periode" BO_ 752 100;
+BA_ "ModeTransmission" BO_ 752 2;
+BA_ "GenMsgSendType" BO_ 752 5;
+BA_ "GenMsgCycleTime" BO_ 752 100;
+BA_ "Periode" BO_ 753 20;
+BA_ "GenMsgCycleTime" BO_ 753 20;
+BA_ "Periode" BO_ 840 20;
+BA_ "GenMsgCycleTime" BO_ 840 20;
+BA_ "Periode" BO_ 841 10;
+BA_ "GenMsgCycleTime" BO_ 841 10;
+BA_ "Periode" BO_ 845 20;
+BA_ "GenMsgCycleTime" BO_ 845 20;
+BA_ "Periode" BO_ 849 60;
+BA_ "ModeTransmission" BO_ 849 2;
+BA_ "GenMsgSendType" BO_ 849 5;
+BA_ "GenMsgCycleTime" BO_ 849 60;
+BA_ "Periode" BO_ 850 100;
+BA_ "ModeTransmission" BO_ 850 2;
+BA_ "GenMsgSendType" BO_ 850 5;
+BA_ "GenMsgCycleTime" BO_ 850 100;
+BA_ "Periode" BO_ 853 100;
+BA_ "GenMsgCycleTime" BO_ 853 100;
+BA_ "Periode" BO_ 865 500;
+BA_ "GenMsgCycleTime" BO_ 865 500;
+BA_ "Periode" BO_ 868 100;
+BA_ "GenMsgCycleTime" BO_ 868 100;
+BA_ "Periode" BO_ 880 50;
+BA_ "ModeTransmission" BO_ 880 2;
+BA_ "GenMsgSendType" BO_ 880 5;
+BA_ "GenMsgCycleTime" BO_ 880 50;
+BA_ "Periode" BO_ 909 40;
+BA_ "GenMsgCycleTime" BO_ 909 40;
+BA_ "Periode" BO_ 922 1000;
+BA_ "ModeTransmission" BO_ 922 2;
+BA_ "GenMsgSendType" BO_ 922 5;
+BA_ "GenMsgCycleTime" BO_ 922 1000;
+BA_ "Periode" BO_ 941 20;
+BA_ "GenMsgCycleTime" BO_ 941 20;
+BA_ "Periode" BO_ 973 10;
+BA_ "GenMsgCycleTime" BO_ 973 10;
+BA_ "Periode" BO_ 986 1000;
+BA_ "GenMsgCycleTime" BO_ 986 1000;
+BA_ "Periode" BO_ 999 500;
+BA_ "GenMsgCycleTime" BO_ 999 500;
+BA_ "Periode" BO_ 1024 100;
+BA_ "ModeTransmission" BO_ 1024 2;
+BA_ "GenMsgSendType" BO_ 1024 5;
+BA_ "GenMsgCycleTime" BO_ 1024 100;
+BA_ "Periode" BO_ 1025 100;
+BA_ "ModeTransmission" BO_ 1025 2;
+BA_ "GenMsgSendType" BO_ 1025 5;
+BA_ "GenMsgCycleTime" BO_ 1025 100;
+BA_ "Periode" BO_ 1040 100;
+BA_ "GenMsgCycleTime" BO_ 1040 100;
+BA_ "Periode" BO_ 1042 50;
+BA_ "ModeTransmission" BO_ 1042 2;
+BA_ "GenMsgSendType" BO_ 1042 5;
+BA_ "GenMsgCycleTime" BO_ 1042 50;
+BA_ "Periode" BO_ 1059 40;
+BA_ "GenMsgCycleTime" BO_ 1059 40;
+BA_ "Periode" BO_ 1061 1000;
+BA_ "GenMsgCycleTime" BO_ 1061 1000;
+BA_ "Periode" BO_ 1074 50;
+BA_ "GenMsgCycleTime" BO_ 1074 50;
+BA_ "Periode" BO_ 1077 1000;
+BA_ "GenMsgCycleTime" BO_ 1077 1000;
+BA_ "Periode" BO_ 1090 100;
+BA_ "GenMsgCycleTime" BO_ 1090 100;
+BA_ "Periode" BO_ 1093 1000;
+BA_ "GenMsgCycleTime" BO_ 1093 1000;
+BA_ "Periode" BO_ 1109 0;
+BA_ "ModeTransmission" BO_ 1109 1;
+BA_ "GenMsgSendType" BO_ 1109 1;
+BA_ "Periode" BO_ 1128 40;
+BA_ "ModeTransmission" BO_ 1128 2;
+BA_ "GenMsgSendType" BO_ 1128 5;
+BA_ "GenMsgCycleTime" BO_ 1128 40;
+BA_ "Periode" BO_ 1160 100;
+BA_ "GenMsgCycleTime" BO_ 1160 100;
+BA_ "Periode" BO_ 1161 60;
+BA_ "GenMsgCycleTime" BO_ 1161 60;
+BA_ "Periode" BO_ 1170 1000;
+BA_ "GenMsgCycleTime" BO_ 1170 1000;
+BA_ "Periode" BO_ 1186 100;
+BA_ "ModeTransmission" BO_ 1186 2;
+BA_ "GenMsgSendType" BO_ 1186 5;
+BA_ "GenMsgCycleTime" BO_ 1186 100;
+BA_ "Periode" BO_ 1202 1000;
+BA_ "GenMsgCycleTime" BO_ 1202 1000;
+BA_ "Periode" BO_ 1226 100;
+BA_ "ModeTransmission" BO_ 1226 2;
+BA_ "GenMsgSendType" BO_ 1226 5;
+BA_ "GenMsgCycleTime" BO_ 1226 100;
+BA_ "Periode" BO_ 1234 1000;
+BA_ "GenMsgCycleTime" BO_ 1234 1000;
+BA_ "Periode" BO_ 1257 100;
+BA_ "ModeTransmission" BO_ 1257 2;
+BA_ "GenMsgSendType" BO_ 1257 5;
+BA_ "GenMsgCycleTime" BO_ 1257 100;
+BA_ "Periode" BO_ 1272 100;
+BA_ "ModeTransmission" BO_ 1272 2;
+BA_ "GenMsgSendType" BO_ 1272 5;
+BA_ "GenMsgCycleTime" BO_ 1272 100;
+BA_ "Periode" BO_ 1293 100;
+BA_ "GenMsgCycleTime" BO_ 1293 100;
+BA_ "Periode" BO_ 1294 100;
+BA_ "ModeTransmission" BO_ 1294 2;
+BA_ "GenMsgSendType" BO_ 1294 5;
+BA_ "GenMsgCycleTime" BO_ 1294 100;
+BA_ "Periode" BO_ 1298 1000;
+BA_ "ModeTransmission" BO_ 1298 2;
+BA_ "GenMsgSendType" BO_ 1298 5;
+BA_ "GenMsgCycleTime" BO_ 1298 1000;
+BA_ "Periode" BO_ 1304 100;
+BA_ "GenMsgCycleTime" BO_ 1304 100;
+BA_ "Periode" BO_ 1362 1000;
+BA_ "ModeTransmission" BO_ 1362 2;
+BA_ "GenMsgSendType" BO_ 1362 5;
+BA_ "GenMsgCycleTime" BO_ 1362 1000;
+BA_ "Periode" BO_ 1390 100;
+BA_ "ModeTransmission" BO_ 1390 2;
+BA_ "GenMsgSendType" BO_ 1390 5;
+BA_ "GenMsgCycleTime" BO_ 1390 100;
+BA_ "Periode" BO_ 1393 100;
+BA_ "ModeTransmission" BO_ 1393 2;
+BA_ "GenMsgSendType" BO_ 1393 5;
+BA_ "GenMsgCycleTime" BO_ 1393 100;
+BA_ "Periode" BO_ 1394 100;
+BA_ "GenMsgCycleTime" BO_ 1394 100;
+BA_ "Periode" BO_ 1416 100;
+BA_ "GenMsgCycleTime" BO_ 1416 100;
+BA_ "Periode" BO_ 1426 100;
+BA_ "GenMsgCycleTime" BO_ 1426 100;
+BA_ "Periode" BO_ 1429 1000;
+BA_ "GenMsgCycleTime" BO_ 1429 1000;
+BA_ "Periode" BO_ 1442 1000;
+BA_ "ModeTransmission" BO_ 1442 2;
+BA_ "GenMsgSendType" BO_ 1442 5;
+BA_ "GenMsgCycleTime" BO_ 1442 1000;
+BA_ "Periode" BO_ 1458 1000;
+BA_ "GenMsgCycleTime" BO_ 1458 1000;
+BA_ "Periode" BO_ 1474 500;
+BA_ "GenMsgCycleTime" BO_ 1474 500;
+BA_ "Periode" BO_ 1506 1000;
+BA_ "ModeTransmission" BO_ 1506 2;
+BA_ "GenMsgSendType" BO_ 1506 5;
+BA_ "GenMsgCycleTime" BO_ 1506 1000;
+BA_ "Periode" BO_ 1511 1000;
+BA_ "ModeTransmission" BO_ 1511 2;
+BA_ "GenMsgSendType" BO_ 1511 5;
+BA_ "GenMsgCycleTime" BO_ 1511 1000;
+BA_ "Periode" BO_ 1554 100;
+BA_ "GenMsgCycleTime" BO_ 1554 100;
+BA_ "Periode" BO_ 1631 0;
+BA_ "ModeTransmission" BO_ 1631 1;
+BA_ "GenMsgSendType" BO_ 1631 1;
+BA_ "DiagResponse" BO_ 1631 1;
+BA_ "Periode" BO_ 104 1000;
+BA_ "GenMsgCycleTime" BO_ 104 1000;
+BA_ "Periode" BO_ 1887 0;
+BA_ "ModeTransmission" BO_ 1887 1;
+BA_ "GenMsgSendType" BO_ 1887 1;
+BA_ "DiagRequest" BO_ 1887 1;
+BA_ "Periode" BO_ 2047 0;
+BA_ "ModeTransmission" BO_ 2047 1;
+BA_ "GenMsgSendType" BO_ 2047 1;
+BA_ "DiagState" BO_ 2047 1;
+BA_ "DiagRequest" BO_ 2047 1;
+BA_ "GenSigStartValue" SG_ 146 DIAG_INTEGRA_ELEC 0;
+BA_ "GenSigStartValue" SG_ 513 VCU_RIDE_POWER_CONSUMPTION 500;
+BA_ "GenSigStartValue" SG_ 513 VCU_PWT_STAT_READY_DRIVE 1;
+BA_ "GenSigStartValue" SG_ 513 VCU_PWT_STAT_CHARGE 0;
+BA_ "GenSigStartValue" SG_ 513 HVBAT_CHARGING_STATUS 0;
+BA_ "GenSigStartValue" SG_ 520 ETAT_RVV_LVV 3;
+BA_ "GenSigStartValue" SG_ 520 DIAG_MUX_ON_PWT 0;
+BA_ "GenSigStartValue" SG_ 530 YEAR_MASTER 0;
+BA_ "GenSigStartValue" SG_ 530 TIME_VALIDITY_CHECK 1;
+BA_ "GenSigStartValue" SG_ 530 MONTH_MASTER 1;
+BA_ "GenSigStartValue" SG_ 530 DAY_MASTER 1;
+BA_ "GenSigStartValue" SG_ 539 DMD_MENU_PRIVACY_MODE 2;
+BA_ "GenSigStartValue" SG_ 545 VCU_VACCUM_FAULT 2;
+BA_ "GenSigStartValue" SG_ 545 VCU_SYS_VECH_WARNING 1;
+BA_ "GenSigStartValue" SG_ 545 VCU_SYS_VECH_FAIL_SAFE_MODE 0;
+BA_ "GenSigStartValue" SG_ 545 VCU_PRESS_BRAKE_ALRT 0;
+BA_ "GenSigStartValue" SG_ 545 VCU_POWER_METER_POWER_INDIC 0;
+BA_ "GenSigStartValue" SG_ 545 VCU_POWER_METER_CHARGE_INDIC 0;
+BA_ "GenSigStartValue" SG_ 545 VCU_MASTER_WARNING_LIGHT 1;
+BA_ "GenSigStartValue" SG_ 545 VCU_DISTANCE_TO_EMPTY 0;
+BA_ "GenSigStartValue" SG_ 601 TGLM_FAILURE_STATE 0;
+BA_ "GenSigStartValue" SG_ 610 ETAT_GMP_HYB 0;
+BA_ "GenSigStartValue" SG_ 752 RESISTANCE_JAUGE_CARB 511;
+BA_ "GenSigStartValue" SG_ 752 MINI_CARB 0;
+BA_ "GenSigStartValue" SG_ 752 DIAG_MINI_CARB 0;
+BA_ "GenSigStartValue" SG_ 753 BAR_SECT_RIGHT_RPAS 7;
+BA_ "GenSigStartValue" SG_ 753 BAR_SECT_RIGHT_FPAS 7;
+BA_ "GenSigStartValue" SG_ 753 BAR_SECT_LEFT_RPAS 7;
+BA_ "GenSigStartValue" SG_ 753 BAR_SECT_LEFT_FPAS 7;
+BA_ "GenSigStartValue" SG_ 753 BAR_SECT_CENTER_RIGHT_RPAS 7;
+BA_ "GenSigStartValue" SG_ 753 BAR_SECT_CENTER_RIGHT_FPAS 7;
+BA_ "GenSigStartValue" SG_ 753 BAR_SECT_CENTER_LEFT_RPAS 7;
+BA_ "GenSigStartValue" SG_ 753 BAR_SECT_CENTER_LEFT_FPAS 7;
+BA_ "GenSigStartValue" SG_ 840 REQ_MIL_FIXE 0;
+BA_ "GenSigStartValue" SG_ 840 REQ_MIL_CLNGNT 0;
+BA_ "GenSigStartValue" SG_ 840 MODES_DEGRADES_MT 0;
+BA_ "GenSigStartValue" SG_ 840 ETAT_MT 1;
+BA_ "GenSigStartValue" SG_ 845 REQ_LAMPE_DEF_ESP 1;
+BA_ "GenSigStartValue" SG_ 845 REGUL_ESP_SEUL 0;
+BA_ "GenSigStartValue" SG_ 845 PENTE_STATIQUE 62;
+BA_ "GenSigStartValue" SG_ 845 ETAT_FNCT_HILL_ASSIST 0;
+BA_ "GenSigStartValue" SG_ 845 ASR_DECONNECTE 0;
+BA_ "GenSigStartValue" SG_ 845 REQ_LAMPE_REGUL_ASR_ESP 0;
+BA_ "GenSigStartValue" SG_ 849 AIRBAG_WARNING 2;
+BA_ "GenSigStartValue" SG_ 853 EPS_FAULT 4;
+BA_ "GenSigStartValue" SG_ 868 IVI_Language_SELECTION 0;
+BA_ "GenSigStartValue" SG_ 880 SLI_SPEED_LIMIT_UNIT 0;
+BA_ "GenSigStartValue" SG_ 880 SLI_MAIN_SIGN1 0;
+BA_ "GenSigStartValue" SG_ 880 FA_ETAT_FA 0;
+BA_ "GenSigStartValue" SG_ 880 BRK_SYS_ROLLER_BENCH_MODE 3;
+BA_ "GenSigStartValue" SG_ 909 VITESSE_VEHICULE_ROUES 65535;
+BA_ "GenSigStartValue" SG_ 909 DISTANCE_ROUES 0;
+BA_ "GenSigStartValue" SG_ 922 RTAB_ZEV_RANGE_CHRG_RATE 255;
+BA_ "GenSigStartValue" SG_ 922 CONSO_MOY_ZEV_TRAJ 511;
+BA_ "GenSigStartValue" SG_ 922 CONSO_MOY_TRAJ 511;
+BA_ "GenSigStartValue" SG_ 941 ETAT_MODE_SRRGE_AUTO 0;
+BA_ "GenSigStartValue" SG_ 941 ETAT_FNCT_FREIN_STATION_IHM 0;
+BA_ "GenSigStartValue" SG_ 941 ETAT_FNCT_FREIN_STATION 0;
+BA_ "GenSigStartValue" SG_ 941 ETAT_BOUTON_FSE 0;
+BA_ "GenSigStartValue" SG_ 941 DEFAUT_FNCT_EASY_MOVE 0;
+BA_ "GenSigStartValue" SG_ 941 DDE_SNGL_APPUI_PDLE_FREIN 0;
+BA_ "GenSigStartValue" SG_ 973 FREINAGE_EN_COURS 0;
+BA_ "GenSigStartValue" SG_ 986 DIST_PARCOURUE_TRAJET 8191;
+BA_ "GenSigStartValue" SG_ 999 NB_JOUR_MAINTENANCE 4095;
+BA_ "GenSigStartValue" SG_ 999 K_MAINT 65535;
+BA_ "GenSigStartValue" SG_ 1024 ETAT_IND_DSG 7;
+BA_ "GenSigStartValue" SG_ 1024 ETAT_GMP_DYN 0;
+BA_ "GenSigStartValue" SG_ 1024 DYN_SLOPE_VALUE 62;
+BA_ "GenSigStartValue" SG_ 1024 BRK_ASSIST_GMP_LAMP_REQ 0;
+BA_ "GenSigStartValue" SG_ 1025 WARNING_ROTATE_STEERING_WHEEL 0;
+BA_ "GenSigStartValue" SG_ 1025 FUNCTIONAL_FAILURE_ESCL 0;
+BA_ "GenSigStartValue" SG_ 1025 CRITICAL_FAILURE_ESCL 0;
+BA_ "GenSigStartValue" SG_ 1040 DRV_CLUSTER_SPEED 255;
+BA_ "GenSigStartValue" SG_ 1040 AUTONOMIE 65535;
+BA_ "GenSigStartValue" SG_ 1040 REQ_DECON_ASR 0;
+BA_ "GenSigStartValue" SG_ 1042 MARCHE_AR_TCUM 0;
+BA_ "GenSigStartValue" SG_ 1042 CONTACT_FREIN1_HS 0;
+BA_ "GenSigStartValue" SG_ 1042 CONTACT_FREIN1 0;
+BA_ "GenSigStartValue" SG_ 1042 CONTACT_FREIN_PRK 0;
+BA_ "GenSigStartValue" SG_ 1061 VDS_6 255;
+BA_ "GenSigStartValue" SG_ 1061 VDS_5 255;
+BA_ "GenSigStartValue" SG_ 1061 VDS_4 255;
+BA_ "GenSigStartValue" SG_ 1061 VDS_3 255;
+BA_ "GenSigStartValue" SG_ 1061 VDS_2 255;
+BA_ "GenSigStartValue" SG_ 1061 VDS_1 255;
+BA_ "GenSigStartValue" SG_ 1074 VOLONTE_DEM_GENE 2;
+BA_ "GenSigStartValue" SG_ 1074 STATUT_DMD_DEM 0;
+BA_ "GenSigStartValue" SG_ 1074 SEV_DEM 1;
+BA_ "GenSigStartValue" SG_ 1074 REVEIL_PRINCIPAL 0;
+BA_ "GenSigStartValue" SG_ 1074 REVEIL_PREPA_DEM_MOT 0;
+BA_ "GenSigStartValue" SG_ 1074 REVEIL_PRECHAUF_FLEX 0;
+BA_ "GenSigStartValue" SG_ 1074 REVEIL_POST_VENTIL_MOT 0;
+BA_ "GenSigStartValue" SG_ 1074 REVEIL_MES_HUILE_MOT 0;
+BA_ "GenSigStartValue" SG_ 1074 REVEIL_ANTICIPATION_ADC 0;
+BA_ "GenSigStartValue" SG_ 1074 POS_SHUNT_JDD 3;
+BA_ "GenSigStartValue" SG_ 1074 FUEL_FLAP_OPENING_WAKEUP 0;
+BA_ "GenSigStartValue" SG_ 1074 ETAT_RESEAU_ELEC 0;
+BA_ "GenSigStartValue" SG_ 1074 ETAT_PRINCIP_SEV 0;
+BA_ "GenSigStartValue" SG_ 1074 DDE_COUP_MT 1;
+BA_ "GenSigStartValue" SG_ 1074 CDE_APC_JDD 0;
+BA_ "GenSigStartValue" SG_ 1074 CDE_ACC_JDD 0;
+BA_ "GenSigStartValue" SG_ 1077 VIS_8 255;
+BA_ "GenSigStartValue" SG_ 1077 VIS_7 255;
+BA_ "GenSigStartValue" SG_ 1077 VIS_6 255;
+BA_ "GenSigStartValue" SG_ 1077 VIS_5 255;
+BA_ "GenSigStartValue" SG_ 1077 VIS_4 255;
+BA_ "GenSigStartValue" SG_ 1077 VIS_3 255;
+BA_ "GenSigStartValue" SG_ 1077 VIS_2 255;
+BA_ "GenSigStartValue" SG_ 1077 VIS_1 255;
+BA_ "GenSigStartValue" SG_ 1090 TYPE_DIR 1;
+BA_ "GenSigStartValue" SG_ 1090 BCM_MASTER_WARNING_LIGHT 1;
+BA_ "GenSigStartValue" SG_ 1093 WMI_3 255;
+BA_ "GenSigStartValue" SG_ 1093 WMI_2 255;
+BA_ "GenSigStartValue" SG_ 1093 WMI_1 255;
+BA_ "GenSigStartValue" SG_ 1109 CPT_PROCESS_4B_V2_455 0;
+BA_ "GenSigStartValue" SG_ 1128 ETAT_CDT_VHL 0;
+BA_ "GenSigStartValue" SG_ 1128 ETAT_AUTORISATION_DEM 0;
+BA_ "GenSigStartValue" SG_ 1128 DEFAUT_ECM 3;
+BA_ "GenSigStartValue" SG_ 1160 TEMP_EAU_MOT 60;
+BA_ "GenSigStartValue" SG_ 1160 REQ_LAMPE_MIL 0;
+BA_ "GenSigStartValue" SG_ 1160 DEFAUT_RVV_LVV 0;
+BA_ "GenSigStartValue" SG_ 1160 CONSO_CARBURANT 0;
+BA_ "GenSigStartValue" SG_ 1160 ALRT_TEMP_EAU 0;
+BA_ "GenSigStartValue" SG_ 1161 POS_LEVIER_BV_AFFICH 15;
+BA_ "GenSigStartValue" SG_ 1170 VDS_6 255;
+BA_ "GenSigStartValue" SG_ 1170 VDS_5 255;
+BA_ "GenSigStartValue" SG_ 1170 VDS_4 255;
+BA_ "GenSigStartValue" SG_ 1170 VDS_3 255;
+BA_ "GenSigStartValue" SG_ 1170 VDS_2 255;
+BA_ "GenSigStartValue" SG_ 1170 VDS_1 255;
+BA_ "GenSigStartValue" SG_ 1202 VIS_8 255;
+BA_ "GenSigStartValue" SG_ 1202 VIS_7 255;
+BA_ "GenSigStartValue" SG_ 1202 VIS_6 255;
+BA_ "GenSigStartValue" SG_ 1202 VIS_5 255;
+BA_ "GenSigStartValue" SG_ 1202 VIS_4 255;
+BA_ "GenSigStartValue" SG_ 1202 VIS_3 255;
+BA_ "GenSigStartValue" SG_ 1202 VIS_2 255;
+BA_ "GenSigStartValue" SG_ 1202 VIS_1 255;
+BA_ "GenSigStartValue" SG_ 1226 FATC_SERVICE_LMP_REQ 0;
+BA_ "GenSigStartValue" SG_ 1234 WMI_3 255;
+BA_ "GenSigStartValue" SG_ 1234 WMI_2 255;
+BA_ "GenSigStartValue" SG_ 1234 WMI_1 255;
+BA_ "GenSigStartValue" SG_ 1257 GBX_PARK_STATE 3;
+BA_ "GenSigStartValue" SG_ 1272 THERM_ENG_POWER_STATE 0;
+BA_ "GenSigStartValue" SG_ 1272 PEM_POWER_STATE 0;
+BA_ "GenSigStartValue" SG_ 1293 REQ_LAMPE_DEF_REF 1;
+BA_ "GenSigStartValue" SG_ 1293 REQ_LAMPE_DEF_ASST_FREIN 0;
+BA_ "GenSigStartValue" SG_ 1293 REQ_LAMPE_DEF_ABR 1;
+BA_ "GenSigStartValue" SG_ 1293 DEFAUT_GEE_UCFREIN 0;
+BA_ "GenSigStartValue" SG_ 1293 ALRT_LIQU_FREIN 0;
+BA_ "GenSigStartValue" SG_ 1298 STDE_DRV_DYN_MODE_REQ 5;
+BA_ "GenSigStartValue" SG_ 1304 PWT_ROLLER_BENCH_MODE 0;
+BA_ "GenSigStartValue" SG_ 1304 PWT_COMBINED_POWER 256;
+BA_ "GenSigStartValue" SG_ 1362 KILOMETRAGE 254;
+BA_ "GenSigStartValue" SG_ 1390 ROLLER_BENCH_MODE_REQ 0;
+BA_ "GenSigStartValue" SG_ 1390 CONSIGNE_GMP_DYN 1;
+BA_ "GenSigStartValue" SG_ 1394 BAT_DEFAUT_T_BIN 0;
+BA_ "GenSigStartValue" SG_ 1416 SENS_CHGMT_RAP 0;
+BA_ "GenSigStartValue" SG_ 1416 IHM_DMD_DEBRAYAGE 0;
+BA_ "GenSigStartValue" SG_ 1416 IHM_CLIGNO_ECO 0;
+BA_ "GenSigStartValue" SG_ 1416 ETAT_FONCTION_STT 1;
+BA_ "GenSigStartValue" SG_ 1416 DMD_NEUTRE_GSI 0;
+BA_ "GenSigStartValue" SG_ 1416 DEFAUT_ECM_SFT 0;
+BA_ "GenSigStartValue" SG_ 1416 ALRT_PRESS_HUILE 0;
+BA_ "GenSigStartValue" SG_ 1429 HVBAT_TEMP_WARNING 1;
+BA_ "GenSigStartValue" SG_ 1442 THERMAL_RUNAWAY_ALERT 0;
+BA_ "GenSigStartValue" SG_ 1458 TEMP_AIR_EXT 504;
+BA_ "GenSigStartValue" SG_ 1458 DIAG_TEMP_AIR_EXT 0;
+BA_ "GenSigStartValue" SG_ 1474 DLINE_MAINT_WO_OIL_CHGE 511;
+BA_ "GenSigStartValue" SG_ 1506 STDE_DRV_DYN_MODE_FDBK 1;
+BA_ "GenSigStartValue" SG_ 1554 MODE_CONF_VEH 2;
+BA_ "GenSigStartValue" SG_ 1554 CONFIG_VHL 4;
+VAL_ 288 NUMERO_BLOC 3 "Data block n 3" 2 "Data block n 2" 1 "Data block n 1" 0 "Data invalid" ;
+VAL_ 288 NB_BLOC 3 "3 data blocks" 2 "2 data blocks" 1 "1 data block" 0 "Data invalid" ;
+VAL_ 288 ACCES_JDA 3 "Menu accessible and activation possible" 2 "Menu accessible and no activation possible" 1 "Menu not accessible activation possible" 0 "Menu not accessible and no activation possible" ;
+VAL_ 146 MODE_DIAG 0 " No particular operation" 1 " Operational and communication inhibed" ;
+VAL_ 146 EFFAC_DEFAUT_DIAG 0 " No specific action" 1 " Fault memory erasement" ;
+VAL_ 146 DIAG_INTEGRA_ELEC 0 " No particular operation" 1 " No frame transmission" ;
+VAL_ 296 FEUX_POS 0 " Position lights off" 1 " Position lights on" ;
+VAL_ 296 ON_CMB 0 " Handheld not activated" 1 " Handheld activated" ;
+VAL_ 360 GENE_DEF 0 " No fault" 1 " Fault Present" ;
+VAL_ 360 CBAT_DEF 0 " No fault" 1 " Fault present" ;
+VAL_ 513 VCU_PWT_STAT_READY_DRIVE 0 "Reserved" 1 " Not Ready to Drive" 2 " Ready to Drive" 3 "Reserved" ;
+VAL_ 513 VCU_PWT_STAT_CHARGE 0 " Not Connected Not Charging" 1 "Charging in progress" 2 "Connected No Charging" 3 "Connection Fault/ Charging Fault" ;
+VAL_ 513 VCU_CTRL_GEAR_POS_INFO 0 " Neutral" 1 "Reserved" 2 "Park" 3 "Drive" 4 " Brake Mode" 5 " Reverse" 6 " Default value" 7 " Invalid" ;
+VAL_ 513 HVBAT_THERMAL_RUNAWAY 0 " Not detected" 1 " Detetected" 2 " Reserved" 3 " Invalid" ;
+VAL_ 513 HVBAT_CHARGING_STATUS 0 " Charging not initiated" 1 " Charging in progress" 2 " Charging completed " 3 " Charging failure" 4 " Charging stopped" 5 " Charging forbidden" 6 " Charging prohibited-preheat or preconditioning suggested" 7 " Invalid" ;
+VAL_ 520 ETAT_RVV_LVV 0 " CC waiting" 1 " CC suspended" 2 " CC active" 3 " CC command faulty" ;
+VAL_ 520 DIAG_MUX_ON_PWT 0 " No communication diagnostic" 1 " Communication diagnostic on" ;
+VAL_ 530 TIME_VALIDITY_CHECK 1 "VALID" 0 "INVALID" ;
+VAL_ 537 TGLM_LED_N_REQUEST 0 " LIGHT_OFF" 1 " LIGHT_ON_DAY" 2 " LIGHT_BLINKING" 3 " BACKLIGHTING" 4 " NOT USED" 5 " NOT USED" 6 " NOT USED" 7 " LIGHT_ON_NIGHT" ;
+VAL_ 537 TGLM_LED_MODE_REQUEST 0 " LIGHT_OFF" 1 " LIGHT_ON_DAY" 2 " LIGHT_BLINKING" 3 " BACKLIGHTING" 4 " NOT USED" 5 " NOT USED" 6 " NOT USED" 7 " LIGHT_ON_NIGHT" ;
+VAL_ 539 DMD_MENU_PRIVACY_MODE 0 " FULL_PRIVATE" 1 " GEOLOC_PRIVATE" 2 " NO_PRIVATE" 3 " VALUE NOT USED" ;
+VAL_ 545 VCU_VACCUM_FAULT 0 " Reserved" 1 " No fault" 2 " Fault" 3 " Invalid" ;
+VAL_ 545 VCU_SYS_VECH_WARNING 0 "Reserved" 1 " No Warning" 2 "EV system warning - fixed illimination" 3 "Reserved" 4 "EV system warning - blink" 5 "Reserved" 6 " Reserved" 7 "Reserved" ;
+VAL_ 545 VCU_SYS_VECH_FAIL_SAFE_MODE 0 " No Request" 1 " Blinking Request (state where VCU decides power limitation is active)" 2 " Fixed with chime - (When VCU decided to go to shutdown mode )" 3 " Fixed request " 4 " Reserved" 5 " Reserved" 6 " Reserved" 7 " Invalid" ;
+VAL_ 545 VCU_SERVICE_LAMP_INDICATION 0 " OFF" 1 "blink" 2 " Invalid" 3 " ON" ;
+VAL_ 545 VCU_PRESS_BRAKE_ALRT 0 " No alert to press brake" 1 " Alert to press brake" ;
+VAL_ 545 VCU_MASTER_WARNING_LIGHT 0 "Reserved" 1 " No Warning" 2 "Master warning - fixed illimination" 3 "Reserved" 4 "Master warning - blink" 5 "Reserved" 6 " Reserved" 7 "Master value Telltale + continues chime" ;
+VAL_ 545 CLUSTER_STOP_INDIC 0 "STOP indication ON + continous chime" 1 " STOP indication Off" 2 "Reserved" 3 "invalid" ;
+VAL_ 566 ETAT_CPO_COND 0 " FERME II CLOSED" 1 " OUVERT II OPEN" ;
+VAL_ 601 TGLM_FAILURE_STATE 0 " No failure" 1 " G3 failure" 2 " G4 failure" 3 " Reserved" ;
+VAL_ 610 ETAT_GMP_HYB 0 " PWT_inactive" 1 " reserved" 2 " reserved" 3 " reserved" 4 " PWT_activation" 5 " reserved" 6 " reserved" 7 " reserved" 8 " active_PWT" 9 " reserved" 10 " PWT_desactivation" 11 " reserved" 12 " PWT_in_hold_after_desactivation" 13 " reserved" 14 " PWT_at_rest" 15 " reserved" ;
+VAL_ 668 D_ALIM_FEUX_POS 0 " No default" 1 " Power faulty" ;
+VAL_ 668 D_ALIM_FEUX_STOP 0 " No default" 1 " Power faulty" ;
+VAL_ 668 D_FEUX_ANTIBR_BSG 0 " Undefined" 1 " No default" 2 " Default" 3 " Serious default" ;
+VAL_ 668 D_FEUX_MAR_BSG 0 " Undefined" 1 " No default" 2 " Default" 3 " Serious default" ;
+VAL_ 752 FCT_PRIVACY_MODE 3 "VALUE NOT USED
+" 2 "NO_PRIVATE" 1 "GEOLOC_PRIVATE" 0 "FULL_PRIVATE" ;
+VAL_ 752 AUTO_FOLDING_REQ 1 "Enable" 0 "Disable" ;
+VAL_ 752 SLI_OVERSPEED_ALERT 0 " Alert Off" 1 " Alert On" ;
+VAL_ 752 REQ_VOL_CTRL 0 " No request" 1 " Volume control Request" ;
+VAL_ 752 MINI_CARB 0 " Level higher than minimum" 1 " Minimum level reached" ;
+VAL_ 752 HBA_REQ 0 " Disable" 1 " Enable" ;
+VAL_ 752 DMD_RESET_DSGI 0 " no reset asked" 1 " Reset asked" ;
+VAL_ 752 DIAG_MINI_CARB 0 " No fuel gauge default" 1 " Invalid fuel gauge" 2 " Fuel gauge short circuit to ground" 3 " Fuel gauge open circuit" ;
+VAL_ 752 BSD_STATUS 0 " BSD Enabled" 1 " BSD Disabled" ;
+VAL_ 752 AUTO_EPB_ACT_STATUS 0 " Inactive/OFF" 1 " Active/ON" ;
+VAL_ 752 AEBS_REQ 0 " Disable" 1 " Enable" ;
+VAL_ 753 RPAS_CHIME_REQ 0 " No chime Request" 1 " Pattern 1" 2 " Pattern 2" 3 " Pattern 3" 4 " Pattern 4" 5 " Reserved" 6 " Reserved" 7 " Reserved" ;
+VAL_ 753 RPAS_CAL_STATUS 0 " Not calibrated" 1 " Calibrated" 2 " Incorrect calibration" 3 "Reserved" ;
+VAL_ 753 RPAS_ACTIVATION_STATUS 0 "Deactivated" 1 "Activated" 10 "System Error" 11 "Reserved" ;
+VAL_ 753 KEY_BAT_LOW 0 " Battery is good condition" 1 " Key Low battery detetced" ;
+VAL_ 753 FPAS_CHIME_REQ 0 " No chime Request" 1 " Pattern 1" 2 " Pattern 2" 3 " Pattern 3" 4 " Pattern 4" 5 " Reserved" 6 " Reserved" 7 " Reserved" ;
+VAL_ 753 FPAS_CAL_STATUS 0 " Not calibrated" 1 " Calibrated" 2 " Incorrect calibration" 3 "Reserved" ;
+VAL_ 753 FPAS_ACTIVATION_STATUS 0 " Deactivated" 1 " Activated" 10 " System Error" 11 " Reserved" ;
+VAL_ 753 BSD_SAFETY_STATUS 0 " No fault in BSD sensors" 1 " Fault in BSD sensors" ;
+VAL_ 753 BSD_ACTIVATION_STATUS 0 "Deactivated" 1 "Activated" 10 "System Error" 11 " Reserved" ;
+VAL_ 753 BAR_SECT_RIGHT_RPAS 0 " BAR 1-2-3-4-STOP - OFF" 1 " BAR 1-2-3-STOP - OFF:BAR 4-ON" 2 " BAR 1-2-STOP - OFF:BAR 3-4-ON" 3 " BAR 1-STOP - OFF:BAR 2-3-4-ON" 4 " BAR 1-2-3-4-STOP - ON" 5 " Reserved" 6 " Reserved" 7 " Reserved" ;
+VAL_ 753 BAR_SECT_RIGHT_FPAS 0 " BAR 1-2-3-4-STOP - OFF" 1 " BAR 1-2-3-STOP - OFF and BAR 4-ON" 2 " BAR 1-2-STOP - OFF and BAR 3-4-ON" 3 " BAR 1-STOP - OFF and BAR 2-3-4-ON" 4 " BAR 1-2-3-4-STOP - ON" 5 " Reserved" 6 " Reserved" 7 " Reserved" ;
+VAL_ 753 BAR_SECT_LEFT_RPAS 0 " BAR 1-2-3-4-STOP - OFF" 1 " BAR 1-2-3-STOP - OFF:BAR 4-ON" 2 " BAR 1-2-STOP - OFF:BAR 3-4-ON" 3 " BAR 1-STOP - OFF:BAR 2-3-4-ON" 4 " BAR 1-2-3-4-STOP - ON" 5 " Reserved" 6 " Reserved" 7 " Reserved" ;
+VAL_ 753 BAR_SECT_LEFT_FPAS 0 " BAR 1-2-3-4-STOP - OFF" 1 " BAR 1-2-3-STOP - OFF:BAR 4-ON" 2 " BAR 1-2-STOP - OFF:BAR 3-4-ON" 3 " BAR 1-STOP - OFF:BAR 2-3-4-ON" 4 " BAR 1-2-3-4-STOP - ON" 5 " Reserved" 6 " Reserved" 7 " Reserved" ;
+VAL_ 753 BAR_SECT_CENTER_RIGHT_RPAS 0 " BAR 1-2-3-4-STOP - OFF" 1 " BAR 1-2-3-STOP - OFF:BAR 4-ON" 2 " BAR 1-2-STOP - OFF:BAR 3-4-ON" 3 " BAR 1-STOP - OFF:BAR 2-3-4-ON" 4 " BAR 1-2-3-4-STOP - ON" 5 " Reserved" 6 " Reserved" 7 " Reserved" ;
+VAL_ 753 BAR_SECT_CENTER_RIGHT_FPAS 0 " BAR 1-2-3-4-STOP - OFF" 1 " BAR 1-2-3-STOP - OFF:BAR 4-ON" 2 " BAR 1-2-STOP - OFF:BAR 3-4-ON" 3 " BAR 1-STOP - OFF:BAR 2-3-4-ON" 4 " BAR 1-2-3-4-STOP - ON" 5 " Reserved" 6 " Reserved" 7 " Reserved" ;
+VAL_ 753 BAR_SECT_CENTER_LEFT_RPAS 0 " BAR 1-2-3-4-STOP - OFF" 1 " BAR 1-2-3-STOP - OFF:BAR 4-ON" 2 " BAR 1-2-STOP - OFF:BAR 3-4-ON" 3 " BAR 1-STOP - OFF:BAR 2-3-4-ON" 4 " BAR 1-2-3-4-STOP - ON" 5 " Reserved" 6 " Reserved" 7 " Reserved" ;
+VAL_ 753 BAR_SECT_CENTER_LEFT_FPAS 0 " BAR 1-2-3-4-STOP - OFF" 1 " BAR 1-2-3-STOP - OFF:BAR 4-ON" 2 " BAR 1-2-STOP - OFF:BAR 3-4-ON" 3 " BAR 1-STOP - OFF:BAR 2-3-4-ON" 4 " BAR 1-2-3-4-STOP - ON" 5 " Reserved" 6 " Reserved" 7 " Reserved" ;
+VAL_ 840 REQ_MIL_FIXE 0 " No MIL lamp lightning fixed request" 1 " MIL lamp lightning fixed request" ;
+VAL_ 840 REQ_MIL_CLNGNT 0 " No MIL lamp blinking request" 1 " MIL lamp blinking request" ;
+VAL_ 840 RAP_ENGAGE_CALCULE 0 " Declutched or Clutched+neutral" 1 " Transmission range - 1" 2 " Transmission range - 2" 3 " Transmission range - 3" 4 " Transmission range - 4" 5 " Transmission range - 5" 6 " Transmission range - 6" 7 " Reserved" 8 " Reserved" 9 " Reverse" 10 " Reserved" 11 " Reserved" 12 " Reserved" 13 " Reserved" 14 " Initial value" 15 " Invalid" ;
+VAL_ 840 MODES_DEGRADES_MT 0 " Thermal engine normal mode" 1 " Thermal engine limitation - level 1" 2 " Thermal engine limitation - level 2" 3 " Thermal engine failure mode" ;
+VAL_ 840 ETAT_MT 0 " Locked" 1 " Cut" 2 " Starting" 3 " Engine running" 4 " Stopped" 5 " Driven restart" 6 " Degraded go" 7 " Engine preparing" 8 " Reserved" 9 " Reserved" 10 " Autonomous starting" 11 " Reserved" 12 " Reserved" 13 " Autonomous restart" 14 " Reserved" 15 " Invalid" ;
+VAL_ 841 POS_LEVIER_BV 0 " P" 1 " R" 2 " N" 3 " D" 4 " Reserved" 5 " Reserved" 6 " Reserved" 7 " Reserved" 8 " P/R OR N/R INTERMEDIATE" 9 " N/D INTERMEDIATE" 10 " INTERMEDIATE" 11 " MANUAL MODE" 12 " Reserved" 13 " Reserved" 14 " Reserved" 15 " INVALID" ;
+VAL_ 845 REQ_LAMPE_DEF_ESP 0 " no request" 1 " switch on request" ;
+VAL_ 845 REGUL_ESP_SEUL 0 " No request" 1 " switch on request" ;
+VAL_ 845 ETAT_FNCT_HILL_ASSIST 0 "No Hill Assist régulation in progress" 1 " Hill Assist régulation in progress" 2 " Reserved" 3 " Fault" ;
+VAL_ 845 ASR_DECONNECTE 0 " Connected by driver" 1 " Disconnected by the driver" ;
+VAL_ 845 REQ_LAMPE_REGUL_ASR_ESP 0 " no request" 1 " switch on request" ;
+VAL_ 849 ROW3_RR_SEAT_BELT_INDICATION 0 " Fixed lamp" 1 " Blinking lamp" ;
+VAL_ 849 ROW3_RR_OCC_SEAT_BELT 0 " Normal" 1 " Omission" ;
+VAL_ 849 ROW3_RL_SEAT_BELT_INDICATION 0 " Fixed lamp" 1 " Blinking lamp" ;
+VAL_ 849 ROW3_RL_OCC_SEAT_BELT 0 " Normal" 1 " Omission" ;
+VAL_ 849 ROW2_RR_SEAT_BELT_INDICATION 0 " Fixed lamp" 1 " Blinking lamp" ;
+VAL_ 849 ROW2_RR_OCC_SEAT_BELT 0 " Normal" 1 " Omission" ;
+VAL_ 849 ROW2_RL_SEAT_BELT_INDICATION 0 " Fixed lamp" 1 " Blinking lamp" ;
+VAL_ 849 ROW2_RL_OCC_SEAT_BELT 0 " Normal" 1 " Omission" ;
+VAL_ 849 ROW2_RC_SEAT_BELT_INDICATION 0 " Fixed lamp" 1 " Blinking lamp" ;
+VAL_ 849 ROW2_RC_OCC_SEAT_BELT 0 " Normal" 1 " Omission" ;
+VAL_ 849 PAS_AIRBAG_DEACT 0 " Reserved" 1 " Switch not activated" 2 " Switch activated" 3 " Switch faulty" ;
+VAL_ 849 DRVR_SEAT_BELT 0 " Not buckled " 1 " Buckled " 2 " Switch faulty " 3 " Reserve" ;
+VAL_ 849 DRVR_CODRVR_SEAT_BELT_WARN 0 " No indication " 1 " Visual indication " 2 " Visual and chime indication " 3 " Reserve" ;
+VAL_ 849 DRV_SEAT_BELT_TYPE_INDICATION 0 " Fixed lamp" 1 " Blinking lamp" ;
+VAL_ 849 CO_DRVR_OCC_SEAT_BELT 0 " Not buckled " 1 " Buckled " 2 " Switch faulty " 3 " Reserve" ;
+VAL_ 849 CO_DRV_SEAT_BELT_INDICATION 0 " Fixed lamp" 1 " Blinking lamp" ;
+VAL_ 849 AIRBAG_WARNING 0 " Reserve" 1 " Reserve" 2 " Lamp OFF" 3 " Reserve" 4 " Reserve" 5 " Lamp ON" 6 " Reserve" 7 " Reserve" ;
+VAL_ 850 INFO_BATT_MODE_ECO 1 "DEMANDE/Request" 0 "PAS_DE_DEMANDE/No request" ;
+VAL_ 850 SHIFT_TO_P_OR_N_ALERT 0 " No alert/ Default" 1 " Shift to Park or Neutral Alert" ;
+VAL_ 850 SHIFT_TO_P_ALERT 0 " No alert/ Default" 1 " Shift to Park alert" ;
+VAL_ 850 SERVICE_TT 0 " No request (TT off)" 1 " Request for TT On" 2 " Blink" 3 "Reserve" ;
+VAL_ 850 SERVICE_REMAINDER 0 " No request (TT off)" 1 " Request for TT On" ;
+VAL_ 850 RPAS_REVSRSING_SAFETY_STATUS 0 " No request for RPAS (TT off)" 1 " Request for RPAS (TT On)" ;
+VAL_ 850 PRESS_CLUTCH_INDICATION 0 " On / Default" 1 " Lamp Blinking" 2 " Lamp Off" 3 " Reserved" ;
+VAL_ 850 PRESS_BRAKE_INDICATION 0 " Lamp On / Default" 1 " Lamp Blinking" 2 " Lamp Off" 3 " Reserved" ;
+VAL_ 850 PEPS_KEY_STATUS 0 " Key not found inside vehicle" 1 " Key inside vehicle" ;
+VAL_ 850 NAV_UP_SWITCH 0 "Nav up switch not pressed" 1 " Nav up switch short pressed" 2 "Reserved" 3 "Switch faulty" ;
+VAL_ 850 NAV_DOWN_SWITCH 0 "Nav down switch not pressed" 1 " Nav down switch short pressed" 2 "Reserved" 3 "Switch faulty" ;
+VAL_ 850 MENU_OK_SWITCH 0 "Menu switch not pressed" 1 " Menu switch short pressed" 2 "Menu switch long pressed" 3 "Switch faulty" ;
+VAL_ 850 LV_BATT_CHRG_WARN 0 "LV Battery Charging" 1 "LV Battery Not Charging" ;
+VAL_ 850 LDW_CHIME_ACTIVATION_REQUEST 0 " Chime Active " 1 " Chime Non-Active" ;
+VAL_ 850 INFO_CMDM_MODE_VHL 0 "NORMAL" 1 "SPORT" 2 "CONFORT" 3 "ECO" 4 "SABLE" 5 "BOUE" 6 "NEIGE" 7 "ZEV" 8 "EAWD" 9 "HYBRID" 10 "ZEV_ECO" 11 "HYBRID_ECO" 12 "ECO_PLUS" 13 "REINFORCED LOAD" 14 "RESERVE" 15 "RESERVE" ;
+VAL_ 850 FPAS_REVSRSING_SAFETY_STATUS 0 " No request for FPAS (TT off)" 1 " Request for FPAS (TT On)" ;
+VAL_ 850 DRV_INFO_TURN_RIGHT_LEFT 0 " TT Off" 1 " Left TT on" 2 " Right TT on" 3 " HAZARD – hazard SW/high deceleration/crash " 4 " Left TT fault" 5 " Right TT fault" 6 " Left Turn indicator blink 3 times(Left Lane Change)" 7 " Right Turn indicator blink 3 times(Right Lane Change)" 8 " Vehicle Locked ( (Flash Turn indicator telltales Once)" 9 " Vehicle unlocked (Flash Turn indicator telltales twice)" 10 "LH/RH Or Both TI faulty when Hazard is ON" 11 "Vehicle Locked double locking (Flash turn indicator telltales thrice)" 12 "Reserved" 13 "Reserved" 14 "Reserved" 15 " Reserved" ;
+VAL_ 850 DRV_INFO_REAR_FOG 0 " Lamp off" 1 " Lamp on" ;
+VAL_ 850 DRV_INFO_POSITION_LAMP 0 " Lamp off" 1 " Lamp on" 2 " Lamp Output Failure" 3 " Reserved" ;
+VAL_ 850 DRV_INFO_LOW_BEAM 0 " Off" 1 " On" ;
+VAL_ 850 DRV_INFO_HIGH_BEAM 0 " off" 1 " on" ;
+VAL_ 850 DRV_INFO_FRONT_FOG 0 " Lamp off" 1 " Lamp on" ;
+VAL_ 850 DRV_INFO_CHMS_LMP 0 " Off" 1 " On " 2 " Lamp failure" 3 " Reserve" ;
+VAL_ 850 DRV_INFO_BRK_LMP_RIGHT 0 " Off" 1 " On" 2 " Lamp failure" 3 " Reserved" ;
+VAL_ 850 DRV_INFO_BRK_LMP_LEFT 0 " Off" 1 " On" 2 " Lamp failure" 3 " Reserved" ;
+VAL_ 850 DRV_INFO_BONNET 0 " Close" 1 " Open" ;
+VAL_ 850 DRV_INFO_AUTO_HIGH_BEAM 0 " Off" 1 " On" ;
+VAL_ 850 DOOR_AJAR_STATUS 0 " No request for door ajar " 1 " Request for door ajar" ;
+VAL_ 850 CSM_RIGHT_TRIP_SWITCH 0 " Switch not pressed" 1 "Switch Short Press" 2 " Switch Long press" 3 " Switch faulty" ;
+VAL_ 850 BSD_CHIME_REQ 0 " No request" 1 " Request for chime" ;
+VAL_ 850 AUTO_WIPER_STATUS 0 " No request (TT off)" 1 " Request for TT On" ;
+VAL_ 850 AUTO_HIGH_BEAM_FAILURE 0 " No failure" 1 " Failure" ;
+VAL_ 850 FORGOTTEN_KEY_ALERT 0 " No request (key not forgotten in vehicle)" 1 " Request (key forgotten in vehicle)" ;
+VAL_ 853 EPS_FAULT 0 " Reserve" 1 " Level 2 warning" 2 " Level 1 warning" 3 " Reserve" 4 " No warning" 5 "Reserve" 6 "Reserve" 7 "No warning+No assist" ;
+VAL_ 865 PRES_PRIVACY_MODE 0 " PAS DE DEMANDE II NO REQUEST" 1 " DEMANDE II REQUEST" ;
+VAL_ 868 IVI_Language_SELECTION 0 " English (UK)" 1 " Albanian" 2 " Croatian" 3 " Czech" 4 " Danish" 5 " Dutch (Netherlands)" 6 " Estonian" 7 " Finnish" 8 " French (France)" 9 " German (Germany)" 10 " Greek" 11 " Hungarian" 12 " Italian (Italy)" 13 " Norwegian" 14 " Polish" 15 " Portuguese (Portugal)" 16 " Romanian" 17 " Serbian" 18 " Slovak" 19 " Slovene" 20 " Spanish (Spain)" 21 " Spanish (Mexico)" 22 " Swedish" 23 " Arabic" 24 " Hebrew" 25 " Turkish" 26 " Russian" 27 " Ukrainian" 28 " Chinese (traditional)" 29 " Chinese (written simplified)" 30 " Japanese" 31 " Korean" 32 " Indonesian (Bahasa)" 33 " Malay (Bahasa Melayu)" 34 " Thai" 35 " Vietnamese" 36 " Brazilian Portugese" 37 " Bulgarian" 38 " Reserved" 39 " Reserved" 40 " Reserved" 41 " Reserved" 42 " Reserved" 43 " Reserved" 44 " Reserved" 45 " Reserved" 46 " Reserved" 47 " Reserved" 48 " Reserved" 49 " Reserved" 50 " Reserved" 51 " Reserved" 52 " Reserved" 53 " Reserved" 54 " Reserved" 55 " Reserved" 56 " Reserved" 57 " Reserved" 58 " Reserved" 59 " Reserved" 60 " Reserved" 61 " Reserved" 62 " Reserved" 63 " Reserved" 64 " Reserved" 65 " Reserved" 66 " Reserved" 67 " Reserved" 68 " Reserved" 69 " Reserved" 70 " Reserved" 71 " Reserved" 72 " Reserved" 73 " Reserved" 74 " Reserved" 75 " Reserved" 76 " Reserved" 77 " Reserved" 78 " Reserved" 79 " Reserved" 80 " Reserved" 81 " Reserved" 82 " Reserved" 83 " Reserved" 84 " Reserved" 85 " Reserved" 86 " Reserved" 87 " Reserved" 88 " Reserved" 89 " Reserved" 90 " Reserved" 91 " Reserved" 92 " Reserved" 93 " Reserved" 94 " Reserved" 95 " Reserved" 96 " Reserved" 97 " Reserved" 98 " Reserved" 99 " Reserved" 100 " Reserved" 101 " Reserved" 102 " Reserved" 103 " Reserved" 104 " Reserved" 105 " Reserved" 106 " Reserved" 107 " Reserved" 108 " Reserved" 109 " Reserved" 110 " Reserved" 111 " Reserved" 112 " Reserved" 113 " Reserved" 114 " Reserved" 115 " Reserved" 116 " Reserved" 117 " Reserved" 118 " Reserved" 119 " Reserved" 120 " Reserved" 121 " Reserved" 122 " Reserved" 123 " Reserved" 124 " Reserved" 125 " Reserved" 126 " Reserved" 127 " Reserved" ;
+VAL_ 868 FLSH_CALIB_ERROR 0 " No request" 1 " Request to light warning lamp (flashing )" ;
+VAL_ 880 VRU_WARN_STATUS 0 " Non Active/Source unavailable" 1 " Active" ;
+VAL_ 880 VRU_AEB_BRAKE_STATUS 0 " Non Active/Source unavailable" 1 " Active" ;
+VAL_ 880 STEERWHL_HOLD_BY_DRV 0 " Holding steering " 1 " Not Holding steering" ;
+VAL_ 880 SLI_WARNING_VISUAL 0 " No warning/ Source Unavailable" 1 " Warning 1(Speed TT Blink1)" 2 " Reserved" 3 " Reserved" ;
+VAL_ 880 SLI_WARNING_ACOUSTIC 0 " No warning/ Source Unavailable" 1 " Chime1(Speed Limit Change)" 2 " Chime2(Speeding warning)" 3 " Reserved" ;
+VAL_ 880 SLI_STATUS 0 " Disabled" 1 " Enabled" 2 " Faulty" 3 " Source Unavailable" ;
+VAL_ 880 SLI_SPEED_LIMIT_UNIT 0 "Unknown (default)" 1 "Kmh" 2 "Mph" 3 "Source Unavailable" ;
+VAL_ 880 SLI_MAIN_SIGN1 0 " No Display (Unknown)" 1 " Cancelled" 2 " 5" 3 " 10" 4 " 15" 5 " 20" 6 " 25" 7 " 30" 8 " 35" 9 " 40" 10 " 45" 11 " 50" 12 " 55" 13 " 60" 14 " 65" 15 " 70" 16 " 75" 17 " 80" 18 " 85" 19 " 90" 20 " 95" 21 " 100" 22 " 105" 23 " 110" 24 " 115" 25 " 120" 26 " 125" 27 " 130" 28 " 135" 29 " 140" 30 " 145" 31 " 150" 32 "Reserved" 33 "Reserved" 34 "Reserved" 35 "Reserved" 36 "Reserved" 37 "Reserved" 38 "Reserved" 39 "Reserved" 40 "Reserved" 41 "Reserved" 42 "Reserved" 43 "Reserved" 44 "Reserved" 45 "Reserved" 46 "Reserved" 47 "Reserved" 48 "Reserved" 49 "Reserved" 50 "Reserved" 51 "Reserved" 52 "Reserved" 53 "Reserved" 54 "Reserved" 55 "Reserved" 56 "Reserved" 57 "Reserved" 58 "Reserved" 59 "Reserved" 60 "Reserved" 61 "Reserved" 62 "Reserved" 63 "Reserved" 64 "Reserved" 65 "Reserved" 66 "Reserved" 67 "Reserved" 68 "Reserved" 69 "Reserved" 70 "Reserved" 71 "Reserved" 72 "Reserved" 73 "Reserved" 74 "Reserved" 75 "Reserved" 76 "Reserved" 77 "Reserved" 78 "Reserved" 79 "Reserved" 80 "Reserved" 81 "Reserved" 82 "Reserved" 83 "Reserved" 84 "Reserved" 85 "Reserved" 86 "Reserved" 87 "Reserved" 88 "Reserved" 89 "Reserved" 90 "Reserved" 91 "Reserved" 92 "Reserved" 93 "Reserved" 94 "Reserved" 95 "Reserved" 96 "Reserved" 97 "Reserved" 98 "Reserved" 99 "Reserved" 100 "Reserved" 101 "Reserved" 102 "Reserved" 103 "Reserved" 104 "Reserved" 105 "Reserved" 106 "Reserved" 107 "Reserved" 108 "Reserved" 109 "Reserved" 110 "Reserved" 111 "Reserved" 112 "Reserved" 113 "Reserved" 114 "Reserved" 115 "Reserved" 116 "Reserved" 117 "Reserved" 118 "Reserved" 119 "Reserved" 120 "Reserved" 121 "Reserved" 122 "Reserved" 123 "Reserved" 124 "Reserved" 125 "Reserved" 126 "Reserved" 127 "Reserved" 128 "Reserved" 129 "Reserved" 130 "Reserved" 131 "Reserved" 132 "Reserved" 133 "Reserved" 134 "Reserved" 135 "Reserved" 136 "Reserved" 137 "Reserved" 138 "Reserved" 139 "Reserved" 140 "Reserved" 141 "Reserved" 142 "Reserved" 143 "Reserved" 144 "Reserved" 145 "Reserved" 146 "Reserved" 147 "Reserved" 148 "Reserved" 149 "Reserved" 150 "Reserved" 151 "Reserved" 152 "Reserved" 153 "Reserved" 154 "Reserved" 155 "Reserved" 156 "Reserved" 157 "Reserved" 158 "Reserved" 159 "Reserved" 160 "Reserved" 161 "Reserved" 162 "Reserved" 163 "Reserved" 164 "Reserved" 165 "Reserved" 166 "Reserved" 167 "Reserved" 168 "Reserved" 169 "Reserved" 170 "Reserved" 171 "Reserved" 172 "Reserved" 173 "Reserved" 174 "Reserved" 175 "Reserved" 176 "Reserved" 177 "Reserved" 178 "Reserved" 179 "Reserved" 180 "Reserved" 181 "Reserved" 182 "Reserved" 183 "Reserved" 184 "Reserved" 185 "Reserved" 186 "Reserved" 187 "Reserved" 188 "Reserved" 189 "Reserved" 190 "Reserved" 191 "Reserved" 192 "Reserved" 193 "Reserved" 194 "Reserved" 195 "Reserved" 196 "Reserved" 197 "Reserved" 198 "Reserved" 199 "Reserved" 200 "Reserved" 201 "Reserved" 202 "Reserved" 203 "Reserved" 204 "Reserved" 205 "Reserved" 206 "Reserved" 207 "Reserved" 208 "Reserved" 209 "Reserved" 210 "Reserved" 211 "Reserved" 212 "Reserved" 213 "Reserved" 214 "Reserved" 215 "Reserved" 216 "Reserved" 217 "Reserved" 218 "Reserved" 219 "Reserved" 220 "Reserved" 221 "Reserved" 222 "Reserved" 223 "Reserved" 224 "Reserved" 225 "Reserved" 226 "Reserved" 227 "Reserved" 228 "Reserved" 229 "Reserved" 230 "Reserved" 231 "Reserved" 232 "Reserved" 233 "Reserved" 234 "Reserved" 235 "Reserved" 236 "Reserved" 237 "Reserved" 238 "Reserved" 239 "Reserved" 240 "Reserved" 241 "Reserved" 242 "Reserved" 243 "Reserved" 244 "Reserved" 245 "Reserved" 246 "Reserved" 247 "Reserved" 248 "Reserved" 249 "Reserved" 250 "Reserved" 251 "Reserved" 252 "Reserved" 253 "Reserved" 254 "Reserved" 255 "Source Unavailable" ;
+VAL_ 880 MFCM_OP_STATE 0 " Camera Operational" 1 "Camera Initialization" 2 " Camera Limited(reduced mode)" 3 "Camera Blocked" 4 " Camera Error" 5 " Camera Calibaration" 6 " Camera Decalibaration" 7 " Source Unavailable" 8 " Reserved" 9 " Reserved" 10 " Reserved" 11 " Reserved" 12 " Reserved" 13 " Reserved" 14 " Reserved" 15 " Reserved" ;
+VAL_ 880 LDW_WARNING_VISUAL_TT 0 " LDW Tell tale off/Source Unavailable" 1 " LDW Tell tale blinking" ;
+VAL_ 880 LDW_STATE 0 " OFF" 1 " ON" 2 " ACTIVE" 3 " READY" 4 " STANDBY" 5 " TEMP_ERROR" 6 " RESERVED" 7 " Source Unavailable" ;
+VAL_ 880 LDW_LDP_SIDE_INFO 0 " Left side/Source unavailable" 1 " Right side" ;
+VAL_ 880 LDP_WARNING_VISUAL_TT 0 " LDP Tell tale off/Source unavailable" 1 " LDP Tell tale blinking" ;
+VAL_ 880 LDP_WARNING_VISUAL_TEXT 0 " Warning Text 1 (Make sure you stay in the lane)" 1 " Warning Text 2 (Press and hold to deactivate)" 2 " Warning text 3" 3 " No warning text/Source Unavailable" ;
+VAL_ 880 GBX_GEAR_REQ_2 0 " reserved" 1 " Gear 1" 2 " Gear 2" 3 " Gear 3" 4 " Gear 4" 5 " Gear 5" 6 " Gear 6" 7 " Gear 7" 8 " Gear 8" 9 " R" 10 " N" 11 "reserved" 12 "reserved" 13 "reserved" 14 "reserved" 15 "reserved" ;
+VAL_ 880 FCW_AEB_FAULT_STATUS 0 " No fault" 1 " FCW in fault/unavailable" 2 " AEB in fault / unavailable" 3 " FCW & AEB in fault / Source unavailable" ;
+VAL_ 880 FAULT_INDICATION_STATUS 0 " No fault" 1 " LDW Fault " 2 " LDP Fault " 3 " LDW & LDP Fault /Source Unavailable" ;
+VAL_ 880 FA_ETAT_FA 0 " INIT" 1 " PASSIVE" 2 " ACTIVE" 3 " ACTIVE_SUPPRESSED" 4 " Reserved" 5 " Reserved" 6 " Reserved" 7 " Source Unavailable" ;
+VAL_ 880 DAA3_STATUS 0 "Function Unavailable" 1 " Active – no warning" 2 " Active - warning1" 3 " Active - warning2" 4 " Error" 5 " Source unavailable" 6 " Reserved" 7 " Reserved" ;
+VAL_ 880 CIU_WARN_STATUS 0 " Not Active/Source unavailable" 1 " Active" ;
+VAL_ 880 CIU_AEB_BRAKE_STATUS 0 " Non Active/Source unavailable" 1 " Active" ;
+VAL_ 880 BRK_SYS_ROLLER_BENCH_MODE 0 " Road mode" 1 " One axe Roller Bench Mode" 2 " Two axe Roller Bench Mode" 3 " Unavailable" ;
+VAL_ 880 AEBS_SW_LED_STATUS 0 " AEB and FCW are Disabled/ Source unavailable" 1 " AEB and FCW are Enabled" ;
+VAL_ 880 ACOUSTIC_WARNING 0 " No warning/Source Unavailable" 1 " Acoustic warning 1" 2 " Acoustic warning 2" 3 " Acoustic warning 3" ;
+VAL_ 909 VVH_INDISP 0 " Invalid" 1 " Speed informations available" 2 " Speed informations unavailable" 3 " Invalid" ;
+VAL_ 941 ETAT_MODE_SRRGE_AUTO 0 " PB in automatic locking mode" 1 " PB manuel locking mode" 2 " PB in automatic locking mode (enforced)" 3 " reserved" ;
+VAL_ 941 ETAT_FNCT_FREIN_STATION_IHM 0 " Initialization" 1 " Park brake released" 2 " Park brake locked" 3 " Park brake static locking in progress" 4 " Park brake static releasing in progress" 5 " Park brake static Pré-releasing in progress" 6 " Park brake static re-locking in progress" 7 " Dynamic braking in progress" 8 " Park brake locked at maximum stress value (long time)" 9 " Reserved" 10 " Reserved" 11 " Reserved" 12 " Reserved" 13 " Reserved" 14 " Reserved" 15 " Invalid" ;
+VAL_ 941 ETAT_FNCT_FREIN_STATION 0 " Park brake released" 1 " Park brake locked" 2 " Park brake static locking in progress" 3 " Park brake static releasing in progress" 4 " Dynamic braking in progress" 5 " Park brake locked at maximum strees value (EPB push pressure)" 6 " Reserved" 7 " Undefined" ;
+VAL_ 941 ETAT_BOUTON_FSE 0 " Switch released" 1 " Switch pushed" 2 " Switch faulty and pushed" 3 " Switch faullty and released" 4 " Switch pulled" 5 " Switch falulty and pulled" 6 " Reserved" 7 " Reserved" ;
+VAL_ 941 DEFAUT_FNCT_EASY_MOVE 0 " No default" 1 " Fault" ;
+VAL_ 941 DEFAUT_EPB 0 " No fault" 1 " EPB malfunction" ;
+VAL_ 941 DDE_SNGL_APPUI_PDLE_FREIN 0 " No signalisation requested" 1 " Signalisation requested" ;
+VAL_ 941 DDE_SNGL_APP_BOUTON_FSE 0 " No signalization requested" 1 "Signalization requested" ;
+VAL_ 941 ALRT_VOY_ROUGE_FSE 0 " No alert" 1 " Alert" ;
+VAL_ 973 FREINAGE_EN_COURS 0 " No braking" 1 " Braking in progress by driver" 2 " Braking in progress dynamic" 3 " Braking in progress (Controled action)" ;
+VAL_ 999 SIGN_MAINT 0 " Normal (+) II Normal (+)" 1 " Maintenance depassee (-) II Maintenance overshot (-)" ;
+VAL_ 999 SIGN_ECHEANCE 0 " Normal (+) II Normal (+)" 1 " Maintenance depassee (-) II Maintenance overshot (-)" ;
+VAL_ 999 PICTO_CLE 0 " ETEINT/FIXE II OFF/FIXED" 1 " FIXE/CLIGNO II FIXED/BLINK" ;
+VAL_ 1024 emergency_shut_off_CAN_signal 1 "Requested" 0 "Not requested" ;
+VAL_ 1024 PERTE_COM 0 " Pas de defaut II No fault" 1 " Defaut present II Fault present" ;
+VAL_ 1024 ETAT_IND_DSG 0 " Reserved" 1 " DSG Failure state" 2 " Deflated wheel(s) state" 3 " Reserved" 4 " Reinitialization acknowledge" 5 " Reserved" 6 " Reserved" 7 " DSG state OK" ;
+VAL_ 1024 ETAT_GMP_DYN 0 " Normal" 1 " Sport" 2 " Eco" 3 " Snow" 4 " Invalide" 5 " Reserved" 6 " Reserved" 7 " Reserved" ;
+VAL_ 1024 DMD_MENU_PRIVACY_MODE_REM 0 " FULL_PRIVATE II FULL_PRIVATE" 1 " GEOLOC_PRIVATE II GEOLOC_PRIVATE" 2 " NO_PRIVATE II NO_PRIVATE" 3 " VALUE NOT USED II VALUE NOT USED" ;
+VAL_ 1024 CS_PARAM_VHL_MOBILITY 0 "CLIENT" 1 " FLEET_M" 2 " FLEET_E" 3 " Not used" ;
+VAL_ 1024 BRK_ASSIST_GMP_LAMP_REQ 0 " No request" 1 " Lamp on requested" ;
+VAL_ 1024 DEFAILLANCE_CPO_COND 0 "NO_FAILURE" 1 "POTENTIAL" 2 " CONFIRMED" 3 "CONFIRMED_EE (Not used)" ;
+VAL_ 1025 WARNING_ROTATE_STEERING_WHEEL 0 " steering wheel not blocked" 1 " steering wheel blocked" ;
+VAL_ 1025 FUNCTIONAL_FAILURE_ESCL 0 " functional failure not detected" 1 " functional failure detected" ;
+VAL_ 1025 CRITICAL_FAILURE_ESCL 0 " Critical failure not detected" 1 " critical failure detected" ;
+VAL_ 1040 UNITE_DISTANCE 0 " Km || Km" 1 " Miles || Miles" ;
+VAL_ 1040 AMBIENT_LIGHT_REQ 0 " Disable" 1 "Enable" ;
+VAL_ 1040 MINC 0 "Eteint II Off" 1 "Allume II On" ;
+VAL_ 1040 P_TEM_LED_BAS_NIV_BATT 0 " NO REQUEST" 1 " REQUEST" ;
+VAL_ 1040 REQ_DECON_ASR 0 " No ASR disconnection requested" 1 " ASR disconnection requested" ;
+VAL_ 1042 REAR_RIGHT_DOOR_INFO 0 " ARD closed" 1 " ARD Open" ;
+VAL_ 1042 REAR_LEFT_DOOR_INFO 0 " ARG closed" 1 " ARG Open" ;
+VAL_ 1042 MARCHE_AR_TCUM 0 " Forward range or neutral" 1 " Reverse" ;
+VAL_ 1042 DRV_INFO_BOOT 0 " Boot closed" 1 " Boot Open" ;
+VAL_ 1042 DRIVER_DOOR_INFO 0 " Driver closed" 1 " Driver Open" ;
+VAL_ 1042 CONTACT_FREIN1_HS 0 " Main brake switch OK" 1 " Main brake switch not OK" ;
+VAL_ 1042 CONTACT_FREIN1 0 " Brake pedal released" 1 " Brake pedal pressed" ;
+VAL_ 1042 CONTACT_FREIN_PRK 0 " Parking Brake released" 1 " Parking Brake pulled" ;
+VAL_ 1042 CO_DRIVER_DOOR_INFO 0 " Passenger closed" 1 " Passenger Open" ;
+VAL_ 1059 DCDC_LV_OUTPUT 0 " LV output inactive" 1 " LV output active" ;
+VAL_ 1074 VOLONTE_DEM_GENE 0 " Value not used" 1 " Will to start" 2 " Not will to start" 3 " Value not used" ;
+VAL_ 1074 STATUT_DMD_DEM 0 " Nominal request" 1 " Secondary request" ;
+VAL_ 1074 SEV_DEM 0 " Reserved" 1 " No wish of start" 2 " Wish of start" 3 " Reserved" ;
+VAL_ 1074 REVEIL_PRINCIPAL 0 " Invalid RCD" 1 " No main wake up request" 2 " Main wake up request" 3 " Not valid" ;
+VAL_ 1074 REVEIL_PREPA_DEM_MOT 0 " No wake up request" 1 " Wake up request" ;
+VAL_ 1074 REVEIL_PRECHAUF_FLEX 0 " No wake up request" 1 " Wake up request" ;
+VAL_ 1074 REVEIL_POST_VENTIL_MOT 0 " No wake up request" 1 " Wake up request" ;
+VAL_ 1074 REVEIL_MES_HUILE_MOT 0 " No wake up request" 1 " Wake up request" ;
+VAL_ 1074 REVEIL_ANTICIPATION_ADC 0 " No wake up request" 1 " Wake up request" ;
+VAL_ 1074 POS_SHUNT_JDD 0 " Park" 1 " Client" 2 " Absent" 3 " Undetermined" ;
+VAL_ 1074 FUEL_FLAP_OPENING_WAKEUP 0 " No wakeup" 1 " Wakeup" ;
+VAL_ 1074 ETAT_RESEAU_ELEC 0 " TI_NOMINAL" 1 " TI_DEGRADE" 2 " TI_DISPO_DEM" 3 " DEMARRAGE" 4 " REDEMARRAGE" 5 " TA_NOMINAL" 6 " TA_DEGRADE" 7 " TA_SECU" 8 " Reserved" 9 " Reserved" 10 " Reserved" 11 " Reserved" 12 " Reserved" 13 " Reserved" 14 " Reserved" 15 " Reserved" ;
+VAL_ 1074 ETAT_PRINCIP_SEV 0 " Stop" 1 " Contact" 2 " Start" 3 " Reserved" ;
+VAL_ 1074 DDE_COUP_MT 0 " Forbidden" 1 " No request stop engine" 2 " Request stop engine" 3 " Forbidden" ;
+VAL_ 1074 CDE_APC_JDD 0 " +APC unchanged" 1 " +APC unchanged" 2 " +APC OFF" 3 " +APC ON" ;
+VAL_ 1074 CDE_ACC_JDD 0 " +ACC OFF" 1 " +ACC ON" ;
+VAL_ 1090 FRONT_FLAP_STATE 3 "Reserved" 2 "Failure" 1 "Open" 0 "Closed" ;
+VAL_ 1090 TYPE_DIR 0 " invalid" 1 "RHD" 2 "LHD" 3 "Default" ;
+VAL_ 1090 ODO_BCM_FBK_RESET 0 " No reset" 1 " Reset done" ;
+VAL_ 1090 KEY_POS 0 " Stop" 1 " Contact" 2 " Start" 3 " Acc" ;
+VAL_ 1090 DOOR_AUTOLOCK_STATUS 0 " Autolock Deactivated " 1 " Autolock Activated" ;
+VAL_ 1090 BCM_MASTER_WARNING_LIGHT 0 "Reserved" 1 " No Warning" 2 "Master warning - fixed illimination" 3 "Reserved" 4 "Master warning - blink" 5 "Reserved" 6 " Reserved" 7 "Master warning Telltale + Continuous Chime" ;
+VAL_ 1128 ETAT_CDT_VHL 0 " Open power train status" 1 " Closed power train status" 2 " Invalid power train status" 3 " Reserved" ;
+VAL_ 1128 ETAT_AUTORISATION_DEM 0 " Waiting" 1 " Authorization" 2 " Forbidding" 3 " Reserved" ;
+VAL_ 1128 DEFAUT_ECM 0 " No default" 1 " G3 default" 2 " G4 default" 3 " Unavailable" ;
+VAL_ 1160 REQ_LAMPE_MIL 0 " No lightning requested" 1 " Lightning requested" ;
+VAL_ 1160 DEFAUT_RVV_LVV 0 " CC not faultly" 1 " CC faultly" ;
+VAL_ 1160 ALRT_TEMP_EAU 0 " No engine coolant temperature warning" 1 " Engine coolant temperature warning" ;
+VAL_ 1161 PROG_BV_SELECT 0 " Normal driving law" 1 " Perfo/sport driving law in AGB" 2 " Pulse/manual driving law" 3 " Winter law in AGB" ;
+VAL_ 1161 POS_LEVIER_BV_AFFICH 0 " P in AGB" 1 " R" 2 " N" 3 " D in AGB" 4 "4" 5 "3" 6 "2" 7 "1" 8 " P-R or N-R intermediate in AGB" 9 " N/D intermediate in AGB" 10 " Intermediate in AGB" 11 "8" 12 "6" 13 "7" 14 "5" 15 " CMF disabled or unavailable (AGB)" ;
+VAL_ 1186 OBC_PLUG_STATE 0 "Branche II Plugged" 1 "Debranche II Unplugged" 2 "Indisponible II Unavailable" 3 "Reserve II Reserved" ;
+VAL_ 1226 FATC_SERVICE_LMP_REQ 0 " Lamp OFF (No Error)" 1 " LAMP ON (Error Detected)" ;
+VAL_ 1257 GBX_PARK_STATE 0 " Park engaged" 1 " Park released" 2 " Reserved" 3 " Invalide" ;
+VAL_ 1272 THERM_ENG_POWER_STATE 0 " OFF" 1 " ON Traction" 2 " ON Charge" 3 " Invalide" ;
+VAL_ 1272 PEM_POWER_STATE 0 " OFF" 1 " ON Traction Accel" 2 " ON Traction Decel" 3 " ON Charge" 4 " INVALIDE" 5 " Reserved" 6 " Reserved" 7 " Reserved" ;
+VAL_ 1293 REQ_LAMPE_DEF_REF 0 " no request" 1 " switch on request" ;
+VAL_ 1293 REQ_LAMPE_DEF_ASST_FREIN 0 " No Request" 1 " Lamp on Requested" ;
+VAL_ 1293 REQ_LAMPE_DEF_ABR 0 " Off" 1 " On" ;
+VAL_ 1293 DEFAUT_GEE_UCFREIN 0 " No default" 1 " Default" ;
+VAL_ 1293 ALRT_LIQU_FREIN 0 " No alert" 1 " Alert" ;
+VAL_ 1294 TYPE_REGUL_LONGI 0 " Any longitudinal regulation" 1 " RVV : vehicle speed regulation" 2 " LVV : vehicle speed limitation" 3 " ACC : automatic cruise control" ;
+VAL_ 1294 DDE_ACTIVATION_RVV_ACC 0 " No RVV or ACC request" 1 " RVV or ACC request" ;
+VAL_ 1294 DDE_ACTIVATION_LVV 0 " No LVV request" 1 " LVV request" ;
+VAL_ 1298 VEHICLE_LOCK_STATE 0 " Not fully locked" 1 " Fully locked" ;
+VAL_ 1298 STDE_DRV_DYN_MODE_REQ 0 " NORMAL" 1 "SPORT || Low" 2 "ECO" 3 "SNOW" 4 "ECOP" 5 "Initialization" 6 " Reserved" 7 " Reserved" ;
+VAL_ 1304 PWT_ROLLER_BENCH_MODE 0 " Unavailable" 1 " Road Mode" 2 " One Axle Roller Bench Mode" 3 " Two Axle Roller Bench Mode" ;
+VAL_ 1390 ROLLER_BENCH_MODE_REQ 0 " Road mode" 1 " 4x2 Roller Bench Mode " 2 " 4x4 Roller Bench Mode " 3 " Réservé" ;
+VAL_ 1390 CONSIGNE_GMP_DYN 0 " Normal" 1 " Sport" 2 " Eco" 3 " Neige" ;
+VAL_ 1393 DIAG_AVERT_SON_VEH_SIL 0 " No default" 1 " Default" ;
+VAL_ 1394 BAT_DEFAUT_T_BIN 0 " not fault" 1 " fault" ;
+VAL_ 1416 RAP_CIBLE_TRANSMIS 7 "RESERVED" 6 "2" 5 "3" 4 "4" 3 "5" 2 "6" 1 "7" 0 "No CHANGE" ;
+VAL_ 1416 SENS_CHGMT_RAP 0 " No change" 1 " Gear change up" 2 " Gear change down" 3 " Gear change OK" ;
+VAL_ 1416 IHM_DMD_DEBRAYAGE 0 " No request" 1 " Request" ;
+VAL_ 1416 IHM_CLIGNO_ECO 0 " no request flashing" 1 " request flashing" ;
+VAL_ 1416 ETAT_FONCTION_STT 0 " STT disactived by TEMP_AIR_EXT" 1 " STT active" 2 " STT disactived" 3 " STT in fault" ;
+VAL_ 1416 DMD_NEUTRE_GSI 0 " No request" 1 " Neutral position requested" ;
+VAL_ 1416 DEFAUT_ECM_SFT 0 " No Safety ECM fault" 1 " Safety ECM fault" ;
+VAL_ 1416 ALRT_PRESS_HUILE 0 " No engine oil pressure warning" 1 " Engine oil pressure warning" ;
+VAL_ 1426 DMD_CHANGEMENT_ETAT_STT 0 " Reserved" 1 " No request" 2 " Request" 3 " In fault" ;
+VAL_ 1429 HVBAT_TEMP_WARNING 0 " Reserved" 1 " No temperature warning" 2 " Temperature warning" 3 " Reserved" ;
+VAL_ 1442 THERMAL_RUNAWAY_ALERT 0 " No alert" 1 " Alert of battery thermal runaway" ;
+VAL_ 1458 TEMP_AIR_EXT 251 " Not coded" 252 " Unavailable (IBCM initial value axaiting valid measure)" 253 " Not managed sonde " 254 " absent sonde when managed sonde" 255 " Invalid" ;
+VAL_ 1458 RAZ_MAINT_OK 0 " no reset oil change" 1 " reset oil change detected" ;
+VAL_ 1458 DIAG_TEMP_AIR_EXT 0 " No fault of the external temperature sensor" 1 " Reserved" 2 " External temperature sensor to short circuit" 3 " External temperature sensor to open circuit" ;
+VAL_ 1474 SIGN_ECHEANCE_EVO 0 " POSITIF" 1 "NEGATIF" ;
+VAL_ 1474 MAINT_CRITERIA 0 "WITH_ OIL_CHANGE" 1 " WITHOUT_OIL_CHANGE" ;
+VAL_ 1506 STDE_DRV_DYN_MODE_FDBK 0 " Request accepted" 1 " Request denied" ;
+VAL_ 1511 UNITE_VOLUME 0 "Litre II litre" 1 "Gallon II gallon" ;
+VAL_ 1511 UNITE_TEMPERATURE 0 "Degre Celsius II Degrees Celsius" 1 "Degre Fahrenheit II Degrees Fahrenheit" ;
+VAL_ 1511 UNITE_CONSO 0 " Volume for 100 units distance " 1 " Distance per volume unit" ;
+VAL_ 1511 STOP 0 "Voyant eteint II Lamp off" 1 "Voyant allume II Lamp on" ;
+VAL_ 1511 SERVICE 0 "Voyant eteint II Lamp off" 1 "Voyant allume II Lamp on" ;
+VAL_ 1511 RESET_AEE_TRIP_B 0 " No Reset" 1 " Reset" ;
+VAL_ 1511 RESET_AEE_TRIP_A 0 " No Reset" 1 " Reset" ;
+VAL_ 1511 RAZM 0 " No request" 1 " Reset Request" ;
+VAL_ 1511 ODO_RESET 0 " No odometer Request" 1 " Odometer reset in plant" 2 " Odometer reset after sales" 3 " Reserved" ;
+VAL_ 1511 ETAT_MELAV 0 " Non active II Not actived" 1 " Moteur II Engine" 2 " Resistant II Resisting" 3 " Generatrice II Generator" ;
+VAL_ 1511 ESPACT 0 "Inactif II Inactive" 1 "Actif II Active" ;
+VAL_ 1511 DMD_ALLUMAGE_FA 0 "eteint II off" 1 "allume fixe II on fixed" 2 "allume clignotant II on flashing" 3 "Valeur non utilisee II value not used" ;
+VAL_ 1511 DMD_ALLUM_AFIL 0 "eteint II off" 1 "allume fixe II on fixed" 2 "clignotant defaut II flashing fault" 3 "clignotant alerte II flashing warning" ;
+VAL_ 1511 CRU_AEE_RESET 0 " No Reset Request" 1 " Reset Request" ;
+VAL_ 1554 MODE_CONF_VEH 0 " Plant mode" 1 " Show room mode" 2 " Client mode" 3 " Reserved" ;
+VAL_ 1554 CONFIG_VHL 0 " Fitting" 1 " Plant" 2 " Check" 3 " Storage / Transport" 4 " Client" 5 " APV" 6 " Show room" 7 " Invalid" ;
+

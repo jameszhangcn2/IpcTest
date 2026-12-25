@@ -1,0 +1,149 @@
+/*@!Encoding:936*/
+includes
+{
+  
+}
+
+variables
+{
+    msTimer timer10;
+    //msTimer timer50;
+    msTimer timer100;
+    //msTimer timer250;
+    msTimer timer500;
+    //msTimer timer1000;
+
+    message BRAKE7 msg418;
+    message ENGINE1 msgFC;
+    message BCM_COMMAND msgFA;
+    message BRAKE1 msg101;
+    message BODY4 msg4B1;
+  
+    int val_keyStatus;
+    int val_previous_keyStatus;
+}
+
+on start
+{
+  @Sysv_IGWorkCondition::Sysv_IGWorkCondition=0;
+  @Sysv_Brake7::msg418_enable=1;
+  @Sysv_BRAKE1::msg101_enable=1;
+  
+  putValue(msgFC_enable,1);
+  putValue(msgFA_enable,1);
+  putValue(msg4B1_enable,1);
+  
+  setTimerCyclic(timer10,10);
+  //setTimerCyclic(timer50,50);
+  setTimerCyclic(timer100,100);
+  //setTimerCyclic(timer250,250);
+  setTimerCyclic(timer500,500);
+  //setTimerCyclic(timer1000,1000);
+}
+
+on timer timer10
+{
+  //msgFA.CmdIgnSts = getValue(Env_CmdIgnSts);
+  //msgFA.CmdIgn_FailSts = getValue(Env_CmdIgn_FailSts);
+  
+  if(1 == getValue(msgFA_enable))
+  output(msgFA);
+  
+  //msgFC.PowertrainPrplsnActv = getValue(Env_PowertrainPrplsnActv);
+  
+  if(1 == getValue(msgFC_enable))
+  output(msgFC);
+  
+  msg101.VehicleSpeedVSOSig = @Sysv_BRAKE1::Sysv_VehicleSpeedVSOSig/0.0625;
+  
+  if(1 == @Sysv_BRAKE1::msg101_enable)
+  output(msg101);  
+}
+
+on timer timer100
+{
+  msg418.TravelDistance = @Sysv_Brake7::Sysv_TravelDistance;
+  
+  if(1 == @Sysv_Brake7::msg418_enable)
+  output(msg418);
+}
+
+on timer timer500
+{
+  //msg4B1.PreCond_InhibitSts = getValue(Env_PreCond_InhibitSts);
+  msg4B1.BrakeFluidLevelSts = getValue(Env_BrakeFluidLevelSts);
+  
+  if(1 == getValue(msg4B1_enable))
+  output(msg4B1);
+}
+
+//*******************系统变量钥匙位值改变时执行*********************************************************
+
+
+on sysvar Sysv_IGWorkCondition::Sysv_IGWorkCondition 
+{
+  val_keyStatus = @this;
+
+  switch(val_keyStatus)
+  {
+    case 0: //Initialization:0xFA.CmdIgnSts=0x0
+      msgFA.CmdIgnSts=0x00;
+      output(msgFA);      
+      val_previous_keyStatus = 0x00;
+      break;
+      
+    case 1: //Ignition_Off:0xFA.CmdIgnSts=0x1
+      msgFA.CmdIgnSts=0x01;
+      output(msgFA); 
+      val_previous_keyStatus = 0x01;
+      break;
+      
+    case 2: //Ignition_On1:0xFA=0x3 & 0xFC.PowertrainPrplsnActv=0x0
+      msgFA.CmdIgnSts=0x03;
+      msgFC.PowertrainPrplsnActv=0x0;
+      output(msgFA); 
+      output(msgFC);
+      val_previous_keyStatus = 0x02;
+      break;
+      
+    case 3: //Ignition_On2:0xFA CmdIgn_FailSts== 0x1 & 0xFC.PowertrainPrplsnActv=0x0
+      msgFA.CmdIgn_FailSts=0x01;
+      msgFC.PowertrainPrplsnActv=0x0;
+      output(msgFA); 
+      output(msgFC);
+      val_previous_keyStatus = 0x03;
+      break;
+      
+    case 4: //Ignition_Start:0xFA.CmdIgnSts=0x4 & 0xFC.PowertrainPrplsnActv=0x0 & 0xFA.CmdIgn_FailSts= 0x0
+      msgFA.CmdIgnSts=0x04;
+      msgFA.CmdIgn_FailSts=0x00;
+      msgFC.PowertrainPrplsnActv=0x0;
+      output(msgFA); 
+      output(msgFC);
+      val_previous_keyStatus = 0x04;
+      break;
+      
+    case 5: //Ignition_On_EngOn:0xFA.CmdIgnSts=0x3 & 0xFC.PowertrainPrplsnActv=0x1
+      msgFA.CmdIgnSts=0x03;
+      msgFC.PowertrainPrplsnActv=0x1;
+      output(msgFA); 
+      output(msgFC);
+      val_previous_keyStatus = 0x05;
+      break;
+      
+    case 6: //Ignition_On_EngOn:0xFA.CmdIgnSts=0x4 & 0xFC.PowertrainPrplsnActv=0x1
+      msgFA.CmdIgnSts=0x04;
+      msgFC.PowertrainPrplsnActv=0x1;
+      output(msgFA); 
+      output(msgFC);
+      val_previous_keyStatus = 0x06;
+      break;
+      
+     case 7: //SNA:0xFA.CmdIgnSts=0x7
+      msgFA.CmdIgnSts=0x07;
+      output(msgFA); 
+      val_previous_keyStatus = 0x07;
+      break;
+  }
+}
+

@@ -1,0 +1,973 @@
+/*@!Encoding:936*/
+includes
+{
+  
+}
+
+variables
+{
+  msTimer t201;
+  msTimer t221;
+  msTimer t34d;
+  msTimer t351;
+  msTimer t352;
+  msTimer t355;
+  msTimer t370; 
+  msTimer t38d;
+  msTimer t3ad;
+  msTimer t400;
+  msTimer t412;
+  msTimer t423;
+  msTimer t442;
+  msTimer t50d;
+  msTimer t595;
+  msTimer t455;
+  msTimer t455_2;
+  
+  msTimer t432;
+  msTimer t488;
+  
+  message VCU_CTRL_INPUT_201H msg201;
+  message VCU_221H msg221;
+  message CDS_34D msg34d;
+  message SC_DRV_INFO_AIRBAG_351H msg351;
+  message SC_DRV_INFO_BCM_352H msg352;
+  message SC_DRV_INFO_EPS_355H msg355;
+  message BCM_370 msg370;
+  message ABR_38D msg38d;
+  message SI_EASY_MOVE_3AD msg3ad;
+  message BCM_400 msg400;
+  message BCM_412 msg412;
+  message DCDC_CONTROL_423H msg423;
+  message SC_INFO_BCCM_442H msg442;
+  message ODO_ICM_BCM_455H msg455;
+  message ABR_50D msg50d;
+  message HVBAT_595H msg595;
+  
+  message BCM_432 msg432;
+  message ECM_488 msg488;
+  
+  //byte cnt = 0;
+  int j=0;
+  int k=0;
+  
+  int n=0;                       //IG ON OFF Cycle
+  int p=0;                       //Fuel Consumed
+  int q=0;                       //Fuel Consumed
+  int r=0;                       //DTC Aging decrement
+  int s=0;                       //DTC Aging decrement
+  int t=0;                       //DTC Aging decrement
+}
+
+on start
+{  
+  /*sysSetVariableInt(sysvar::Mes::_201ChecksumEnable,1);  
+  sysSetVariableInt(sysvar::Mes::_221ChecksumEnable, 1);
+  sysSetVariableInt(sysvar::Mes::_34DChecksumEnable, 1);  
+  sysSetVariableInt(sysvar::Mes::_351ChecksumEnable, 1);
+  sysSetVariableInt(sysvar::Mes::_352ChecksumEnable, 1);  
+  sysSetVariableInt(sysvar::Mes::_355ChecksumEnable, 1);
+  sysSetVariableInt(sysvar::Mes::_370ChecksumEnable, 1);  
+  sysSetVariableInt(sysvar::Mes::_38DChecksumEnable, 1);
+  sysSetVariableInt(sysvar::Mes::_3ADChecksumEnable, 1);  
+  sysSetVariableInt(sysvar::Mes::_400ChecksumEnable, 1);
+  sysSetVariableInt(sysvar::Mes::_412ChecksumEnable, 1);  
+  sysSetVariableInt(sysvar::Mes::_423ChecksumEnable, 1);
+  sysSetVariableInt(sysvar::Mes::_442ChecksumEnable, 1);  
+  sysSetVariableInt(sysvar::Mes::_50DChecksumEnable, 1);
+  sysSetVariableInt(sysvar::Mes::_595ChecksumEnable, 1); */ 
+  
+  putValue(Mes_201ChecksumEnable,1);
+  putValue(Mes_221ChecksumEnable,1);
+  putValue(Mes_34DChecksumEnable,1);
+  putValue(Mes_351ChecksumEnable,1);
+  putValue(Mes_352ChecksumEnable,1);
+  putValue(Mes_355ChecksumEnable,1);
+  putValue(Mes_370ChecksumEnable,1);
+  putValue(Mes_38DChecksumEnable,1);
+  putValue(Mes_3ADChecksumEnable,1);
+  putValue(Mes_400ChecksumEnable,1);
+  putValue(Mes_412ChecksumEnable,1);
+  putValue(Mes_423ChecksumEnable,1);
+  putValue(Mes_442ChecksumEnable,1);
+  putValue(Mes_50DChecksumEnable,1);
+  putValue(Mes_595ChecksumEnable,1);
+  
+  putValue(Mes_455ChecksumEnable,1);      //0x455 cycle send(10s) 
+  
+  setTimerCyclic(t201,10);
+  setTimerCyclic(t221,100);
+  setTimerCyclic(t34d,20);
+  setTimerCyclic(t351,60);
+  setTimerCyclic(t352,100);
+  setTimerCyclic(t355,100);
+  setTimerCyclic(t370,50);
+  setTimerCyclic(t38d,40);
+  setTimerCyclic(t3ad,20);
+  setTimerCyclic(t400,100);
+  setTimerCyclic(t412,50);
+  setTimerCyclic(t423,40);
+  setTimerCyclic(t442,100);
+  setTimerCyclic(t50d,100);
+  setTimerCyclic(t595,1000);
+  setTimerCyclic(t455_2,10);
+  
+  setTimerCyclic(t432,50);
+  setTimerCyclic(t488,100);
+  
+  /*sysSetVariableInt(sysvar::Sig::_221_CLUSTER_STOP_INDIC, 1);
+  sysSetVariableInt(sysvar::Sig::_221_VCU_SYS_VECH_WARNING, 1);
+  sysSetVariableInt(sysvar::Sig::_351_DRVR_SEAT_BELT, 1);
+  sysSetVariableInt(sysvar::Sig::_351_CO_DRVR_SEAT_BELT, 1);
+  
+  sysSetVariableInt(sysvar::Sig::_355_EPS_FAULT, 4);
+  sysSetVariableInt(sysvar::Sig::_370_FA_ETAT_FA, 2);
+  sysSetVariableInt(sysvar::Sig::_370_SLI_STATUS, 1);
+  sysSetVariableInt(sysvar::Sig::_351_AIRBAG_WARNING, 2);
+  sysSetVariableInt(sysvar::Sig::_370_LDP_WARNING_VISUAL_TEXT, 3);
+  sysSetVariableInt(sysvar::Sig::_423_DCDC_LV_OUTPUT, 1);
+  sysSetVariableInt(sysvar::Sig::_221_VCU_VACCUM_FAULT, 1);
+  sysSetVariableInt(sysvar::Sig::_221_VCU_MASTER_WARNING_LIGHT, 1);
+  sysSetVariableInt(sysvar::Sig::_442_BCM_MASTER_WARNING_LIGHT, 1);*/
+  
+  putValue(Sig_221_CLUSTER_STOP_INDIC,1);
+  putValue(Sig_221_VCU_SYS_VECH_WARNING,1);
+  putValue(Sig_351_DRVR_SEAT_BELT,1);
+  putValue(Sig_351_CO_DRVR_OCC_SEAT_BELT,1);
+  
+  putValue(Sig_355_EPS_FAULT,4);
+  putValue(Sig_370_FA_ETAT_FA,2);
+  putValue(Sig_370_SLI_STATUS,1);
+  putValue(Sig_351_AIRBAG_WARNING,2);
+  putValue(Sig_370_LDP_WARNING_VISUAL_TEXT,3);
+  putValue(Sig_423_DCDC_LV_OUTPUT,1);
+  putValue(Sig_221_VCU_VACCUM_FAULT,1);
+  putValue(Sig_221_VCU_MASTER_WARNING_LIGHT,1);
+  putValue(Sig_442_BCM_MASTER_WARNING_LIGHT,1);
+  putValue(Sig_370_AEBS_SW_LED_STATUS,1);
+  putValue(Sig_370_DAA3_STATUS,1);
+  putValue(Sig_400_ETAT_IND_ROUE_ARD,7);
+  putValue(Sig_400_ETAT_IND_ROUE_ARG,7);
+  putValue(Sig_400_ETAT_IND_ROUE_AVD,7);
+  putValue(Sig_400_ETAT_IND_ROUE_AVG,7);
+  
+  putValue(Sig_201_VCU_PWT_STAT_READY_DRIVE,1);       //for DTC U0401-81
+  putValue(Sig_370_GBX_GEAR_REQ_2,1);                 //for DTC U0401-81
+  putValue(Sig_400_ETAT_IND_DSG,7);                   //for DTC U1213-81
+  putValue(Sig_442_TYPE_DIR,1);                       //for DTC U0422-81
+  putValue(Sig_595_HVBAT_TEMP_WARNING,1);             //for DTC U04A1-81
+  
+  putValue(IG_ON_Cycletime,15);                       //IG ON OFF Cycle
+  putValue(IG_OFF_Cycletime,15);                      //IG ON OFF Cycle
+  
+  putValue(Sig_352_PEPS_KEY_STATUS,1);                //for Alert
+  putValue(Sig_201_HVBAT_SOC,100);                    //for Alert
+  putValue(Sig_221_VCU_DISTANCE_TO_EMPTY,15);         //for Alert
+  putValue(Sig_352_PRESS_BRAKE_INDICATION,3);         //for Alert
+  
+  putValue(E2E_Enable,1);                             //E2E_Enable
+}
+
+on timer t201
+{
+  byte i;
+  word ck;
+  byte cnt;
+  
+  ck = 0x3;//ck constant = 3
+  msg201.dlc = 8;
+  msg201.VCU_PROCESS_COUNTER_201 = cnt++;
+  msg201.VCU_CHKSUM_201 = 0;
+  msg201.VCU_PWT_STAT_READY_DRIVE = getValue(Sig_201_VCU_PWT_STAT_READY_DRIVE);
+  msg201.VCU_RIDE_POWER_CONSUMPTION = getValue(Sig_201_VCU_RIDE_POWER_CONSUMPTION);
+  msg201.VCU_PWT_STAT_CHARGE = getValue(Sig_201_VCU_PWT_STAT_CHARGE);
+  msg201.HVBAT_SOC = getValue(Sig_201_HVBAT_SOC)*10;
+  msg201.HVBAT_CHARGING_STATUS = getValue(Sig_201_HVBAT_CHARGING_STATUS);
+  msg201.HVBAT_THERMAL_RUNAWAY = getValue(Sig_201_HVBAT_THERMAL_RUNAWAY);
+  msg201.VCU_CTRL_GEAR_POS_INFO = getValue(Sig_201_VCU_CTRL_GEAR_POS_INFO);
+  
+  for(i=0;i<8;i++){
+    ck += msg201.byte(i) & 0x0f;
+    ck += (msg201.byte(i) & 0xf0)>>4;
+  }
+    //if(1 == sysGetVariableInt(sysvar::Mes::_201ChecksumEnable))
+      if(1 == getValue(E2E_Enable))
+      {
+      msg201.VCU_CHKSUM_201 = 0xf - (ck & 0xf); 
+      }
+  
+  if(1 == getValue(Mes_201ChecksumEnable))
+  output(msg201);
+}
+
+on timer t221
+{
+  byte i;
+  word ck;
+  byte cnt;
+  
+  ck = 0x5;//ck constant = 5
+  msg221.dlc = 8;
+  msg221.VCU_PROCESS_COUNTER_221 = cnt++;
+  msg221.VCU_CHKSUM_221 = 0;
+  msg221.VCU_SYS_VECH_FAIL_SAFE_MODE = getValue(Sig_221_VCU_SYS_VECH_FAIL_SAFE_MODE);
+  msg221.VCU_SYS_VECH_WARNING = getValue(Sig_221_VCU_SYS_VECH_WARNING);
+  msg221.VCU_VACCUM_FAULT = getValue(Sig_221_VCU_VACCUM_FAULT);
+  //msg221.VCU_PRESS_BRAKE_ALRT = getValue(Sig_221_VCU_PRESS_BRAKE_ALRT);            //removed
+  msg221.VCU_DISTANCE_TO_EMPTY = getValue(Sig_221_VCU_DISTANCE_TO_EMPTY);
+  msg221.VCU_POWER_METER_POWER_INDIC = getValue(Sig_221_VCU_POWER_METER_POWER_INDIC);
+  msg221.VCU_SERVICE_LAMP_INDICATION = getValue(Sig_221_VCU_SERVICE_LAMP_INDICATION);
+  msg221.VCU_MASTER_WARNING_LIGHT = getValue(Sig_221_VCU_MASTER_WARNING_LIGHT);
+  msg221.VCU_POWER_METER_CHARGE_INDIC = getValue(Sig_221_VCU_POWER_METER_CHARGE_INDIC);
+  msg221.CLUSTER_STOP_INDIC = getValue(Sig_221_CLUSTER_STOP_INDIC);
+  
+  for(i=0;i<8;i++){
+    ck += msg221.byte(i) & 0x0f;
+    ck += (msg221.byte(i) & 0xf0)>>4;
+  }
+ //if(1 == sysGetVariableInt(sysvar::Mes::_221ChecksumEnable))
+   if(1 == getValue(E2E_Enable))
+  {
+   msg221.VCU_CHKSUM_221 = 0xf - (ck & 0xf);
+  }
+  
+  if(1 == getValue(Mes_221ChecksumEnable))
+  output(msg221);
+}
+
+on timer t34d
+{
+  byte i;
+  word ck;
+  byte cnt;
+  
+  ck = 0x4;//ck constant = 4
+  msg34d.dlc = 8;
+  msg34d.CPT_PROCESS_4B_ESP = cnt++;                                            //The BSM has stopped sending CHECKSUM from the frame CDS_34D and the instrument needs to adjust the instrument software to avoid interference.
+  msg34d.CHKSUM_FRAME_4B_34D = 0;
+  msg34d.REQ_LAMPE_DEF_ESP = getValue(Sig_34D_REQ_LAMPE_DEF_ESP);
+  msg34d.REGUL_ESP_SEUL = getValue(Sig_34D_REGUL_ESP_SEUL);
+  msg34d.ETAT_FNCT_HILL_ASSIST = getValue(Sig_34D_ETAT_FNCT_HILL_ASSIST);
+  msg34d.PENTE_STATIQUE = getValue(Sig_34D_PENTE_STATIQUE)+30;
+  msg34d.ASR_DECONNECTE = getValue(Sig_34D_ASR_DECONNECTE);
+  msg34d.REQ_LAMPE_REGUL_ASR_ESP = getValue(Sig_34D_REQ_LAMPE_REGUL_ASR_ESP);
+  msg34d.ESP_DECONNECTE = getValue(Sig_34D_ESP_DECONNECTE);
+  
+  for(i=0;i<8;i++){                                                             //The BSM has stopped sending CHECKSUM from the frame CDS_34D and the instrument needs to adjust the instrument software to avoid interference.
+    ck += msg34d.byte(i) & 0x0f;
+    ck += (msg34d.byte(i) & 0xf0)>>4;
+  }
+  //if(1 == sysGetVariableInt(sysvar::Mes::_34DChecksumEnable))
+  if(1 == getValue(E2E_Enable))
+  {
+   msg34d.CHKSUM_FRAME_4B_34D = 0xf - (ck & 0xf); 
+  }
+  
+  
+  if(1 == getValue(Mes_34DChecksumEnable))
+  output(msg34d);
+}
+
+on timer t351
+{
+  byte i;
+  word ck;
+  byte cnt;
+  
+  ck = 0x9;//ck constant = 9
+  msg351.dlc = 8;
+  msg351.CPT_PROCESS_4B_351 = cnt++;
+  msg351.CHKSUM_TRAME_4B_351 = 0;
+  msg351.AIRBAG_WARNING = getValue(Sig_351_AIRBAG_WARNING);
+  msg351.DRVR_CODRVR_SEAT_BELT_WARN = getValue(Sig_351_DRVR_CODRVR_SEAT_BELT_WARN);
+  msg351.ROW2_RR_SEAT_BELT_INDICATION = getValue(Sig_351_ROW2_RR_SEAT_BELT_INDICATION);
+  msg351.ROW2_RL_SEAT_BELT_INDICATION = getValue(Sig_351_ROW2_RL_SEAT_BELT_INDICATION);
+  msg351.ROW2_RC_SEAT_BELT_INDICATION = getValue(Sig_351_ROW2_RC_SEAT_BELT_INDICATION);
+  msg351.ROW3_RR_SEAT_BELT_INDICATION = getValue(Sig_351_ROW3_RR_SEAT_BELT_INDICATION);
+  msg351.ROW3_RL_SEAT_BELT_INDICATION = getValue(Sig_351_ROW3_RL_SEAT_BELT_INDICATION);
+  msg351.PAS_AIRBAG_DEACT = getValue(Sig_351_PAS_AIRBAG_DEACT);
+  msg351.CO_DRV_SEAT_BELT_INDICATION = getValue(Sig_351_CO_DRV_SEAT_BELT_INDICATION);
+  msg351.DRV_SEAT_BELT_TYPE_INDICATION = getValue(Sig_351_DRV_SEAT_BELT_TYPE_INDICATION);
+  msg351.DRVR_SEAT_BELT = getValue(Sig_351_DRVR_SEAT_BELT);
+  msg351.CO_DRVR_OCC_SEAT_BELT = getValue(Sig_351_CO_DRVR_OCC_SEAT_BELT);
+  msg351.ROW2_RL_OCC_SEAT_BELT = getValue(Sig_351_ROW2_RL_OCC_SEAT_BELT);
+  msg351.ROW2_RR_OCC_SEAT_BELT = getValue(Sig_351_ROW2_RR_OCC_SEAT_BELT);
+  msg351.ROW2_RC_OCC_SEAT_BELT = getValue(Sig_351_ROW2_RC_OCC_SEAT_BELT);
+  msg351.ROW3_RL_OCC_SEAT_BELT = getValue(Sig_351_ROW3_RL_OCC_SEAT_BELT);
+  msg351.ROW3_RR_OCC_SEAT_BELT = getValue(Sig_351_ROW3_RR_OCC_SEAT_BELT);
+  
+  for(i=0;i<8;i++){
+    ck += msg351.byte(i) & 0x0f;
+    ck += (msg351.byte(i) & 0xf0)>>4;
+  }
+ //if(1 == sysGetVariableInt(sysvar::Mes::_351ChecksumEnable))
+  if(1 == getValue(E2E_Enable))
+  {
+  msg351.CHKSUM_TRAME_4B_351 = 0xf - (ck & 0xf); 
+  }
+  
+  if(1 == getValue(Mes_351ChecksumEnable))
+  output(msg351);
+}
+
+on timer t352
+{
+  byte i;
+  word ck;
+  byte cnt;
+  
+  ck = 0xa;//ck constant = A
+  msg352.dlc = 8;
+  msg352.CPT_PROCESS_4B_352 = cnt++;
+  msg352.CHKSUM_TRAME_4B_352 = 0;
+  msg352.DRV_INFO_POSITION_LAMP = getValue(Sig_352_DRV_INFO_POSITION_LAMP);
+  msg352.DRV_INFO_HIGH_BEAM = getValue(Sig_352_DRV_INFO_HIGH_BEAM);
+  msg352.DRV_INFO_LOW_BEAM = getValue(Sig_352_DRV_INFO_LOW_BEAM);
+  msg352.DRV_INFO_FRONT_FOG = getValue(Sig_352_DRV_INFO_FRONT_FOG);
+  msg352.DRV_INFO_REAR_FOG = getValue(Sig_352_DRV_INFO_REAR_FOG);
+  msg352.DRV_INFO_BRK_LMP_LEFT = getValue(Sig_352_DRV_INFO_BRK_LMP_LEFT);
+  msg352.DRV_INFO_CHMS_LMP = getValue(Sig_352_DRV_INFO_CHMS_LMP);
+  msg352.DRV_INFO_AUTO_HIGH_BEAM = getValue(Sig_352_DRV_INFO_AUTO_HIGH_BEAM);
+  msg352.SHIFT_TO_P_OR_N_ALERT = getValue(Sig_352_SHIFT_TO_P_OR_N_ALERT);
+  msg352.DRV_INFO_TURN_RIGHT_LEFT = getValue(Sig_352_DRV_INFO_TURN_RIGHT_LEFT);
+  msg352.DOOR_AJAR_STATUS = getValue(Sig_352_DOOR_AJAR_STATUS);
+  msg352.SERVICE_REMAINDER = getValue(Sig_352_SERVICE_REMAINDER);
+  msg352.INFO_CMDM_MODE_VHL = getValue(Sig_352_INFO_CMDM_MODE_VHL);
+  msg352.SHIFT_TO_P_ALERT = getValue(Sig_352_SHIFT_TO_P_ALERT);
+  msg352.FPAS_REVSRSING_SAFETY_STATUS = getValue(Sig_352_FPAS_REVSRSING_SAFETY_STATUS);
+  msg352.RPAS_REVSRSING_SAFETY_STATUS = getValue(Sig_352_RPAS_REVSRSING_SAFETY_STATUS);
+  msg352.SERVICE_TT = getValue(Sig_352_SERVICE_TT);
+  msg352.DRV_INFO_BONNET = getValue(Sig_352_DRV_INFO_BONNET);
+  msg352.AUTO_WIPER_STATUS = getValue(Sig_352_AUTO_WIPER_STATUS);
+  msg352.LDW_CHIME_ACTIVATION_REQUEST = getValue(Sig_352_LDW_CHIME_ACTIVATION_REQUEST);
+  //msg352.CSM_LEFT_TRIP_SWITCH = getValue(Sig_352_CSM_LEFT_TRIP_SWITCH);
+  msg352.CSM_RIGHT_TRIP_SWITCH = getValue(Sig_352_CSM_RIGHT_TRIP_SWITCH);
+  msg352.PEPS_KEY_STATUS = getValue(Sig_352_PEPS_KEY_STATUS);
+  msg352.MENU_OK_SWITCH = getValue(Sig_352_MENU_OK_SWITCH);
+  msg352.NAV_UP_SWITCH = getValue(Sig_352_NAV_UP_SWITCH);
+  msg352.NAV_DOWN_SWITCH = getValue(Sig_352_NAV_DOWN_SWITCH);
+  msg352.PRESS_CLUTCH_INDICATION = getValue(Sig_352_PRESS_CLUTCH_INDICATION);
+  msg352.PRESS_BRAKE_INDICATION = getValue(Sig_352_PRESS_BRAKE_INDICATION);
+  msg352.LV_BATT_CHRG_WARN = getValue(Sig_352_LV_BATT_CHRG_WARN);
+  msg352.BSD_CHIME_REQ = getValue(Sig_352_BSD_CHIME_REQ);
+  //msg352.WASHING_TUNNEL_SON = getValue(Sig_352_WASHING_TUNNEL_SON);
+  //msg352.WASHING_TUNNEL_MSG = getValue(Sig_352_WASHING_TUNNEL_MSG);
+  msg352.DRV_INFO_BRK_LMP_RIGHT = getValue(Sig_352_DRV_INFO_BRK_LMP_RIGHT);
+  msg352.AUTO_HIGH_BEAM_FAILURE = getValue(Sig_352_AUTO_HIGH_BEAM_FAILURE);
+  msg352.FORGOTTEN_KEY_ALERT = getValue(Sig_352_FORGOTTEN_KEY_ALERT);
+  msg352.INFO_BATT_MODE_ECO = getValue(Sig_352_INFO_BATT_MODE_ECO);
+  msg352.PWC_CHIME_REQ = getValue(Sig_352_PWC_CHIME_REQ);
+  msg352.START_PEDAL_PRESSED_MAINT_REQ = getValue(Sig_352_START_PEDAL_P_MAINT_REQ);
+  
+  if(1 == getValue(IG_ON_OFF_Cycle_Enable))      //IG ON OFF Cycle
+  {
+  if (n<20)
+  {
+  msg352.DOOR_AJAR_STATUS = 1; 
+  }
+  else if(n>=20)
+  {
+  msg352.DOOR_AJAR_STATUS = 0;   
+  }   
+  }
+ 
+  for(i=0;i<8;i++){
+    ck += msg352.byte(i) & 0x0f;
+    ck += (msg352.byte(i) & 0xf0)>>4;
+  }
+ //if(1 == sysGetVariableInt(sysvar::Mes::_352ChecksumEnable))
+  if(1 == getValue(E2E_Enable))
+  {
+  msg352.CHKSUM_TRAME_4B_352 = 0xf - (ck & 0xf); 
+  }
+  
+  if(1 == getValue(Mes_352ChecksumEnable))
+  output(msg352);
+}
+
+on timer t355
+{
+  byte i;
+  word ck;
+  byte cnt;
+  
+  ck = 0xd;//ck constant = d
+  msg355.dlc = 8;
+  msg355.EPS_PROCESS_COUNTER_355 = cnt++;
+  msg355.EPS_CHKSUM_355 = 0;
+  msg355.EPS_FAULT = getValue(Sig_355_EPS_FAULT);
+  //msg355.STEERWHL_HOLD_BY_DRV = getValue(Sig_355_STEERWHL_HOLD_BY_DRV);
+  //msg355.STR_WHEEL_HD_DR = getValue(Sig_355_STR_WHEEL_HD_DR);
+  
+  for(i=0;i<8;i++){
+    ck += msg355.byte(i) & 0x0f;
+    ck += (msg355.byte(i) & 0xf0)>>4;
+  }
+ //if(1 == sysGetVariableInt(sysvar::Mes::_355ChecksumEnable))
+  if(1 == getValue(E2E_Enable))
+  {
+  msg355.EPS_CHKSUM_355 = 0xf - (ck & 0xf); 
+  }
+  
+  if(1 == getValue(Mes_355ChecksumEnable))
+  output(msg355);
+}
+
+on timer t370
+{
+  byte i;
+  word ck;
+  byte cnt;
+  
+  ck = 0xa;//ck constant = A
+  msg370.dlc = 8;
+  msg370.CPT_PROCESS_4B_370 = cnt++;
+  msg370.CHKSUM_FRAME_370 = 0;
+  msg370.GBX_GEAR_REQ_2 = getValue(Sig_370_GBX_GEAR_REQ_2);
+  //msg370.LDP_STATE = getValue(Sig_370_LDP_STATE);
+  msg370.CIU_AEB_BRAKE_STATUS = getValue(Sig_370_CIU_AEB_BRAKE_STATUS);
+  msg370.CIU_WARN_STATUS = getValue(Sig_370_CIU_WARN_STATUS);
+  msg370.VRU_WARN_STATUS = getValue(Sig_370_VRU_WARN_STATUS);
+  msg370.VRU_AEB_BRAKE_STATUS = getValue(Sig_370_VRU_AEB_BRAKE_STATUS);
+  msg370.SLI_STATUS = getValue(Sig_370_SLI_STATUS);
+  msg370.DAA3_STATUS = getValue(Sig_370_DAA3_STATUS);
+  msg370.ACOUSTIC_WARNING = getValue(Sig_370_ACOUSTIC_WARNING);
+  msg370.SLI_SPEED_LIMIT_UNIT = getValue(Sig_370_SLI_SPEED_LIMIT_UNIT);
+  msg370.SLI_MAIN_SIGN1 = getValue(Sig_370_SLI_MAIN_SIGN1);
+  /*if(1 == getValue(Mes_455ChecksumEnable))
+  {
+  msg370.SLI_MAIN_SIGN1 = getValue(Sig_595_HVBAT_TIME_TO_CHRG_80_percent);
+  }*/
+  msg370.LDW_STATE = getValue(Sig_370_LDW_STATE);
+  msg370.BRK_SYS_ROLLER_BENCH_MODE = getValue(Sig_370_BRK_SYS_ROLLER_BENCH_MODE);
+  msg370.LDW_WARNING_VISUAL_TT = getValue(Sig_370_LDW_WARNING_VISUAL_TT);
+  msg370.LDP_WARNING_VISUAL_TT = getValue(Sig_370_LDP_WARNING_VISUAL_TT);
+  msg370.LDP_WARNING_VISUAL_TEXT = getValue(Sig_370_LDP_WARNING_VISUAL_TEXT);
+  msg370.FAULT_INDICATION_STATUS = getValue(Sig_370_FAULT_INDICATION_STATUS);
+  msg370.LDW_LDP_SIDE_INFO = getValue(Sig_370_LDW_LDP_SIDE_INFO);
+  //msg370.HBA_FUNCTION_STATUS = getValue(Sig_370_HBA_FUNCTION_STATUS);delete
+  msg370.AEBS_SW_LED_STATUS = getValue(Sig_370_AEBS_SW_LED_STATUS);
+  //msg370.HBA_STATE = getValue(Sig_370_HBA_STATE);delete
+  msg370.FA_ETAT_FA = getValue(Sig_370_FA_ETAT_FA);
+  msg370.FCW_AEB_FAULT_STATUS = getValue(Sig_370_FCW_AEB_FAULT_STATUS);
+  msg370.MFCM_OP_STATE = getValue(Sig_370_MFCM_OP_STATE);
+  msg370.SLI_WARNING_ACOUSTIC = getValue(Sig_370_SLI_WARNING_ACOUSTIC);
+  msg370.SLI_WARNING_VISUAL = getValue(Sig_370_SLI_WARNING_VISUAL);
+  msg370.STEERWHL_HOLD_BY_DRV = getValue(Sig_370_STEERWHL_HOLD_BY_DRV);
+  
+  for(i=0;i<8;i++){
+    ck += msg370.byte(i) & 0x0f;
+    ck += (msg370.byte(i) & 0xf0)>>4;
+  }
+ //if(1 == sysGetVariableInt(sysvar::Mes::_370ChecksumEnable))
+   if(1 == getValue(E2E_Enable))
+   {
+   msg370.CHKSUM_FRAME_370 = 0xf - (ck & 0xf); 
+   }
+  
+  if(1 == getValue(Mes_370ChecksumEnable))
+  output(msg370);
+}
+
+on timer t38d
+{
+  byte i;
+  word ck;
+  byte cnt;
+  
+  ck = 8;//ck constant = 8
+  msg38d.dlc = 8;
+  msg38d.CPT_PROCESS_4B_38D = cnt++;
+  msg38d.CHKSUM_TRME_DYN_UC_FREIN = 0;
+  msg38d.VITESSE_VEHICULE_ROUES = getValue(Sig_38D_VITESSE_VEHICULE_ROUES)*100;
+  /*if(1 == getValue(Mes_455ChecksumEnable))
+  {
+  msg38d.VITESSE_VEHICULE_ROUES = 65535;  
+  }*/
+  msg38d.DISTANCE_ROUES = getValue(Sig_38D_DISTANCE_ROUES)*10;
+  msg38d.VVH_INDISP = getValue(Sig_38D_VVH_INDISP);
+  
+  for(i=0;i<8;i++){
+    ck += msg38d.byte(i) & 0x0f;
+    ck += (msg38d.byte(i) & 0xf0)>>4;
+  }
+  //if(1 == sysGetVariableInt(sysvar::Mes::_38DChecksumEnable))
+  if(1 == getValue(E2E_Enable))
+  {
+  msg38d.CHKSUM_TRME_DYN_UC_FREIN = 0xf - (ck & 0xf); 
+  }
+  
+  if(1 == getValue(Mes_38DChecksumEnable))
+  output(msg38d);
+}
+
+on timer t3ad
+{
+  byte i;
+  word ck;
+  byte cnt;
+  ck = 2;//ck constant = 2
+  msg3ad.dlc = 8;
+  msg3ad.CPT_PROCESS_4B_EASY_MOVE_ESP = cnt++;
+  msg3ad.CHKSUM_TRME_DYN_EASY_MOVE_ESP = 0;
+  msg3ad.DEFAUT_EPB = getValue(Sig_3AD_DEFAUT_EPB);
+  msg3ad.ALRT_VOY_ROUGE_FSE = getValue(Sig_3AD_ALRT_VOY_ROUGE_FSE);
+  msg3ad.ETAT_FNCT_FREIN_STATION_IHM = getValue(Sig_3AD_ETAT_FNCT_FREIN_STATION_IHM);
+  msg3ad.ETAT_FNCT_FREIN_STATION = getValue(Sig_3AD_ETAT_FNCT_FREIN_STATION);
+  msg3ad.DEFAUT_FNCT_EASY_MOVE = getValue(Sig_3AD_DEFAUT_FNCT_EASY_MOVE);
+  msg3ad.ETAT_BOUTON_FSE = getValue(Sig_3AD_ETAT_BOUTON_FSE);
+  msg3ad.DDE_SNGL_APP_BOUTON_FSE = getValue(Sig_3AD_DDE_SNGL_APP_BOUTON_FSE);
+  msg3ad.DDE_SNGL_APPUI_PDLE_FREIN = getValue(Sig_3AD_DDE_SNGL_APPUI_PDLE_FREIN);
+  msg3ad.ETAT_MODE_SRRGE_AUTO = getValue(Sig_3AD_ETAT_MODE_SRRGE_AUTO);
+  msg3ad.REVEIL_AFFICHAGE_FSE = getValue(Sig_3AD_REVEIL_AFFICHAGE_FSE);
+  
+  for(i=0;i<8;i++){
+    ck += msg3ad.byte(i) & 0x0f;
+    ck += (msg3ad.byte(i) & 0xf0)>>4;
+  }
+ //if(1 == sysGetVariableInt(sysvar::Mes::_3ADChecksumEnable))
+    if(1 == getValue(E2E_Enable))
+    {
+    msg3ad.CHKSUM_TRME_DYN_EASY_MOVE_ESP = 0xf - (ck & 0xf); 
+    }
+
+  if(1 == getValue(Mes_3ADChecksumEnable))
+  output(msg3ad);
+}
+
+on timer t400
+{
+  byte i;
+  word ck;
+  byte cnt;
+  ck = 4;//ck constant = 4
+  msg400.dlc = 8;
+  msg400.CPT_PROCESS_4B_400 = cnt++;
+  msg400.CHKSUM_FRAME_400 = 0;
+  msg400.ETAT_IND_DSG = getValue(Sig_400_ETAT_IND_DSG);
+  msg400.ETAT_GMP_DYN = getValue(Sig_400_ETAT_GMP_DYN);
+  msg400.BRK_ASSIST_GMP_LAMP_REQ = getValue(Sig_400_BRK_ASSIST_GMP_LAMP_REQ);
+  msg400.DMD_MENU_PRIVACY_MODE_REM = getValue(Sig_400_DMD_MENU_PRIVACY_MODE_REM);
+  msg400.PERTE_COM = getValue(Sig_400_PERTE_COM);
+  msg400.DYN_SLOPE_VALUE = getValue(Sig_400_DYN_SLOPE_VALUE)+30;
+  msg400.CS_PARAM_VHL_MOBILITY = getValue(Sig_400_CS_PARAM_VHL_MOBILITY);
+  msg400.DEFAILLANCE_CPO_COND = getValue(Sig_400_DEFAILLANCE_CPO_COND);
+  msg400.EMERGENCY_SHUT_OFF_CAN_SIGNAL = getValue(Sig_400_emergency_shut_off);
+  msg400.ETAT_IND_ROUE_ARD = getValue(Sig_400_ETAT_IND_ROUE_ARD);
+  msg400.ETAT_IND_ROUE_ARG = getValue(Sig_400_ETAT_IND_ROUE_ARG);
+  msg400.ETAT_IND_ROUE_AVD = getValue(Sig_400_ETAT_IND_ROUE_AVD);
+  msg400.ETAT_IND_ROUE_AVG = getValue(Sig_400_ETAT_IND_ROUE_AVG);
+  msg400.FMH_STS = getValue(Sig_400_FMH_STS);
+
+  for(i=0;i<8;i++){
+    ck += msg400.byte(i) & 0x0f;
+    ck += (msg400.byte(i) & 0xf0)>>4;
+  }
+   //if(1 == sysGetVariableInt(sysvar::Mes::_400ChecksumEnable))
+     if(1 == getValue(E2E_Enable))
+     {
+     msg400.CHKSUM_FRAME_400 = 0xf - (ck & 0xf); 
+     }
+  
+  if(1 == getValue(Mes_400ChecksumEnable))
+  output(msg400);
+}
+
+on timer t412
+{
+  byte i;
+  word ck;
+  byte cnt;
+  ck = 7;//ck constant = 7
+  msg412.dlc = 8;
+  msg412.BCCM_PROCESS_COUNTER_412 = cnt++;
+  msg412.BCCM_CHKSUM_412 = 0;
+  msg412.CONTACT_FREIN_PRK = getValue(Sig_412_CONTACT_FREIN_PRK);
+  msg412.MARCHE_AR_TCUM = getValue(Sig_412_MARCHE_AR_TCUM);
+  msg412.CO_DRIVER_DOOR_INFO = getValue(Sig_412_CO_DRIVER_DOOR_INFO);
+  msg412.DRV_INFO_BOOT = getValue(Sig_412_DRV_INFO_BOOT);
+  msg412.DRIVER_DOOR_INFO = getValue(Sig_412_DRIVER_DOOR_INFO);
+  msg412.REAR_LEFT_DOOR_INFO = getValue(Sig_412_REAR_LEFT_DOOR_INFO);
+  msg412.REAR_RIGHT_DOOR_INFO = getValue(Sig_412_REAR_RIGHT_DOOR_INFO);
+  msg412.CONTACT_FREIN1 = getValue(Sig_412_CONTACT_FREIN1);
+  msg412.CONTACT_FREIN1_HS = getValue(Sig_412_CONTACT_FREIN1_HS);
+
+  for(i=0;i<8;i++){
+    ck += msg412.byte(i) & 0x0f;
+    ck += (msg412.byte(i) & 0xf0)>>4;
+  }
+  //if(1 == sysGetVariableInt(sysvar::Mes::_412ChecksumEnable))
+  if(1 == getValue(E2E_Enable))
+  {
+  msg412.BCCM_CHKSUM_412 = 0xf - (ck & 0xf); 
+  }
+  
+  if(1 == getValue(Mes_412ChecksumEnable)) 
+  output(msg412);
+}
+
+on timer t423
+{
+  byte i;
+  word ck;
+  byte cnt;
+  ck = 9;//ck constant = 9
+  msg423.dlc = 8;
+  msg423.DCDC_OBC_PROCESS_COUNTER_423 = cnt++;
+  msg423.DCDC_OBC_CHKSUM_423 = 0;
+  msg423.DCDC_LV_OUTPUT = getValue(Sig_423_DCDC_LV_OUTPUT);
+
+  for(i=0;i<8;i++){
+    ck += msg423.byte(i) & 0x0f;
+    ck += (msg423.byte(i) & 0xf0)>>4;
+  }
+   //if(1 == sysGetVariableInt(sysvar::Mes::_423ChecksumEnable))
+   if(1 == getValue(E2E_Enable))
+   {
+   msg423.DCDC_OBC_CHKSUM_423 = 0xf - (ck & 0xf); 
+   }
+  
+   if(1 == getValue(Mes_423ChecksumEnable))
+  output(msg423);
+}
+
+on timer t442
+{
+  int e;
+  int f;
+  byte i;
+  word ck;
+  byte cnt;
+  ck = 0xa;//ck constant = A
+  msg442.dlc = 8;
+  msg442.CPT_PROCESS_4B_442 = cnt++;
+  msg442.CHKSUM_TRAME_4B_442 = 0;
+  msg442.BCM_MASTER_WARNING_LIGHT = getValue(Sig_442_BCM_MASTER_WARNING_LIGHT);
+  msg442.KEY_POS = getValue(Sig_442_KEY_POS);
+  msg442.ODO_BCM_FBK_RESET = getValue(Sig_442_ODO_BCM_FBK_RESET);
+  //msg442.CAN_WASHING_CPT = getValue(Sig_442_CAN_WASHING_CPT);
+  msg442.TYPE_DIR = getValue(Sig_442_TYPE_DIR);
+  msg442.DOOR_AUTOLOCK_STATUS = getValue(Sig_442_DOOR_AUTOLOCK_STATUS);
+  msg442.FRONT_FLAP_STATE = getValue(Sig_442_FRONT_FLAP_STATE);
+  
+  if(1 == getValue(IG_ON_OFF_Cycle_Enable))             //IG ON OFF Cycle
+  {
+  if (n<40)
+  {
+  msg442.KEY_POS = 3; 
+  }
+  else
+  {
+  msg442.KEY_POS = 1;
+  }
+  }
+  
+  e=getValue(DTC_Aging_count)*90;
+  if (r==1&&s<e)
+  {
+  if (f<30)
+  {
+  msg442.KEY_POS = 0;
+  f++;
+  }
+  else if (f>=30&&f<60)
+  {
+  msg442.KEY_POS = 3; 
+  f++;
+  }
+  else if (f>=60&&f<89)
+  {
+  msg442.KEY_POS = 1; 
+  f++;
+  }
+  else if (f==89)
+  {
+  msg442.KEY_POS = 1; 
+  f=0;
+  t--;
+  putValue(DTC_Aging_countdown,t);
+  }
+  s++;
+  }
+  else if (r==1&&s>=e)
+  {
+  msg442.KEY_POS = 1; 
+  r=0;
+  s=0;
+  }
+ 
+  for(i=0;i<8;i++){
+    ck += msg442.byte(i) & 0x0f;
+    ck += (msg442.byte(i) & 0xf0)>>4;
+  }
+   //if(1 == sysGetVariableInt(sysvar::Mes::_442ChecksumEnable))
+   if(1 == getValue(E2E_Enable))
+   {
+   msg442.CHKSUM_TRAME_4B_442 = 0xf - (ck & 0xf); 
+   }
+  
+  if(1 == getValue(Mes_442ChecksumEnable))
+  output(msg442);
+}
+
+on timer t50d
+{
+  byte i;
+  word ck;
+  byte cnt;
+  
+  ck = 0x3;//ck constant = 3
+  msg50d.dlc = 8;
+  msg50d.CPT_PROCESS_4B_50D = cnt++;
+  msg50d.CHKSUM_TRME_DAT_UC_FREIN = 0;
+  msg50d.REQ_LAMPE_DEF_REF = getValue(Sig_50D_REQ_LAMPE_DEF_REF);
+  msg50d.ALRT_LIQU_FREIN = getValue(Sig_50D_ALRT_LIQU_FREIN);
+  msg50d.REQ_LAMPE_DEF_ABR = getValue(Sig_50D_REQ_LAMPE_DEF_ABR);
+  msg50d.REQ_LAMPE_DEF_ASST_FREIN = getValue(Sig_50D_REQ_LAMPE_DEF_ASST_FREIN);
+  msg50d.DEFAUT_GEE_UCFREIN = getValue(Sig_50D_DEFAUT_GEE_UCFREIN);
+
+  for(i=0;i<8;i++){
+    ck += msg50d.byte(i) & 0x0f;
+    ck += (msg50d.byte(i) & 0xf0)>>4;
+  }
+ //if(1 == sysGetVariableInt(sysvar::Mes::_50DChecksumEnable))
+   if(1 == getValue(E2E_Enable))
+   {
+   msg50d.CHKSUM_TRME_DAT_UC_FREIN = 0xf - (ck & 0xf);
+   }
+  
+  if(1 == getValue(Mes_50DChecksumEnable))
+  output(msg50d);
+}
+
+on timer t595
+{
+  byte i;
+  word ck;
+  byte cnt;
+  
+  ck = 0x3;//ck constant = 3
+  msg595.dlc = 8;
+  msg595.HVBAT_PROCESS_COUNTER_595 = cnt++;
+  msg595.HVBAT_CHKSUM_595 = 0;
+  msg595.HVBAT_TEMP_WARNING = getValue(Sig_595_HVBAT_TEMP_WARNING);
+  //msg595.HVBAT_TIME_TO_CHRG_80_percent = getValue(Sig_595_HVBAT_TIME_TO_CHRG_80_percent);
+  msg595.HVBAT_TIME_TO_CHRG_100 = getValue(Sig_595_HVBAT_TIME_TO_CHRG_100);
+
+  for(i=0;i<8;i++){
+    ck += msg595.byte(i) & 0x0f;
+    ck += (msg595.byte(i) & 0xf0)>>4;
+  }
+  //if(1 == sysGetVariableInt(sysvar::Mes::_595ChecksumEnable))
+   if(1 == getValue(E2E_Enable))
+   {
+   msg595.HVBAT_CHKSUM_595 = 0xf - (ck & 0xf); 
+   }
+  
+  if(1 == getValue(Mes_595ChecksumEnable))
+  output(msg595);
+}
+
+/*on sysvar_update Mes::_455ChecksumSend        //send 1 frame
+{     
+  byte i;
+  word ck;
+  byte cnt;
+  if(@this == 1)
+  {
+
+  
+    ck = 0xe;//ck constant = E
+    msg455.dlc = 8;
+  
+    msg455.CPT_PROCESS_4B_V2_455 = cnt++;
+
+    msg455.CHKSUM_TRAME_455 = 0;
+    
+    msg455.ODO_BCM = sysGetVariableInt(sysvar::Sig::_455_ODO_BCM);
+
+    for(i=0;i<8;i++){
+      ck += msg455.byte(i) & 0x0f;
+      ck += (msg455.byte(i) & 0xf0)>>4;
+    }
+    
+     msg455.CHKSUM_TRAME_455 = 0xf - (ck & 0xf); 
+    output(msg455);
+  }
+}*/
+
+on timer t455                     //send 10 frame
+{
+  byte i;
+  word ck;
+  byte cnt;
+  
+  if (k!= 0&&j<10)
+  {
+    setTimer(t455,1000);
+    ck = 0xe;//ck constant = E
+    msg455.dlc = 8;
+    msg455.CPT_PROCESS_4B_V2_455 = cnt++;
+    msg455.CHKSUM_TRAME_455 = 0;   
+    msg455.ODO_BCM = getValue(Sig_455_ODO_BCM);
+
+    for(i=0;i<8;i++){
+      ck += msg455.byte(i) & 0x0f;
+      ck += (msg455.byte(i) & 0xf0)>>4;
+    }
+    
+     if(1 == getValue(E2E_Enable))
+    {
+    msg455.CHKSUM_TRAME_455 = 0xf - (ck & 0xf); 
+    }
+    output(msg455);
+    
+    j++;
+  }
+  else 
+  {
+    j=0; 
+    k=0;
+    cnt=0;                              //count reset
+    cancelTimer(t455);
+  }
+}
+
+on envVar Mes_455ChecksumSend  //0x455 send    
+{     
+  if(@this == 1)
+  {
+    k=1; 
+    setTimer(t455,1000);  
+  }
+}
+
+on timer t455_2                        //0x455 cycle send(10s) 
+{
+  byte i;
+  word ck;
+  byte cnt;
+  
+  ck = 0xe;//ck constant = E
+  msg455.dlc = 8;
+  msg455.CPT_PROCESS_4B_V2_455 = cnt++;
+  msg455.CHKSUM_TRAME_455 = 0;   
+  msg455.ODO_BCM = getValue(Sig_455_ODO_BCM);
+
+  for(i=0;i<8;i++){
+    ck += msg455.byte(i) & 0x0f;
+    ck += (msg455.byte(i) & 0xf0)>>4;
+  }
+  //if(1 == sysGetVariableInt(sysvar::Mes::_455ChecksumEnable))
+  if(1 == getValue(E2E_Enable))
+  {
+  msg455.CHKSUM_TRAME_455 = 0xf - (ck & 0xf); 
+  }
+  
+  if(1 == getValue(Mes_455ChecksumEnable))
+  output(msg455);
+}
+
+on message CLUSTER_DIAG_RES_65FH    //601¡¢602 auto respond
+{
+  if(1 == getValue(Diag_601_602autoset))
+  {
+   if(this.byte(0) == 0x05&&this.byte(1) == 0x71&&this.byte(2) == 0x01&&this.byte(3) == 0x06&&this.byte(4) == 0x01&&this.byte(5) == 0x01)  
+   {
+     k=1; 
+     setTimer(t455,1000);
+   }
+   else if(this.byte(0) == 0x05&&this.byte(1) == 0x71&&this.byte(2) == 0x01&&this.byte(3) == 0x06&&this.byte(4) == 0x02&&this.byte(5) == 0x01)
+   {
+     k=1; 
+     setTimer(t455,1000);
+   }
+   else
+   {
+   }
+  }
+  else
+  {
+  }
+}
+
+on timer t432                    //IG ON OFF Cycle
+{
+  int a;
+  int b;
+  msg432.dlc = 8;
+  
+  a=getValue(IG_ON_Cycletime)*20;
+  b=a+getValue(IG_OFF_Cycletime)*20;
+  
+  if (n<a)
+  {
+  msg432.REVEIL_PRINCIPAL = 2; 
+  n++;
+  }
+  else if(n>=a&&n<b) 
+  {
+  msg432.REVEIL_PRINCIPAL = 0; 
+  n++;
+  } 
+  else
+  {
+   n= 0;
+  }
+  
+  if(1 == getValue(IG_ON_OFF_Cycle_Enable))  
+  output(msg432);
+}
+
+on timer t488                    //Fuel Consumed
+{
+  int c;
+  int d;
+  
+  msg488.dlc = 8;
+  
+  c=getValue(Fuel_consumed_Count)*2;
+  
+  if (p==1&&q<c)
+  {
+  if (d==0)
+  {
+  msg488.CONSO_CARBURANT = 0; 
+  d=1;
+  }
+  else
+  {
+  msg488.CONSO_CARBURANT = 255; 
+  d=0;
+  }
+  q++;
+  }
+  else
+  {
+  msg488.CONSO_CARBURANT = 0; 
+  p=0;
+  q=0;
+  }
+  
+  if(1 == getValue(Fuel_consumed_Enable))  
+  output(msg488);
+}
+
+on envVar Fuel_consumed_Send //Fuel Consumed send    
+{     
+  if(@this == 1)
+  {
+    p=1; 
+  }
+}
+
+on envVar DTC_Aging_decrement_Enable //DTC Aging decrement Enable
+{     
+  if(@this == 1)
+  {
+    r=1;
+    t=getValue(DTC_Aging_count);
+    putValue(DTC_Aging_countdown,t);
+  }
+}
+    

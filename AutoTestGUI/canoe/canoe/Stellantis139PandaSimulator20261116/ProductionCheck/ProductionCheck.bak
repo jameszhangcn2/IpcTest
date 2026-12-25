@@ -1,0 +1,935 @@
+/*@@var:*/
+variables
+{
+    message Pru_Respond mPru_Respond;
+    message Pru_Require mPru_Require;
+    char ReadType;  // 
+    byte  PruCheckSecurity1[8] = {0x27,0x55,0xB6,0x54,0xA2,0x48,0xD5,0xE5};
+    byte  PruCheckSecurity2[8] = {0x27,0x64,0x52,0xC5,0x7d,0x66,0x88,0x75};
+    
+    char SendECUIDTimes;
+    long SWData;
+
+    int SendEEpDataTimes;
+    byte EEpRxdata[255];
+    int leftRxdata;
+    int Rxdatatempcount;
+    
+    int   Txdatatempcount;
+    byte  EEpTxdata[4];
+    byte  copeEepSecurity[4];
+    byte  PinOutdata[4];
+/************************** motor check *****************************/    
+    struct tMotorType
+    {
+      int RealValueStartAdd;
+      int GaugeStepStartAdd;
+      byte len; //
+      byte num;
+    }MotorType;
+    struct tMotorType Motor[6]; /*=
+    {
+      {0x7C,0x86,2,5},    //tacho motor
+      {0x5C,0x68,2,6},    //speed motor
+      {0x00,0x00,0,0},    //fuel motor
+      {0x00,0x00,0,0}     //temp motor
+    };*/
+    int TempRxbuffer;
+    byte CalibrationCheckToPoint = 0,TestCheckToPoint = 0;
+    byte RxEepBuffer[700];
+    int ReadEepTo = 0;
+    byte StartRxGaugeBuff = 0;
+    msTimer  CalibrationGaugedelaytimer;
+    byte GiveCalibrationDataFlag = 0;
+    
+ /************************* resistance calibration ****************************************/
+    int InputRes[10] = {40,73,106,139,172,205,238,271,290,310};
+    byte ResCalnum = 10;  // the numbel of resistance to be calibration
+    byte ResCalLen = 2;   // the lens of one calibration store in eeprom
+    int  ResCalStartAdd = 0xBC; // strat add store in eeprom
+    
+    byte ResCalTo = 0;
+    byte ReadFuelEEp = 0;
+    /*************************************************************************/
+}
+/*@@end*/
+
+/*@@startStart:Start:*/
+on start
+{
+	PutValue(evInputRes,InputRes[ResCalTo]);
+    // tacho  
+    Motor[0].RealValueStartAdd = 0x76;
+    Motor[0].GaugeStepStartAdd = 0x7c;
+    Motor[0].len = 2;
+    Motor[0].num = 3;
+    // speed
+    Motor[1].RealValueStartAdd = 0x52;
+    Motor[1].GaugeStepStartAdd = 0x60;
+    Motor[1].len = 2;
+    Motor[1].num = 7;
+    //  fuel
+    Motor[2].RealValueStartAdd = 0xBA;
+    Motor[2].GaugeStepStartAdd = 0xCA;
+    Motor[2].len = 2;
+    Motor[2].num = 4;
+  
+}
+/*@@end*/
+
+/*@@timer:CalibrationGaugedelaytimer:*/
+on timer CalibrationGaugedelaytimer
+{
+    mPru_Require.dlc = 8;
+    mPru_Require.byte(0) = 0x30;
+    mPru_Require.byte(1) = 0x01;
+    mPru_Require.byte(2) = getValue(evCalibrationGaugeNum);
+    mPru_Require.byte(3) = RxEepBuffer[Motor[getValue(evCalibrationGaugeNum)].GaugeStepStartAdd+(CalibrationCheckToPoint * 2)] ;
+    mPru_Require.byte(4) = RxEepBuffer[(Motor[getValue(evCalibrationGaugeNum)].GaugeStepStartAdd) + (CalibrationCheckToPoint * 2) +1];
+    output(mPru_Require);  
+    GiveCalibrationDataFlag = 1;
+    PutValue(evCalibrationGaugeNumStep,(mPru_Require.byte(3) << 8) + mPru_Require.byte(4));
+}
+/*@@end*/
+
+/*@@envVar:evCalibrationGaugeNum:*/
+on envVar evCalibrationGaugeNum
+{
+    if(GetValue(evCalibrationGaugeNum) != 0x20)
+    {
+      CalibrationCheckToPoint = 0;
+//      putValue(evTestGaugeNum,0x20);  //set test gauge num to default value
+      mPru_Require.dlc = 8;
+      mPru_Require.byte(0) = 0x30;
+      mPru_Require.byte(1) = 0x01;
+      mPru_Require.byte(2) = getValue(evCalibrationGaugeNum);
+      mPru_Require.byte(3) = RxEepBuffer[Motor[getValue(evCalibrationGaugeNum)].GaugeStepStartAdd] ;
+      mPru_Require.byte(4) = RxEepBuffer[(Motor[getValue(evCalibrationGaugeNum)].GaugeStepStartAdd) + 1];
+      output(mPru_Require); 
+      GiveCalibrationDataFlag = 1;
+      PutValue(evCalibrationGaugeNumStep,(mPru_Require.byte(3) << 8) + mPru_Require.byte(4));
+    }
+}
+/*@@end*/
+
+/*@@envVar:evTestGaugeNum:*/
+on envVar evTestGaugeNum
+{
+    if(GetValue(evTestGaugeNum)!= 0x20)
+    {
+      TestCheckToPoint = 0;
+//      putValue(evCalibrationGaugeNum,0x20);  //set test gauge num to default value
+      mPru_Require.dlc = 8;
+      mPru_Require.byte(0) = 0x30;
+      mPru_Require.byte(1) = 0x01;
+      mPru_Require.byte(2) = getValue(evTestGaugeNum) + 0x10;
+      mPru_Require.byte(3) = RxEepBuffer[Motor[getValue(evTestGaugeNum)].RealValueStartAdd] ;
+      mPru_Require.byte(4) = RxEepBuffer[(Motor[getValue(evTestGaugeNum)].RealValueStartAdd) + 1];
+      output(mPru_Require);  
+      PutValue(evTestGaugeNumdata,(mPru_Require.byte(3) << 8) +mPru_Require.byte(4) );
+      TestCheckToPoint ++ ;
+    }
+}
+/*@@end*/
+
+/*@@envVar:evCalibrationGaugeNumPass:*/
+on envVar evCalibrationGaugeNumPass
+{
+  if(GetValue(this) == 1)
+  {
+    mPru_Require.byte(0) = 0x3D;
+    mPru_Require.byte(1) =((Motor[getValue(evCalibrationGaugeNum)].GaugeStepStartAdd) + (CalibrationCheckToPoint * 2)) >> 8;
+    mPru_Require.byte(2) =(Motor[getValue(evCalibrationGaugeNum)].GaugeStepStartAdd) + (CalibrationCheckToPoint * 2);
+    mPru_Require.byte(3) = 2;
+    mPru_Require.byte(4) = getValue(evCalibrationGaugeNumStep) >> 8; 
+    mPru_Require.byte(5) = getValue(evCalibrationGaugeNumStep) ; 
+    mPru_Require.dlc = 8;
+    output(mPru_Require);  
+    RxEepBuffer[((Motor[getValue(evCalibrationGaugeNum)].GaugeStepStartAdd) + (CalibrationCheckToPoint * 2))] = getValue(evCalibrationGaugeNumStep) >> 8;
+    RxEepBuffer[((Motor[getValue(evCalibrationGaugeNum)].GaugeStepStartAdd) + (CalibrationCheckToPoint * 2)) + 1] = (byte)getValue(evCalibrationGaugeNumStep);
+    CalibrationCheckToPoint ++;
+    if(CalibrationCheckToPoint >= (Motor[getValue(evCalibrationGaugeNum)].num))
+    {
+      CalibrationCheckToPoint = 0;
+    }
+    setTimer(CalibrationGaugedelaytimer,50);
+  }
+}
+/*@@end*/
+
+/*@@envVar:evCalibrationGaugeNumStep:*/
+on envVar evCalibrationGaugeNumStep
+{
+  if(GiveCalibrationDataFlag == 1)
+  {
+    GiveCalibrationDataFlag = 0;
+  }
+  else
+  {
+    mPru_Require.dlc = 8;
+    mPru_Require.byte(0) = 0x30;
+    mPru_Require.byte(1) = 0x01;
+    mPru_Require.byte(2) = getValue(evCalibrationGaugeNum);
+    mPru_Require.byte(3) = getValue(this) >> 8;
+    mPru_Require.byte(4) = getValue(this);
+    output(mPru_Require); 
+  }
+}
+/*@@end*/
+
+/*@@envVar:evTestGaugeNumPass:*/
+on envVar evTestGaugeNumPass
+{
+  if(GetValue(this) == 1)
+  {
+      mPru_Require.byte(0) = 0x30;
+      mPru_Require.byte(1) = 0x01;
+      mPru_Require.byte(2) = getValue(evTestGaugeNum) + 0x10;
+      mPru_Require.byte(3) = RxEepBuffer[Motor[getValue(evTestGaugeNum)].RealValueStartAdd + (TestCheckToPoint * 2)] ;
+      mPru_Require.byte(4) = RxEepBuffer[(Motor[getValue(evTestGaugeNum)].RealValueStartAdd) +(TestCheckToPoint * 2)+ 1];
+      output(mPru_Require); 
+      PutValue(evTestGaugeNumdata,(mPru_Require.byte(3) << 8) +mPru_Require.byte(4) );
+      TestCheckToPoint ++ ;
+      if(TestCheckToPoint >= (Motor[getValue(evTestGaugeNum)].num))
+      {
+        TestCheckToPoint = 0;
+      }
+  }
+}
+/*@@end*/
+
+/*@@envVar:evStartReadyCorrect:*/
+on envVar evStartReadyCorrect
+{
+  if(getValue(this) == 1)
+  {
+    if(getValue(evIsReadyCorrect) == 0)
+    {
+        StartRxGaugeBuff = 1;
+        mPru_Require.byte(0) = 0x23;
+        mPru_Require.byte(1) = ReadEepTo >> 8 ;
+        mPru_Require.byte(2) = ReadEepTo;
+        mPru_Require.byte(3) = 7;
+        mPru_Require.dlc = 8;
+        output(mPru_Require);
+    }
+  }
+}
+/*@@end*/
+
+/*@@envVar:evEnterSecretKey1:*/
+on envVar evEnterSecretKey1
+{
+    if(getValue(this) == 1)
+    {
+       mPru_Require.dlc = 8;
+       mPru_Require.byte(0) = PruCheckSecurity1[0];
+       mPru_Require.byte(1) = PruCheckSecurity1[1];
+       mPru_Require.byte(2) = PruCheckSecurity1[2];
+       mPru_Require.byte(3) = PruCheckSecurity1[3];
+       mPru_Require.byte(4) = PruCheckSecurity1[4];
+       mPru_Require.byte(5) = PruCheckSecurity1[5];
+       mPru_Require.byte(6) = PruCheckSecurity1[6];
+       mPru_Require.byte(7) = PruCheckSecurity1[7];
+       output(mPru_Require);
+    }
+}
+/*@@end*/
+
+/*@@envVar:evEnterSecretKey2:*/
+on envVar evEnterSecretKey2
+{
+   if(getValue(this) == 1)
+   {
+       mPru_Require.dlc = 8;
+       mPru_Require.byte(0) = PruCheckSecurity2[0];
+       mPru_Require.byte(1) = PruCheckSecurity2[1];
+       mPru_Require.byte(2) = PruCheckSecurity2[2];
+       mPru_Require.byte(3) = PruCheckSecurity2[3];
+       mPru_Require.byte(4) = PruCheckSecurity2[4];
+       mPru_Require.byte(5) = PruCheckSecurity2[5];
+       mPru_Require.byte(6) = PruCheckSecurity2[6];
+       mPru_Require.byte(7) = PruCheckSecurity2[7];
+       output(mPru_Require);
+   }
+}
+/*@@end*/
+
+/*@@envVar:evTestCurrent:*/
+on envVar evTestCurrent
+{
+    if(getValue(this) == 1)
+    {
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x12;
+        mPru_Require.byte(1) = 0x33;
+        mPru_Require.byte(2) = 0x5A;
+        output(mPru_Require);
+    }
+}
+/*@@end*/
+
+/*@@msg:CAN1.PruductionCheckdbc::Pru_Respond (0x6FF):*/
+on message Pru_Respond
+{
+    if(this.byte(0) == 0x61)  //ReadAnalogSignal
+    {
+        if(this.byte(1) == 0x01 )
+        {
+            putValue( evReadFuelResistanceData , (this.byte(2) << 8) + this.byte(3));  
+            ReadFuelEEp = 1;
+            mPru_Require.byte(0) = 0x23;
+            mPru_Require.byte(1) = (byte)((ResCalStartAdd + (ResCalTo * ResCalLen)) >> 8);
+            mPru_Require.byte(2) = (byte)((ResCalStartAdd + (ResCalTo * ResCalLen)));
+            mPru_Require.byte(3) = ResCalLen;
+            mPru_Require.dlc = 8; 
+            output(mPru_Require);
+        }
+        else if(this.byte(1) == 0x11 )
+        {
+           putValue( evReadPowerVoltageData , (this.byte(2) << 8) + this.byte(3));        
+        }
+        else if(this.byte(1) == 0x21 )
+        {
+           putValue( evReadillData , (this.byte(2) << 8) + this.byte(3));                  
+        }
+        else if(this.byte(1) == 0x41 )
+        {
+           EEpRxdata[0] = this.byte(2);
+           EEpRxdata[1] = this.byte(3); 
+           putValue( evReadPinData ,EEpRxdata ,2 );                  
+        }
+    }
+    else if(this.byte(0) == 0x5A)   //ReadECUID
+    {
+        if(this.byte(1) == 0x80)
+        {
+            putValue(evHardVertion, (this.byte(2) << 8) + this.byte(3));
+            putValue(evSoftVertion, (this.byte(4) << 8) + this.byte(5));
+        }
+        else if(this.byte(1) == 0x81)
+        {
+            putValue(evSW_Time,(this.byte(2) << 16) +(this.byte(3) << 8)+ this.byte(4));
+        }
+        else if(this.byte(1) == 0x82)
+        {
+            putValue(evMainMCUChecksum,(this.byte(2) << 8) +(this.byte(3)));
+            putValue(evSlaveMCUChecksum,(this.byte(4) << 8) +(this.byte(5)));
+            putValue(evFlash_CheckSum,(this.byte(6) << 8) +(this.byte(7)));
+        }
+    }
+/************ read eep  ******************************************/
+    else if(this.byte(0) == 0x63)
+    {
+      if(ReadFuelEEp == 1)
+      {
+        //Write("errorActive: ReadFuelEEp=%d",ReadFuelEEp);
+        ReadFuelEEp = 0; //this.byte(2)
+        putValue(evFuelEepStore,(((int)this.byte(1)<< 8)+this.byte(2)));//(((int)this.byte(1)<< 8)+this.byte(2))
+      }
+      else if(StartRxGaugeBuff == 0)
+      {
+        for(Rxdatatempcount = 0;Rxdatatempcount < getValue(evReadEEpLen);Rxdatatempcount++)
+        {
+            EEpRxdata[Rxdatatempcount] = this.byte(1 + Rxdatatempcount);
+        }
+        putValue(evReadEEpRxData, EEpRxdata, getValue(evReadEEpLen));    
+      }
+      else
+      {
+        for(Rxdatatempcount = 0;Rxdatatempcount < 7;Rxdatatempcount++)
+        {
+          RxEepBuffer[ReadEepTo] = this.byte(1 + Rxdatatempcount);
+          ReadEepTo ++;
+        }
+        if(ReadEepTo >=600)
+        {
+          StartRxGaugeBuff = 0;
+          putValue(evIsReadyCorrect,1);
+        }
+        else
+        {
+          mPru_Require.byte(0) = 0x23;
+          mPru_Require.byte(1) = ReadEepTo >> 8 ;
+          mPru_Require.byte(2) = ReadEepTo;
+          mPru_Require.byte(3) = 7;
+          mPru_Require.dlc = 8;
+          output(mPru_Require);
+        }
+      }
+    }
+    else if((this.byte(0) == 0x7c)&&(this.byte(1) == 0x04))
+    {
+      copeEepSecurity[0] = this.byte(2);
+      copeEepSecurity[1] = this.byte(3);
+      copeEepSecurity[2] = this.byte(4);
+      copeEepSecurity[3] = this.byte(5);
+      
+    }
+/*******************   key   ****************************/
+    else if((this.byte(0) == 0x70)&&(this.byte(1) == 0x05))
+    {
+        if(this.byte(2)!=0)
+        {
+         putValue(evRxK0,1);             
+        }
+        else
+        {
+          putValue(evRxK0,0);  
+        }
+        if(this.byte(3)!=0)
+        {
+         putValue(evRxK1,1);             
+        }
+        else
+        {
+          putValue(evRxK1,0);  
+        }        
+       // putValue(evRxK0,this.byte(2));
+      //  putValue(evRxK1,this.byte(3));
+    //    putValue(evRxK2,this.byte(4));
+     //   putValue(evRxK3,this.byte(5));
+    }
+    else if((this.byte(0) == 0x7D))
+    {
+      if(ReadFuelEEp == 1)
+      {
+        mPru_Require.byte(0) = 0x23;
+        mPru_Require.byte(1) = (byte)((ResCalStartAdd + (ResCalTo * ResCalLen)) >> 8);
+        mPru_Require.byte(2) = (byte)((ResCalStartAdd + (ResCalTo * ResCalLen)));
+        mPru_Require.byte(3) = ResCalLen;
+        mPru_Require.dlc = 8; 
+        output(mPru_Require);
+        
+        ResCalTo = ResCalTo + 1;
+        if(ResCalTo >= ResCalnum)
+        {
+          ResCalTo = 0;
+        }
+        PutValue(evInputRes,InputRes[ResCalTo]);
+      }
+    }
+
+}
+/*@@end*/
+
+/*@@envVar:evReadVertion:*/
+on envVar evReadVertion
+{
+    if(getValue(this) == 1)
+    {
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x1A;
+        mPru_Require.byte(1) = 0x80;
+        output(mPru_Require);
+    }
+}
+/*@@end*/
+
+/*@@envVar:evReadData:*/
+on envVar evReadData
+{
+    if(getValue(this) == 1)
+    {
+        ReadType = 0x1A;
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x1A;
+        mPru_Require.byte(1) = 0x81;
+        output(mPru_Require);
+    }	
+}
+/*@@end*/
+
+/*@@envVar:evReadEEpEnsure:*/
+on envVar evReadEEpEnsure
+{
+    if(getValue(this) == 1)
+    {
+        mPru_Require.byte(0) = 0x23;
+        mPru_Require.byte(1) = getValue(evReadEEpAdd) >> 8 ;
+        mPru_Require.byte(2) = getValue(evReadEEpAdd);
+        mPru_Require.byte(3) = getValue(evReadEEpLen);
+        mPru_Require.dlc = 8;
+        output(mPru_Require);
+    }
+}
+/*@@end*/
+
+/*@@envVar:evWriteEEpEnsure:*/
+on envVar evWriteEEpEnsure
+{
+    if(getValue(this) == 1)
+    {
+        ReadType = 0x3D;
+        mPru_Require.byte(0) = 0x3d;
+        mPru_Require.byte(1) = getValue(evWriteEEpAdd) >> 8 ;
+        mPru_Require.byte(2) = getValue(evWriteEEpAdd);
+        if(getValue(evWriteEEpLen) >4 )
+        {
+          mPru_Require.byte(3) = 4;
+        }
+        else
+        {
+          mPru_Require.byte(3) = getValue(evWriteEEpLen);
+        }
+        getValue(evWriteEEpData,EEpTxdata);
+        for(Txdatatempcount = 0; Txdatatempcount < mPru_Require.byte(3);Txdatatempcount ++)
+        {
+          mPru_Require.byte(4 + Txdatatempcount)  = EEpTxdata[Txdatatempcount];      
+        }
+       // mPru_Require.dlc = 4 + mPru_Require.byte(3); 
+        mPru_Require.dlc = 8 ; 
+        output(mPru_Require);
+    }
+}
+/*@@end*/
+
+/*@@envVar:evChangeODO:*/
+on envVar evChangeODO
+{
+      if(getValue(this) == 1)
+      {
+      mPru_Require.byte(0) = 0x3C;
+      mPru_Require.byte(1) = 0x03;
+      mPru_Require.byte(2) = getValue(evChangeODOdata) >> 16 ;
+      mPru_Require.byte(3) = getValue(evChangeODOdata) >> 8;
+      mPru_Require.byte(4) = getValue(evChangeODOdata) ;
+      mPru_Require.dlc = 8;
+      output(mPru_Require);
+      }
+}
+/*@@end*/
+
+/*@@envVar:evStressTest:*/
+on envVar evStressTest
+{
+      if(getValue(this) == 1)
+      {
+      mPru_Require.byte(0) = 0x3C;
+      mPru_Require.byte(1) = 0x01;
+      mPru_Require.byte(2) = getValue(evStressTest_time) >> 16 ;
+      mPru_Require.byte(3) = getValue(evStressTest_time) ;
+      mPru_Require.dlc = 8;
+      output(mPru_Require);
+      }
+}
+/*@@end*/
+
+/*@@envVar:evFactoryReset:*/
+on envVar evFactoryReset
+{
+    if(getValue(this) == 1)
+    {
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x3C;
+        mPru_Require.byte(1) = 0x02;
+        output(mPru_Require);
+    }
+}
+/*@@end*/
+
+/*@@envVar:evCopyEepResq:*/
+on envVar evCopyEepResq
+{ 
+  if(getValue(this) == 1)
+  {
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x3C;
+        mPru_Require.byte(1) = 0x04;
+        output(mPru_Require);
+  }
+}
+/*@@end*/
+
+/*@@envVar:evCopyROMToEEp:*/
+on envVar evCopyROMToEEp
+{
+    if(getValue(this) == 1)
+    {
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x3C;
+        mPru_Require.byte(1) = 0x05;
+        mPru_Require.byte(2) = copeEepSecurity[0];
+        mPru_Require.byte(3)  = copeEepSecurity[1];
+        mPru_Require.byte(4)  = copeEepSecurity[2];
+        mPru_Require.byte(5)  = copeEepSecurity[3];
+      
+        output(mPru_Require);
+    }
+}
+/*@@end*/
+
+/*@@envVar:evResetECU:*/
+on envVar evResetECU
+{
+    if(getValue(this) == 1)
+    {
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x11;
+        mPru_Require.byte(1) = 0x01;
+        output(mPru_Require);
+    }
+}
+/*@@end*/
+
+/*@@envVar:evReadPowerVoltage:*/
+on envVar evReadPowerVoltage
+{
+    if(getValue(this) == 1)
+    {
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x21;
+        mPru_Require.byte(1) = 0x11;
+        output(mPru_Require);
+    }
+}
+/*@@end*/
+
+/*@@envVar:evReadill:*/
+on envVar evReadill
+{
+    if(getValue(this) == 1)
+    {
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x21;
+        mPru_Require.byte(1) = 0x21;
+        output(mPru_Require);
+    }    
+}
+/*@@end*/
+
+/*@@envVar:evOutPutFre:*/
+on envVar evOutPutFre
+{
+    if(getValue(this) == 1)
+    {
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x21;
+        mPru_Require.byte(1) = 0x31;
+        output(mPru_Require);
+    }    
+}
+/*@@end*/
+
+/*@@envVar:evReadPin:*/
+on envVar evReadPin
+{
+    if(getValue(this) == 1)
+    {
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x21;
+        mPru_Require.byte(1) = 0x41;
+        output(mPru_Require);
+    }    
+}
+/*@@end*/
+
+/*@@envVar:evReadFuelResistance:*/
+on envVar evReadFuelResistance
+{
+	    if(getValue(this) == 1)
+      {
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x21;
+        mPru_Require.byte(1) = 0x01;
+        output(mPru_Require);
+      }
+}
+/*@@end*/
+
+/*@@envVar:evUnlightLED:*/
+on envVar evUnlightLED
+{
+    if(getValue(this) == 1)
+    {
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x30;
+        mPru_Require.byte(1) = 0x00;
+        mPru_Require.byte(2) = getValue(evLEDNum);
+        mPru_Require.byte(3) = 0x00;
+        output(mPru_Require);
+    }
+}
+/*@@end*/
+
+/*@@envVar:evLightLED:*/
+on envVar evLightLED
+{
+    if(getValue(this) == 1)
+    {
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x30;
+        mPru_Require.byte(1) = 0x00;
+        mPru_Require.byte(2) = getValue(evLEDNum);
+        mPru_Require.byte(3) = 0x01;
+        output(mPru_Require);
+    }
+}
+/*@@end*/
+
+/*@@envVar:evStepNumSet:*/
+on envVar evStepNumSet
+{
+    if(getValue(this) == 1)
+    {
+            
+    }
+}
+/*@@end*/
+
+/*@@envVar:evGaugeValueSet:*/
+on envVar evGaugeValueSet
+{
+    if(getValue(this) == 1)
+    {
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x30;
+        mPru_Require.byte(1) = 0x01;
+      //  mPru_Require.byte(2) = getValue(evGaugeNum)+ 0x10;
+        mPru_Require.byte(3) = getValue(evGaugeValue) >> 8;
+        mPru_Require.byte(4) = getValue(evGaugeValue);
+        output(mPru_Require);              
+    }
+}
+/*@@end*/
+
+/*@@envVar:evMotorZeroReset:*/
+on envVar evMotorZeroReset
+{
+    if(getValue(this) == 1)
+    {
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x30;
+        mPru_Require.byte(1) = 0x01;
+        mPru_Require.byte(2) = 0x20;
+        mPru_Require.byte(3) = 0x00;
+        output(mPru_Require);              
+    }
+}
+/*@@end*/
+
+/*@@envVar:evMotorPinContral:*/
+on envVar evMotorPinContral
+{
+    {
+    mPru_Require.dlc = 8;
+    mPru_Require.byte(0) = 0x30;
+    mPru_Require.byte(1) = 0x01;
+    mPru_Require.byte(2) = 0x30;
+    mPru_Require.byte(3) = getValue(this);
+    output(mPru_Require);   
+    }
+}
+/*@@end*/
+
+/*@@envVar:evMotorPinOutDataSet:*/
+on envVar evMotorPinOutDataSet
+{
+    if(getValue(this) == 1)
+    {
+    mPru_Require.dlc = 8;
+    mPru_Require.byte(0) = 0x30;
+    mPru_Require.byte(1) = 0x01;
+    mPru_Require.byte(2) = 0x31;
+    getValue(evMotorPinOutData,PinOutdata);
+    mPru_Require.byte(3) = PinOutdata[0];
+    mPru_Require.byte(4) = PinOutdata[1];
+    mPru_Require.byte(5) = PinOutdata[2];
+    mPru_Require.byte(6) = PinOutdata[3];
+    output(mPru_Require);
+    }
+}
+/*@@end*/
+
+/*@@envVar:evLCDStateSet:*/
+on envVar evLCDStateSet
+{
+    if(getValue(this) == 1)
+    {
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x30;
+        mPru_Require.byte(1) = 0x03;
+        mPru_Require.byte(2) = getValue(evLCDState);
+        mPru_Require.byte(3) = 0x01;
+        output(mPru_Require);
+    }
+}
+/*@@end*/
+
+/*@@envVar:evLCDStateClr:*/
+on envVar evLCDStateClr
+{
+    if(getValue(this) == 1)
+    {
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x30;
+        mPru_Require.byte(1) = 0x03;
+        mPru_Require.byte(2) = getValue(evLCDState);
+        mPru_Require.byte(3) = 0x00;
+        output(mPru_Require);
+    }
+}
+/*@@end*/
+
+/*@@envVar:evBeep:*/
+on envVar evBeep
+{
+    if(getValue(this) == 1)
+    {
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x30;
+        mPru_Require.byte(1) = 0x04;
+        mPru_Require.byte(2) = 0x01;
+        mPru_Require.byte(3) = 0x01;
+        output(mPru_Require);
+    }
+}
+/*@@end*/
+
+/*@@envVar:evUnbeep:*/
+on envVar evUnbeep
+{
+    if(getValue(this) == 1)
+    {
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x30;
+        mPru_Require.byte(1) = 0x04;
+        mPru_Require.byte(2) = 0x01;
+        mPru_Require.byte(3) = 0x00;
+        output(mPru_Require);
+    }
+}
+/*@@end*/
+
+/*@@envVar:evKeyTest:*/
+on envVar evKeyTest
+{
+    if(getValue(this) == 1)
+    {
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x30;
+        mPru_Require.byte(1) = 0x05;
+        output(mPru_Require);
+    }
+}
+/*@@end*/
+
+/*@@envVar:evTestTFT:*/
+on envVar evTestTFT
+{
+    if(getValue(this) == 1)
+    {
+
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x30;
+        mPru_Require.byte(1) = 0x02;
+        mPru_Require.byte(2) = getValue(evTestTFTtype);
+        mPru_Require.byte(3) = 0x01;
+        output(mPru_Require);
+    }
+}
+/*@@end*/
+
+/*@@envVar:evSwitchOpen:*/
+on envVar evSwitchOpen
+{
+    if(getValue(this) == 1)
+    {
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x30;
+        mPru_Require.byte(1) = 0x06;
+        mPru_Require.byte(2) = 0x01;
+        output(mPru_Require);
+    }
+}
+/*@@end*/
+
+/*@@envVar:evSwitchClose:*/
+on envVar evSwitchClose
+{
+    if(getValue(this) == 1)
+    {
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x30;
+        mPru_Require.byte(1) = 0x06;
+        mPru_Require.byte(2) = 0x00;
+        output(mPru_Require);
+    }
+}
+/*@@end*/
+
+/*@@envVar:evResCalNext:*/
+on envVar evResCalNext
+{
+    if(getValue(this) == 1)
+    {
+      ReadType = 0x3D;
+      //mPru_Require.dlc = 4 + ResCalLen;
+       mPru_Require.dlc = 8 ;
+      mPru_Require.byte(0) = 0x3d;
+      mPru_Require.byte(1) = (byte)((ResCalStartAdd + (ResCalTo * ResCalLen)) >> 8);
+      mPru_Require.byte(2) = (byte)((ResCalStartAdd + (ResCalTo * ResCalLen)));
+      mPru_Require.byte(3) = ResCalLen;  
+      mPru_Require.byte(4) = getValue(evReadFuelResistanceData) >> 8 ;
+      mPru_Require.byte(5) = getValue(evReadFuelResistanceData);
+      output(mPru_Require);
+      ReadFuelEEp = 1;
+    }
+}
+/*@@end*/
+
+/*@@envVar:evReadChecksum:*/
+on envVar evReadChecksum
+{
+     if(getValue(this) == 1)
+     {
+        ReadType = 0x1A;
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x1A;
+        mPru_Require.byte(1) = 0x82;
+        output(mPru_Require);
+     }
+}
+/*@@end*/
+
+/*@@envVar:evEnsureChengeWorkTime:*/
+on envVar evEnsureChengeWorkTime
+{
+    if(getValue(this) == 1)
+    {
+      mPru_Require.byte(0) = 0x3C;
+      mPru_Require.byte(1) = 0x06;
+      mPru_Require.byte(2) = getValue(evChangeWorkTime) >> 16 ;
+      mPru_Require.byte(3) = getValue(evChangeWorkTime) >> 8;
+      mPru_Require.byte(4) = getValue(evChangeWorkTime) ;
+      mPru_Require.dlc = 8;
+      output(mPru_Require); 
+    }
+}
+/*@@end*/
+
+/*@@envVar:evMotorFastPoint:*/
+on envVar evMotorFastPoint
+{
+     if(getValue(this) == 1)
+     {
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x30;
+        mPru_Require.byte(1) = 0x01;
+        mPru_Require.byte(2) = 0x40;
+        mPru_Require.byte(3) = 0x01;
+        output(mPru_Require);
+     }
+     else
+     {
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x30;
+        mPru_Require.byte(1) = 0x01;
+        mPru_Require.byte(2) = 0x40;
+        mPru_Require.byte(3) = 0x00;
+        output(mPru_Require);        
+     }
+
+}
+/*@@end*/
+

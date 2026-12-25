@@ -1,0 +1,1526 @@
+/*@!Encoding:936*/
+variables
+{
+    message Pru_Respond mPru_Respond;
+    message Pru_Require mPru_Require;
+    char ReadType;  // 
+    byte  PruCheckSecurity1[8] = {0x27,0x55,0xB6,0x54,0xA2,0x48,0xD5,0xE5};
+    byte  PruCheckSecurity2[8] = {0x27,0x64,0x52,0xC5,0x7d,0x66,0x88,0x75};
+    msTimer DownLoadTest;
+    msTimer DownLoadTest1;
+    char SendECUIDTimes;
+    long SWData;
+
+    int SendEEpDataTimes;
+    byte EEpRxdata[255];
+    int leftRxdata;
+    int Rxdatatempcount;
+    
+    int   Txdatatempcount;
+    byte  EEpTxdata[4];
+    byte  copeEepSecurity[4];
+    byte  PinOutdata[4];
+/************************** motor check *****************************/    
+    struct tMotorType
+    {
+      int RealValueStartAdd;
+      int GaugeStepStartAdd;
+      byte len; //
+      byte num;
+    }MotorType;
+    struct tMotorType Motor[6]; /*=
+    {
+      {0x7C,0x86,2,5},    //tacho motor
+      {0x5C,0x68,2,6},    //speed motor
+      {0x00,0x00,0,0},    //fuel motor
+      {0x00,0x00,0,0}     //temp motor
+      {0x00,0x00,0,0},    //Power motor
+      {0x00,0x00,0,0}     //SOC motor    
+    };*/
+    int TempRxbuffer;
+    byte CalibrationCheckToPoint = 0,TestCheckToPoint = 0;
+    byte CalibrationCheckStepFinish;
+    byte RxEepBuffer[700];
+    int ReadEepTo = 0;
+    byte StartRxGaugeBuff = 0;
+    msTimer  CalibrationGaugedelaytimer;
+    byte GiveCalibrationDataFlag = 0;
+    enum 
+    {
+        Pru_Step_SpeedoMeter = 0x00,
+        Pru_Step_TachoMeter,    
+        Pru_Step_FuelMeter,    
+        Pru_Step_CoolantMeter,
+        Pru_Step_Power,
+        Pru_Step_SOC,
+        Pru_Step_MeterMax,
+        Pru_Value_SpeedoMeter = 0x10,
+        Pru_Value_TachoMeter,    
+        Pru_Value_FuelMeter,    
+        Pru_Value_CoolantMeter,
+        Pru_Value_Power,
+        Pru_Value_SOC,
+        Pru_Value_MeterMax,
+        Pru_ALL_MOTO_ZERO = 0x20,
+        Pru_MOTO_CONTROL_EN = 0x30,
+        Pru_MOTO_CONTROL_VALUE, 
+        Pru_Len_SpeedoMeter = 0x40,
+        Pru_Len_TachoMeter,    
+        Pru_Len_FuelMeter,    
+        Pru_Len_CoolantMeter,
+        Pru_Len_Power,
+        Pru_Len_SOC,
+        Pru_Len_MeterMax, 
+        Pru_MeterMAX=0xFF
+    }Pru_Gauge_Check_TYPE;
+    
+ /************************* resistance calibration ****************************************/
+    //int InputRes[10] = {32,37,62,94,124,161,191,219,273,293};
+    float InputRes[6] = {32,56.7,86.7,236.8,273.8,300};
+    //201-06-07
+    //float InputRes[6] = {32,56.7,86.7,225.1,256.6,298};
+    byte ResCalnum = 6;  // the numbel of resistance to be calibration
+    //byte ResCalnum = 10;  // the numbel of resistance to be calibration
+    byte ResCalLen = 2;   // the lens of one calibration store in eeprom
+    int  ResCalStartAdd = 0xC2; // strat add store in eeprom
+    byte FuelCalibrationCheckToPoint = 0;
+    byte ResCalTo = 0;
+    byte ReadFuelEEp = 0;
+    int ReadFuelResData[6];
+    byte ReadFuelResCnt;
+    byte ReadFuelResFinish;
+    int FuelRes_Filter;
+    msTimer FuelCalibrationGaugedelaytimer;
+    // Enum type for ADC
+    enum tPru_ADCType
+    {
+        Pru_ADC_Value_Fuel = 0x00,
+        Pru_ADC_Value_FuelMax,
+        Pru_ADC_Len_Fuel = 0x40,
+        Pru_ADC_Len_FuelMax,
+        Pru_ADC_FuelMAX=0xFF
+    }Pru_ADC_Check_TYPE;
+    /*************************************************************************/
+// Enum type for Production data
+  enum 
+  {
+      ProNum_ClusterLabelInfo = 0x00,
+      ProNum_ClusterTypeNo,    
+      ProNum_PCBPartNo,    
+      ProNum_HWRelease,
+      ProNum_SWRelease,
+      ProNum_ClusterProdDay,
+      ProNum_ClusterProdMonth,
+      ProNum_ClusterProdYear,
+      
+      ProNum_CombiInfo,    
+      ProNum_StatusPCB ,    
+      ProNum_StatusCombi,
+      ProNum_StatusICT,
+      ProNum_StatusFCT,
+      ProNum_StatusPointer,
+      ProNum_statusStress,
+      ProNum_StatusAOI,
+      
+      ProNum_StatusEOL, 
+      ProNum_StatusPQC,
+      ProNum_ProDownload,    
+      ProNum_StressTestFlag,    
+      ProNum_StressTestTime,
+      ProNum_Max
+  }Pru_Production_data_TYPE;   
+  
+    byte PruPruductionData[16];
+    byte PruPruductionDataNum; 
+    byte PruPruductionDataCnt;
+    byte PruClusterLabelInfoComSequency;
+
+  byte g_u8ProductionDataNumber[ProNum_Max+1] ={14,2,6,1,1,1,1,1,4,1,1,1,1,1,1,1,1,1,2,2,2,0};
+}
+on busOff
+{
+   Resetcan();
+}
+on key 'z'
+{
+     ClearCalibrationGaugeCommand();
+    mPru_Require.dlc = 8;
+    mPru_Require.byte(0) = 0x30;
+    mPru_Require.byte(1) = 0x08;
+    mPru_Require.byte(2) = 0x01;
+    mPru_Require.byte(3) =0x55 ;  
+    mPru_Require.byte(4) =0x55 ;
+    mPru_Require.byte(5) =0x55 ;  
+    mPru_Require.byte(6) =0x55 ;
+    mPru_Require.byte(7) = 0x55;  
+    output(mPru_Require); 
+  settimer(DownLoadTest,5000);
+}
+on timer DownLoadTest
+{
+     ClearCalibrationGaugeCommand();
+    mPru_Require.dlc = 8;
+    mPru_Require.byte(0) = 0x30;
+    mPru_Require.byte(1) = 0x08;
+    mPru_Require.byte(2) = 0x02;
+    mPru_Require.byte(3) =0x55 ;  
+    mPru_Require.byte(4) =0x55 ;
+    mPru_Require.byte(5) =0x55 ;  
+    mPru_Require.byte(6) =0x55 ;
+    mPru_Require.byte(7) = 0x55;  
+    output(mPru_Require); 
+  settimer(DownLoadTest1,5000);
+}
+on timer DownLoadTest1
+{
+     ClearCalibrationGaugeCommand();
+    mPru_Require.dlc = 8;
+    mPru_Require.byte(0) = 0x30;
+    mPru_Require.byte(1) = 0x08;
+    mPru_Require.byte(2) = 0x01;
+    mPru_Require.byte(3) =0x55 ;  
+    mPru_Require.byte(4) =0x55 ;
+    mPru_Require.byte(5) =0x55 ;  
+    mPru_Require.byte(6) =0x55 ;
+    mPru_Require.byte(7) = 0x55;  
+    output(mPru_Require); 
+  settimer(DownLoadTest,5000);
+}
+on start
+{
+  //byte  productiondata[14] = {1,2,3,4,5,6,7,8,9,0,1,2,3,4};
+	PutValue(evInputRes,InputRes[ResCalTo]);
+  // speed  
+  //Motor[0].RealValueStartAdd = 0x78;
+  //Motor[0].GaugeStepStartAdd = 0x7E;
+  Motor[0].len = 2;
+  Motor[0].num = 0;
+  // tacho
+  //Motor[1].RealValueStartAdd = 0x58;
+  //Motor[1].GaugeStepStartAdd = 0x64;
+  Motor[1].len = 2;
+  Motor[1].num = 0;
+  //  fuel
+  Motor[2].RealValueStartAdd = 0xBA;
+  Motor[2].GaugeStepStartAdd = 0xCE;
+  Motor[2].len = 2;
+  Motor[2].num = 0;
+
+  //  Power
+  //Motor[4].RealValueStartAdd = 0xBA;
+  //Motor[4].GaugeStepStartAdd = 0xCE;
+  Motor[4].len = 2;
+  Motor[4].num = 0;  
+  //  SOC
+  //Motor[5].RealValueStartAdd = 0xBA;
+  //Motor[5].GaugeStepStartAdd = 0xCE;
+  Motor[5].len = 2;
+  Motor[5].num = 0;    
+  
+  //putValue(evProductionReadandWritex_Data,productiondata);
+  putValue(evProductionDate_Type,0);
+}
+
+on timer CalibrationGaugedelaytimer
+{
+    ClearCalibrationGaugeCommand();
+    mPru_Require.dlc = 8;
+  
+    mPru_Require.byte(0) = 0x1B;
+    mPru_Require.byte(1) = 0x00;
+    mPru_Require.byte(2) = 0x01;
+    mPru_Require.byte(3) = getValue(evCalibrationGaugeNum);  
+    mPru_Require.byte(4) = CalibrationCheckToPoint;
+    output(mPru_Require); 
+    GiveCalibrationDataFlag = 1;
+}
+
+on timer FuelCalibrationGaugedelaytimer
+{
+    ClearCalibrationGaugeCommand();
+    mPru_Require.dlc = 8;
+  
+    mPru_Require.byte(0) = 0x1B;
+    mPru_Require.byte(1) = 0x00;
+    mPru_Require.byte(2) = 0x00;
+    mPru_Require.byte(3) = 0x00;  
+    mPru_Require.byte(4) = FuelCalibrationCheckToPoint;
+    output(mPru_Require); 
+}
+
+void ClearCalibrationGaugeCommand(void)
+{
+  byte i;
+	for(i=0;i<8;i++)
+  {
+    mPru_Require.byte(i) = 0xAA;
+  }
+}
+
+on envVar evCalibrationGaugeNum
+{
+    if(GetValue(evCalibrationGaugeNum) != 0xFF)
+    {
+      //read eeprom step
+      CalibrationCheckToPoint = 0;
+      ClearCalibrationGaugeCommand();
+      mPru_Require.dlc = 8;      
+
+      mPru_Require.byte(0) = 0x1B;
+      mPru_Require.byte(1) = 0x00;
+      mPru_Require.byte(2) = 0x01;
+      mPru_Require.byte(3) = getValue(this)+0x40;
+  
+      output(mPru_Require); 
+    }
+}
+
+on envVar evTestGaugeNum
+{
+    if(GetValue(evTestGaugeNum)!= 0xFF)
+    {
+      TestCheckToPoint = 0;
+      ClearCalibrationGaugeCommand();
+      mPru_Require.dlc = 8;
+      mPru_Require.byte(0) = 0x30;
+      mPru_Require.byte(1) = 0x01;
+      mPru_Require.byte(2) = getValue(evTestGaugeNum) + 0x10;
+      mPru_Require.byte(3) = getValue(evTestGaugeNumdata)>>8;
+      mPru_Require.byte(4) = getValue(evTestGaugeNumdata);
+      output(mPru_Require);  
+      PutValue(evTestGaugeNumdata,(mPru_Require.byte(3) << 8) +mPru_Require.byte(4) );
+      TestCheckToPoint ++ ;
+    }
+}
+
+on envVar evCalibrationGaugeNumPass
+{
+  if(GetValue(this) == 1)
+  {
+    ClearCalibrationGaugeCommand();
+    mPru_Require.dlc = 8;    
+    mPru_Require.byte(0) = 0x1B;
+    mPru_Require.byte(1) = 0x01;
+    mPru_Require.byte(2) = 0x01;
+    mPru_Require.byte(3) = getValue(evCalibrationGaugeNum);
+    mPru_Require.byte(4) = CalibrationCheckToPoint;
+    mPru_Require.byte(5) = getValue(evCalibrationGaugeNumStep) >> 8; 
+    mPru_Require.byte(6) = getValue(evCalibrationGaugeNumStep) ;  
+    output(mPru_Require);
+   
+    CalibrationCheckToPoint ++;
+    if(CalibrationCheckToPoint >= (Motor[getValue(evCalibrationGaugeNum)].num))
+    {
+      CalibrationCheckToPoint = 0;
+    }
+    setTimer(CalibrationGaugedelaytimer,100);
+  }
+}
+
+on envVar evCalibrationGaugeNumStep
+{
+  if(GiveCalibrationDataFlag == 1)
+  {
+    GiveCalibrationDataFlag = 0;
+  }
+  else
+  {
+    if(CalibrationCheckStepFinish)
+    {
+      CalibrationCheckStepFinish = 0;
+      ClearCalibrationGaugeCommand();
+      mPru_Require.dlc = 8;
+      
+      mPru_Require.byte(0) = 0x30;
+      mPru_Require.byte(1) = 0x01;
+      mPru_Require.byte(2) = getValue(evCalibrationGaugeNum);
+      
+      mPru_Require.byte(3) = getValue(evCalibrationGaugeNumStep) >> 8;
+      mPru_Require.byte(4) = getValue(evCalibrationGaugeNumStep);   
+      
+      output(mPru_Require);       
+    }    
+  }
+}
+
+on envVar evTestGaugeNumPass
+{
+  if(GetValue(this) == 1)
+  {
+      ClearCalibrationGaugeCommand();
+      mPru_Require.dlc = 8;
+      mPru_Require.byte(0) = 0x30;
+      mPru_Require.byte(1) = 0x01;
+      mPru_Require.byte(2) = getValue(evTestGaugeNum) + 0x10;
+      mPru_Require.byte(3) = getValue(evTestGaugeNumdata)>>8 ;
+      mPru_Require.byte(4) = getValue(evTestGaugeNumdata);
+      output(mPru_Require); 
+      PutValue(evTestGaugeNumdata,(mPru_Require.byte(3) << 8) +mPru_Require.byte(4) );
+      TestCheckToPoint ++ ;
+      if(TestCheckToPoint >= (Motor[getValue(evTestGaugeNum)].num))
+      {
+        TestCheckToPoint = 0;
+      }
+  }
+}
+
+on envVar evFuelGaugeCalibration
+{
+  if(getValue(this) == 1)
+  {
+      //read eeprom Fuel
+      FuelCalibrationCheckToPoint = 0;
+      ClearCalibrationGaugeCommand();
+      mPru_Require.dlc = 8;      
+
+      mPru_Require.byte(0) = 0x1B;
+      mPru_Require.byte(1) = 0x00;
+      mPru_Require.byte(2) = 0x00;
+      mPru_Require.byte(3) = 0x40;
+  
+      output(mPru_Require); 
+  }
+}
+
+on envVar evStartReadyCorrect
+{
+  if(getValue(this) == 1)
+  {
+    if(getValue(evIsReadyCorrect) == 0)
+    {
+        StartRxGaugeBuff = 1;
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x23;
+        mPru_Require.byte(1) = ReadEepTo >> 8 ;
+        mPru_Require.byte(2) = ReadEepTo;
+        mPru_Require.byte(3) = 7;
+        
+        output(mPru_Require);
+    }
+  }
+}
+
+on envVar evEnterSecretKey1
+{
+    if(getValue(this) == 1)
+    {
+       ClearCalibrationGaugeCommand();
+       mPru_Require.dlc = 8;
+       mPru_Require.byte(0) = PruCheckSecurity1[0];
+       mPru_Require.byte(1) = PruCheckSecurity1[1];
+       mPru_Require.byte(2) = PruCheckSecurity1[2];
+       mPru_Require.byte(3) = PruCheckSecurity1[3];
+       mPru_Require.byte(4) = PruCheckSecurity1[4];
+       mPru_Require.byte(5) = PruCheckSecurity1[5];
+       mPru_Require.byte(6) = PruCheckSecurity1[6];
+       mPru_Require.byte(7) = PruCheckSecurity1[7];
+       output(mPru_Require);
+    }
+}
+
+on envVar evEnterSecretKey2
+{
+   if(getValue(this) == 1)
+   {
+       ClearCalibrationGaugeCommand();
+       mPru_Require.dlc = 8;
+       mPru_Require.byte(0) = PruCheckSecurity2[0];
+       mPru_Require.byte(1) = PruCheckSecurity2[1];
+       mPru_Require.byte(2) = PruCheckSecurity2[2];
+       mPru_Require.byte(3) = PruCheckSecurity2[3];
+       mPru_Require.byte(4) = PruCheckSecurity2[4];
+       mPru_Require.byte(5) = PruCheckSecurity2[5];
+       mPru_Require.byte(6) = PruCheckSecurity2[6];
+       mPru_Require.byte(7) = PruCheckSecurity2[7];
+       output(mPru_Require);
+   }
+}
+
+on envVar evTestCurrent
+{
+    if(getValue(this) == 1)
+    {
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x12;
+        mPru_Require.byte(1) = 0x33;
+        mPru_Require.byte(2) = 0x5A;
+        output(mPru_Require);
+    }
+}
+
+on message Pru_Respond
+{
+    word key_ADC;
+    byte i;
+    if(this.byte(0) == 0x61)  //ReadAnalogSignal
+    {
+        if(this.byte(1) == 0x01 )
+        {            
+            ReadFuelResData[ReadFuelResCnt] = (this.byte(2) << 8) + this.byte(3);
+            ReadFuelResCnt ++; 
+            ReadFuelEEp = 1;
+            if(ReadFuelResCnt < 6)
+            {
+                ClearCalibrationGaugeCommand();
+                mPru_Require.dlc = 8;
+                mPru_Require.byte(0) = 0x21;
+                mPru_Require.byte(1) = 0x01;
+                output(mPru_Require);                            
+            }
+            else 
+            {
+                ReadFuelResFinish = 0;
+                ReadFuelResCnt = 0;
+                FuelRes_Filter = 0;
+                for(i=0;i<6;i++)
+                {
+                    FuelRes_Filter += ReadFuelResData[i];
+                    ReadFuelResData[i] = 0;
+                } 
+                FuelRes_Filter /= 6;
+                putValue( evReadFuelResistanceData , FuelRes_Filter);              
+            }
+         }
+        else if(this.byte(1) == 0x11 )
+        {
+           putValue( evReadPowerVoltageData , (this.byte(2) << 8) + this.byte(3));        
+        }
+        else if(this.byte(1) == 0x21 )
+        {
+           putValue( evReadillData , (this.byte(2) << 8) + this.byte(3));                  
+        }
+        else if(this.byte(1) == 0x41 )
+        {
+           EEpRxdata[0] = this.byte(2);
+           EEpRxdata[1] = this.byte(3); 
+           EEpRxdata[2] = this.byte(4);
+           putValue( evReadPinData ,EEpRxdata ,3 );                  
+        }
+    }
+    else if(this.byte(0) == 0x5A)   //ReadECUID
+    {
+        if(this.byte(1) == 0x80)
+        {
+            putValue(evHardVertion, (this.byte(2) << 8) + this.byte(3));
+            putValue(evSoftVertion, (this.byte(4) << 8) + this.byte(5));
+        }
+        else if(this.byte(1) == 0x81)
+        {
+            putValue(evSW_Time,(this.byte(2) << 24) + (this.byte(3) << 16) +(this.byte(4) << 8)+ this.byte(5));
+        }
+        else if(this.byte(1) == 0x82)
+        {
+            putValue(evMainMCUChecksum,(this.byte(3) << 8) +(this.byte(4)));
+        }
+        else if(this.byte(1) == 0x83)
+        {
+            putValue(evEEPROMVertion, (this.byte(2) << 8) + this.byte(3));
+        }  
+        else if(this.byte(1) == 0x84)
+        {
+            putValue(evManufactureTime,(this.byte(2) << 16) + (this.byte(3) << 8) + this.byte(4));
+        }  
+        else if(this.byte(1) == 0x85)
+        {
+            putValue(evFlash_CheckSum,(this.byte(2) << 8) + this.byte(3) );
+        }
+        else if(this.byte(1) == 0x86)
+        {
+            putValue(evSlaveMCUChecksum,(this.byte(2) << 8) + this.byte(3) );
+        }
+    }
+/************ read eep  ******************************************/
+    else if(this.byte(0) == 0x63)
+    {
+      if(ReadFuelEEp == 1)
+      {
+        //Write("errorActive: ReadFuelEEp=%d",ReadFuelEEp);
+        ReadFuelEEp = 0; //this.byte(2)
+        //putValue(evFuelEepStore,(((int)this.byte(1)<< 8)+this.byte(2)));//(((int)this.byte(1)<< 8)+this.byte(2))
+      }
+      else if(StartRxGaugeBuff == 0)
+      {
+        for(Rxdatatempcount = 0;Rxdatatempcount < getValue(evReadEEpLen);Rxdatatempcount++)
+        {
+            EEpRxdata[Rxdatatempcount] = this.byte(1 + Rxdatatempcount);
+        }
+        putValue(evReadEEpRxData, EEpRxdata, getValue(evReadEEpLen));    
+      }
+      else
+      {
+        for(Rxdatatempcount = 0;Rxdatatempcount < 7;Rxdatatempcount++)
+        {
+          RxEepBuffer[ReadEepTo] = this.byte(1 + Rxdatatempcount);
+          ReadEepTo ++;
+        }
+        if(ReadEepTo >=600)
+        {
+          StartRxGaugeBuff = 0;
+          putValue(evIsReadyCorrect,1);
+        }
+        else
+        {
+          ClearCalibrationGaugeCommand();
+          mPru_Require.dlc = 8;
+          mPru_Require.byte(0) = 0x23;
+          mPru_Require.byte(1) = ReadEepTo >> 8 ;
+          mPru_Require.byte(2) = ReadEepTo;
+          mPru_Require.byte(3) = 7;
+          
+          output(mPru_Require);
+        }
+      }
+    }
+    else if((this.byte(0) == 0x7c)&&(this.byte(1) == 0x04))
+    {
+      copeEepSecurity[0] = this.byte(2);
+      copeEepSecurity[1] = this.byte(3);
+      copeEepSecurity[2] = this.byte(4);
+      copeEepSecurity[3] = this.byte(5);
+      
+    }
+/*******************   key   ****************************/
+    else if((this.byte(0) == 0x70)&&(this.byte(1) == 0x05))
+    {
+      /*
+        if(this.byte(2)!=0 || this.byte(3)!=0)
+        {
+          key_ADC = (this.byte(2)<<8) + this.byte(3);
+          putValue(evRxK0,key_ADC);             
+        }
+        else
+        {
+          putValue(evRxK0,0);  
+        }*/
+        if(this.byte(2)!=0)
+        {
+          putValue(evRxK1,this.byte(2));             
+        }
+        else
+        {
+          putValue(evRxK1,0);  
+        }   
+    }
+    else if((this.byte(0) == 0x7D))
+    {
+      if(ReadFuelEEp == 1)
+      {
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8; 
+        mPru_Require.byte(0) = 0x23;
+        mPru_Require.byte(1) = (byte)((ResCalStartAdd + (ResCalTo * ResCalLen)) >> 8);
+        mPru_Require.byte(2) = (byte)((ResCalStartAdd + (ResCalTo * ResCalLen)));
+        mPru_Require.byte(3) = ResCalLen;
+        
+        output(mPru_Require);
+        
+        ResCalTo = ResCalTo + 1;
+        if(ResCalTo >= ResCalnum)
+        {
+          ResCalTo = 0;
+        }
+        PutValue(evInputRes,InputRes[ResCalTo]);
+      }
+    }
+    //control the Gauge move
+    else if(this.byte(0) == 0x70)   
+    {
+      if(this.byte(1) == 0x01)  
+      {
+        if(this.byte(2) == 0x00) 
+        {
+        }
+        else if(this.byte(2) == 0x01) //step finish
+        {
+          CalibrationCheckStepFinish = 1;
+        }
+      }      
+    }
+    
+    //read step motor calibrate data
+    else if(this.byte(0) == 0x5B)   
+    {
+      if(this.byte(1) == 0x00)   //read data
+      {
+        if(this.byte(2) == 0x00) //ADC
+        {
+          if(this.byte(3) >= Pru_ADC_Value_Fuel && this.byte(3) < Pru_ADC_Value_FuelMax)  //get the step
+          {
+            PutValue(evFuelEepStore,(this.byte(5) << 8) + this.byte(6));            
+          }
+          else if(this.byte(3) >= Pru_ADC_Len_Fuel ||this.byte(3) < Pru_ADC_Len_FuelMax)  //get the length
+          {
+            if(this.byte(3) == Pru_ADC_Len_Fuel)
+            {
+                ResCalnum = this.byte(4);  
+            }
+      
+            //read the resistance value
+            mPru_Require.byte(0) = 0x1B;
+            mPru_Require.byte(1) = 0x00;
+            mPru_Require.byte(2) = 0x00;
+            mPru_Require.byte(3) = 0x00;
+            mPru_Require.byte(4) = CalibrationCheckToPoint;
+            output(mPru_Require); 
+            GiveCalibrationDataFlag = 1;       
+          }
+
+        }
+        else if(this.byte(2) == 0x01) //Gauge 
+        {
+          if(this.byte(3) >= Pru_Step_SpeedoMeter && this.byte(3) < Pru_Step_MeterMax)  //get the step
+          {
+            PutValue(evCalibrationGaugeNumStep,(this.byte(5) << 8) + this.byte(6));  
+            //send the SM steps
+            ClearCalibrationGaugeCommand();
+            mPru_Require.dlc = 8;
+            mPru_Require.byte(0) = 0x30;
+            mPru_Require.byte(1) = 0x01;
+            mPru_Require.byte(2) = getValue(evCalibrationGaugeNum);
+            mPru_Require.byte(3) = getValue(evCalibrationGaugeNumStep) >> 8;
+            mPru_Require.byte(4) = getValue(evCalibrationGaugeNumStep);
+            output(mPru_Require);           
+          }
+          else if(this.byte(3) >= Pru_Len_SpeedoMeter ||this.byte(3) < Pru_Len_MeterMax)  //get the length
+          {
+            if(this.byte(3) == Pru_Len_SpeedoMeter)
+            {
+              Motor[0].num = this.byte(4);  
+            }
+            else if(this.byte(3) == Pru_Len_TachoMeter)
+            {
+              Motor[1].num = this.byte(4);  
+            }
+            else if(this.byte(3) == Pru_Len_Power)
+            {
+              Motor[4].num = this.byte(4);  
+            }
+      
+            //read the motor step
+            mPru_Require.byte(0) = 0x1B;
+            mPru_Require.byte(1) = 0x00;
+            mPru_Require.byte(2) = 0x01;
+            mPru_Require.byte(3) = getValue(evCalibrationGaugeNum);
+            mPru_Require.byte(4) = CalibrationCheckToPoint;
+            output(mPru_Require); 
+            GiveCalibrationDataFlag = 1;
+            //PutValue(evCalibrationGaugeNumStep,(mPru_Require.byte(3) << 8) + mPru_Require.byte(4));                   
+          }
+        }
+      }      
+    }
+    /////////////////// write the production data /////////////////////////
+    else if(this.byte(0) == 0x5C)   
+    {
+      if(this.byte(1) == ProNum_ClusterLabelInfo) 
+      {    
+        if(0 == this.byte(2)) 
+        {
+          ClearCalibrationGaugeCommand();
+          mPru_Require.dlc = 8;
+          mPru_Require.byte(0) = 0x1C;
+          mPru_Require.byte(1) = getValue(evProductionDate_Type);
+          mPru_Require.byte(2) = PruPruductionDataCnt / 5;
+          for(i=3;i<8;i++)
+          {
+            mPru_Require.byte(i) = PruPruductionData[PruPruductionDataCnt];
+            PruPruductionDataCnt++;
+          }
+          output(mPru_Require);         
+        }
+        else if(1 == this.byte(2)) 
+        {
+          if(this.dlc == 3)
+          {
+            write("Date write is OK");
+            PruClusterLabelInfoComSequency = 0;
+            PruPruductionDataCnt = 0;            
+          }
+          else if(this.dlc >= 4)
+          {
+            ClearCalibrationGaugeCommand();
+            mPru_Require.dlc = 8;
+            mPru_Require.byte(0) = 0x1C;
+            mPru_Require.byte(1) = getValue(evProductionDate_Type);
+            mPru_Require.byte(2) = PruPruductionDataCnt / 5; 
+            for(i=3;i<7;i++)
+            {
+              mPru_Require.byte(i) = PruPruductionData[PruPruductionDataCnt];
+              PruPruductionDataCnt++;
+            }
+            output(mPru_Require);               
+          }      
+        }  
+        else if(2 == this.byte(2)) 
+        {
+          write("Date Send is OK");
+        }
+        else
+        {
+          PruClusterLabelInfoComSequency = 0;
+          PruPruductionDataCnt = 0;
+        }     
+      }
+    	else if(this.byte(1) < ProNum_Max)
+    	{
+        if(1 == this.byte(2))
+        {
+          write("Date write is OK");
+        }
+        else
+        {
+          write("Date write is NOK");
+        }
+    	}
+    	else
+    	{
+    	}      
+    }
+
+    /////////////////// Read the production data /////////////////////////
+    else if(this.byte(0) == 0x5D)   
+    {
+      if(this.byte(1) == ProNum_ClusterLabelInfo) 
+      {    
+        if(0 == this.byte(2)) 
+        {
+          //write("data len=%d",PruPruductionDataCnt);
+          for(i=3;i<8;i++)
+          {
+            //write("data%d=%d",i,this.byte(i));
+            PruPruductionData[PruPruductionDataCnt] = this.byte(i);
+            //write("data%d=%d",PruPruductionDataCnt,PruPruductionData[PruPruductionDataCnt]);            
+            PruPruductionDataCnt++;
+          }          
+          ClearCalibrationGaugeCommand();
+          mPru_Require.dlc = 8;
+          mPru_Require.byte(0) = 0x1D;
+          mPru_Require.byte(1) = getValue(evProductionDate_Type);
+          mPru_Require.byte(2) = PruPruductionDataCnt / 5;
+          output(mPru_Require);         
+        }
+        else if(1 == this.byte(2)) 
+        {
+          for(i=3;i<8;i++)
+          {
+            //write("data%d=%d",i,this.byte(i));
+            PruPruductionData[PruPruductionDataCnt] = this.byte(i);
+            //write("data%d=%d",PruPruductionDataCnt,PruPruductionData[PruPruductionDataCnt]);            
+            PruPruductionDataCnt++;
+          }      
+          ClearCalibrationGaugeCommand();
+          mPru_Require.dlc = 8;
+          mPru_Require.byte(0) = 0x1D;
+          mPru_Require.byte(1) = getValue(evProductionDate_Type);
+          mPru_Require.byte(2) = PruPruductionDataCnt / 5; 
+          output(mPru_Require);                    
+        }  
+        else if(2 == this.byte(2)) 
+        {
+          for(i=3;i<7;i++)
+          {
+            //write("data%d=%d",PruPruductionDataCnt,this.byte(i)); 
+            PruPruductionData[PruPruductionDataCnt] = this.byte(i);
+            PruPruductionDataCnt++;
+          }  
+          putValue(evProductionReadandWritex_Data,PruPruductionData,g_u8ProductionDataNumber[getValue(evProductionDate_Type)]);          
+          write("Date Read is OK");
+        }
+        else
+        {
+          PruClusterLabelInfoComSequency = 0;
+          PruPruductionDataCnt = 0;
+        }     
+      }
+    	else if(this.byte(1) < ProNum_Max)
+    	{
+        PruPruductionDataCnt = 0;
+        for(i=2;i<g_u8ProductionDataNumber[getValue(evProductionDate_Type)];i++)
+        {
+          //write("data%d=%d",PruPruductionDataCnt,this.byte(i)); 
+          PruPruductionData[PruPruductionDataCnt] = this.byte(i);
+          PruPruductionDataCnt++;
+        }  
+        putValue(evProductionReadandWritex_Data,PruPruductionData,g_u8ProductionDataNumber[getValue(evProductionDate_Type)]);          
+        write("Date Read is OK");
+    	}
+    	else
+    	{
+    	}      
+    }
+
+
+    
+    
+}
+
+on envVar evReadVertion
+{
+    if(getValue(this) == 1)
+    {
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x1A;
+        mPru_Require.byte(1) = 0x80;
+        output(mPru_Require);
+    }
+}
+
+on envVar evReadSWReleasedDate
+{
+    if(getValue(this) == 1)
+    {
+        ReadType = 0x1A;
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x1A;
+        mPru_Require.byte(1) = 0x81;
+        output(mPru_Require);
+    }	
+}
+
+on envVar evReadEEPROMVertion
+{
+    if(getValue(this) == 1)
+    {
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x1A;
+        mPru_Require.byte(1) = 0x83;
+        output(mPru_Require);
+    }	
+}
+
+on envVar evReadManufaturingDate
+{
+    if(getValue(this) == 1)
+    {
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x1A;
+        mPru_Require.byte(1) = 0x84;
+        output(mPru_Require);
+    }	
+}
+
+on envVar evReadEEpEnsure
+{
+    if(getValue(this) == 1)
+    {
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x23;
+        mPru_Require.byte(1) = getValue(evReadEEpAdd) >> 8 ;
+        mPru_Require.byte(2) = getValue(evReadEEpAdd);
+        mPru_Require.byte(3) = getValue(evReadEEpLen);
+        
+        output(mPru_Require);
+    }
+}
+
+on envVar evWriteEEpEnsure
+{
+    if(getValue(this) == 1)
+    {
+        ReadType = 0x3D;
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8 ;
+        mPru_Require.byte(0) = 0x3d;
+        mPru_Require.byte(1) = getValue(evWriteEEpAdd) >> 8 ;
+        mPru_Require.byte(2) = getValue(evWriteEEpAdd);
+        if(getValue(evWriteEEpLen) >4 )
+        {
+          mPru_Require.byte(3) = 4;
+        }
+        else
+        {
+          mPru_Require.byte(3) = getValue(evWriteEEpLen);
+        }
+        getValue(evWriteEEpData,EEpTxdata);
+        for(Txdatatempcount = 0; Txdatatempcount < mPru_Require.byte(3);Txdatatempcount ++)
+        {
+          mPru_Require.byte(4 + Txdatatempcount)  = EEpTxdata[Txdatatempcount];      
+        }
+       // mPru_Require.dlc = 4 + mPru_Require.byte(3); 
+         
+        output(mPru_Require);
+    }
+}
+
+on envVar evChangeODO
+{
+      if(getValue(this) == 1)
+      {
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x3C;
+        mPru_Require.byte(1) = 0x03;
+        mPru_Require.byte(2) = getValue(evChangeODOdata) >> 16 ;
+        mPru_Require.byte(3) = getValue(evChangeODOdata) >> 8;
+        mPru_Require.byte(4) = getValue(evChangeODOdata) ;
+        
+        output(mPru_Require);
+      }
+}
+
+on envVar evStressTest
+{
+      if(getValue(this) == 1)
+      {
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x3C;
+        mPru_Require.byte(1) = 0x01;
+        mPru_Require.byte(2) = getValue(evStressTest_time) >> 8 ;
+        mPru_Require.byte(3) = getValue(evStressTest_time) ;
+        
+        output(mPru_Require);
+      }
+}
+
+on envVar evStressTestExit
+{
+      if(getValue(this) == 1)
+      {
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x3C;
+        mPru_Require.byte(1) = 0x06;  
+        output(mPru_Require);
+      }
+}
+
+on envVar evFactoryReset
+{
+    if(getValue(this) == 1)
+    {
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x3C;
+        mPru_Require.byte(1) = 0x02;
+        output(mPru_Require);
+    }
+}
+
+on envVar evCopyEepResq
+{ 
+  if(getValue(this) == 1)
+  {
+    ClearCalibrationGaugeCommand();
+    mPru_Require.dlc = 8;
+    mPru_Require.byte(0) = 0x3C;
+    mPru_Require.byte(1) = 0x04;
+    output(mPru_Require);
+  }
+}
+
+on envVar evCopyROMToEEp
+{
+    if(getValue(this) == 1)
+    {
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x3C;
+        mPru_Require.byte(1) = 0x05;
+        mPru_Require.byte(2) = copeEepSecurity[0];
+        mPru_Require.byte(3)  = copeEepSecurity[1];
+        mPru_Require.byte(4)  = copeEepSecurity[2];
+        mPru_Require.byte(5)  = copeEepSecurity[3];
+      
+        output(mPru_Require);
+    }
+}
+
+on envVar evResetECU
+{
+    if(getValue(this) == 1)
+    {
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x11;
+        mPru_Require.byte(1) = 0x01;
+        output(mPru_Require);
+    }
+}
+
+on envVar evReadPowerVoltage
+{
+    if(getValue(this) == 1)
+    {
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x21;
+        mPru_Require.byte(1) = 0x11;
+        output(mPru_Require);
+    }
+}
+
+on envVar evReadill
+{
+    if(getValue(this) == 1)
+    {
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x21;
+        mPru_Require.byte(1) = 0x21;
+        output(mPru_Require);
+    }    
+}
+
+on envVar evOutPutFre
+{
+    if(getValue(this) == 1)
+    {
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x21;
+        mPru_Require.byte(1) = 0x31;
+        output(mPru_Require);
+    }    
+}
+
+on envVar evReadPin
+{
+    if(getValue(this) == 1)
+    {
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x21;
+        mPru_Require.byte(1) = 0x41;
+        output(mPru_Require);
+    }    
+}
+
+on envVar evReadFuelResistance
+{
+    byte i;
+    if(getValue(this) == 1 && ReadFuelResFinish == 0)
+    {
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x21;
+        mPru_Require.byte(1) = 0x01;
+        output(mPru_Require);
+        ReadFuelResCnt = 0;
+        FuelRes_Filter = 0;
+        for(i=0;i<6;i++)
+        {
+           ReadFuelResData[i] = 0;
+        }
+        ReadFuelResFinish = 1;
+    }
+}
+
+on envVar evUnlightLED
+{
+    if(getValue(this) == 1)
+    {
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x30;
+        mPru_Require.byte(1) = 0x00;
+        mPru_Require.byte(2) = getValue(evLEDNum);
+        mPru_Require.byte(3) = 0x00;
+        output(mPru_Require);
+    }
+}
+
+on envVar evLightLED
+{
+    if(getValue(this) == 1)
+    {
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x30;
+        mPru_Require.byte(1) = 0x00;
+        mPru_Require.byte(2) = getValue(evLEDNum);
+        mPru_Require.byte(3) = 0x01;
+        output(mPru_Require);
+    }
+}
+
+on envVar evStepNumSet
+{
+    if(getValue(this) == 1)
+    {
+            
+    }
+}
+
+on envVar evGaugeValueSet
+{
+    if(getValue(this) == 1)
+    {
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x30;
+        mPru_Require.byte(1) = 0x01;
+      //  mPru_Require.byte(2) = getValue(evGaugeNum)+ 0x10;
+        mPru_Require.byte(3) = getValue(evGaugeValue) >> 8;
+        mPru_Require.byte(4) = getValue(evGaugeValue);
+        output(mPru_Require);              
+    }
+}
+
+on envVar evMotorZeroReset
+{
+    if(getValue(this) == 1)
+    {
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x30;
+        mPru_Require.byte(1) = 0x01;
+        mPru_Require.byte(2) = 0x20;
+        mPru_Require.byte(3) = 0x00;
+        output(mPru_Require);              
+    }
+}
+
+on envVar evMotorPinContral
+{
+    ClearCalibrationGaugeCommand();
+    mPru_Require.dlc = 8;
+    mPru_Require.byte(0) = 0x30;
+    mPru_Require.byte(1) = 0x01;
+    mPru_Require.byte(2) = 0x30;
+    mPru_Require.byte(3) = getValue(this);
+    output(mPru_Require);   
+}
+
+on envVar evMotorPinOutDataSet
+{
+    if(getValue(this) == 1)
+    {
+      ClearCalibrationGaugeCommand();
+      mPru_Require.dlc = 8;
+      mPru_Require.byte(0) = 0x30;
+      mPru_Require.byte(1) = 0x01;
+      mPru_Require.byte(2) = 0x31;
+      getValue(evMotorPinOutData,PinOutdata);
+      mPru_Require.byte(3) = PinOutdata[0];
+      mPru_Require.byte(4) = PinOutdata[1];
+      mPru_Require.byte(5) = PinOutdata[2];
+      mPru_Require.byte(6) = PinOutdata[3];
+      output(mPru_Require);
+    }
+}
+
+on envVar evLCDStateSet
+{
+    if(getValue(this) == 1)
+    {
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x30;
+        mPru_Require.byte(1) = 0x03;
+        mPru_Require.byte(2) = getValue(evLCDState);
+        mPru_Require.byte(3) = 0x01;
+        output(mPru_Require);
+    }
+}
+
+on envVar evLCDStateClr
+{
+    if(getValue(this) == 1)
+    {
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x30;
+        mPru_Require.byte(1) = 0x03;
+        mPru_Require.byte(2) = getValue(evLCDState);
+        mPru_Require.byte(3) = 0x00;
+        output(mPru_Require);
+    }
+}
+
+on envVar evBeepNum
+{
+    if(GetValue(evBeepNum) != 0xFF)
+    {
+      ClearCalibrationGaugeCommand();
+      mPru_Require.dlc = 8;      
+
+      mPru_Require.byte(0) = 0x30;
+      mPru_Require.byte(1) = 0x04;
+      mPru_Require.byte(2) = 0x00;
+      mPru_Require.byte(3) = getValue(this);
+  
+      output(mPru_Require); 
+    }
+}
+
+on envVar evBeep
+{
+    if(getValue(this) == 1)
+    {
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x30;
+        mPru_Require.byte(1) = 0x04;
+        mPru_Require.byte(2) = 0x00;
+        mPru_Require.byte(3) = 0x01;
+        output(mPru_Require);
+    }
+}
+
+on envVar evUnbeep
+{
+    if(getValue(this) == 1)
+    {
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x30;
+        mPru_Require.byte(1) = 0x04;
+        mPru_Require.byte(2) = 0x00;
+        mPru_Require.byte(3) = 0x00;
+        output(mPru_Require);
+    }
+}
+
+on envVar evKeyTest
+{
+    if(getValue(this) == 1)
+    {
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x30;
+        mPru_Require.byte(1) = 0x05;
+        output(mPru_Require);
+    }
+}
+
+on envVar evTestTFT
+{
+    if(getValue(this) == 1)
+    {
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x30;
+        mPru_Require.byte(1) = 0x02;
+        mPru_Require.byte(2) = getValue(evTestTFTtype);
+        mPru_Require.byte(3) = 0x01;
+        output(mPru_Require);
+    }
+}
+
+on envVar evSwitchOpen
+{
+    if(getValue(this) == 1)
+    {
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x30;
+        mPru_Require.byte(1) = 0x06;
+        mPru_Require.byte(2) = 0x01;
+        output(mPru_Require);
+    }
+}
+
+on envVar evSwitchClose
+{
+    if(getValue(this) == 1)
+    {
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x30;
+        mPru_Require.byte(1) = 0x06;
+        mPru_Require.byte(2) = 0x00;
+        output(mPru_Require);
+    }
+}
+
+on envVar evResCalNext
+{
+  if(GetValue(this) == 1)
+    {
+      ClearCalibrationGaugeCommand();
+      mPru_Require.dlc = 8;    
+      mPru_Require.byte(0) = 0x1B;
+      mPru_Require.byte(1) = 0x01;
+      mPru_Require.byte(2) = 0x00;
+      mPru_Require.byte(3) = 0x00;
+      mPru_Require.byte(4) = FuelCalibrationCheckToPoint;
+      mPru_Require.byte(5) = getValue(evReadFuelResistanceData) >> 8; 
+      mPru_Require.byte(6) = getValue(evReadFuelResistanceData) ;  
+      output(mPru_Require);
+     
+      FuelCalibrationCheckToPoint ++;
+      if(FuelCalibrationCheckToPoint >= ResCalnum)
+      {
+        FuelCalibrationCheckToPoint = 0;
+      }
+      setTimer(FuelCalibrationGaugedelaytimer,100);
+    }
+}
+
+on envVar evReadChecksum
+{
+     if(getValue(this) == 1)
+     {
+        ReadType = 0x1A;
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x1A;
+        mPru_Require.byte(1) = 0x82;
+        output(mPru_Require);
+     }
+}
+
+on envVar evHMIChecksum
+{
+     if(getValue(this) == 1)
+     {
+        ReadType = 0x1A;
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x1A;
+        mPru_Require.byte(1) = 0x85;
+        output(mPru_Require);
+     }
+}
+
+on envVar evAudioChecksum
+{
+     if(getValue(this) == 1)
+     {
+        ReadType = 0x1A;
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x1A;
+        mPru_Require.byte(1) = 0x86;
+        output(mPru_Require);
+     }
+}
+
+on envVar evEnsureChengeWorkTime
+{
+    if(getValue(this) == 1)
+    {
+      ClearCalibrationGaugeCommand();
+      mPru_Require.dlc = 8;
+      mPru_Require.byte(0) = 0x3C;
+      mPru_Require.byte(1) = 0x06;
+      mPru_Require.byte(2) = getValue(evChangeWorkTime) >> 16 ;
+      mPru_Require.byte(3) = getValue(evChangeWorkTime) >> 8;
+      mPru_Require.byte(4) = getValue(evChangeWorkTime) ;
+      
+      output(mPru_Require); 
+    }
+}
+
+on envVar evMotorFastPoint
+{
+     if(getValue(this) == 1)
+     {
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x30;
+        mPru_Require.byte(1) = 0x01;
+        mPru_Require.byte(2) = 0x40;
+        mPru_Require.byte(3) = 0x01;
+        output(mPru_Require);
+     }
+     else
+     {
+        ClearCalibrationGaugeCommand();
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x30;
+        mPru_Require.byte(1) = 0x01;
+        mPru_Require.byte(2) = 0x40;
+        mPru_Require.byte(3) = 0x00;
+        output(mPru_Require);        
+     }
+}
+
+on envVar evProductionDate_Type
+{
+  putValue(evProductionDate_Lenth,g_u8ProductionDataNumber[getValue(evProductionDate_Type)]);
+}
+
+on envVar evProductionReadandWritex_Data
+{
+  PruPruductionDataNum = getValue(this,PruPruductionData);
+  //write("%d",PruPruductionDataNum);
+}
+
+on envVar evProductionDate_Write
+{
+  byte i;
+  byte dataLen;
+  if(getValue(this) == 1)
+  {
+    ClearCalibrationGaugeCommand();
+    dataLen = g_u8ProductionDataNumber[getValue(evProductionDate_Type)];
+    if(PruPruductionDataNum == dataLen)
+    {
+      if(ProNum_ClusterLabelInfo == getValue(evProductionDate_Type))
+      {
+        PruPruductionDataCnt = 0;
+        PruClusterLabelInfoComSequency = 0;
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x1C;
+        mPru_Require.byte(1) = getValue(evProductionDate_Type);
+        mPru_Require.byte(2) = PruPruductionDataCnt / 5;
+        for(i=3;i<8;i++)
+        {
+          mPru_Require.byte(i) = PruPruductionData[PruPruductionDataCnt];
+          PruPruductionDataCnt++;
+        }        
+      }
+      else
+      {
+        PruPruductionDataCnt = 0;
+        PruClusterLabelInfoComSequency = 0;
+        mPru_Require.dlc = 8;
+        mPru_Require.byte(0) = 0x1C;
+        mPru_Require.byte(1) = getValue(evProductionDate_Type);
+        for(i=0;i<dataLen;i++)
+        {
+          mPru_Require.byte(i+2) = PruPruductionData[PruPruductionDataCnt];
+          PruPruductionDataCnt++;
+        }        
+      }
+      output(mPru_Require);      
+    }
+    else
+    {
+      write("Please check write data lenth");
+    }
+  }  
+}
+
+
+on envVar evProductionDate_Read
+{
+  if(getValue(this) == 1)
+  {
+    ClearCalibrationGaugeCommand();
+    if(ProNum_ClusterLabelInfo == getValue(evProductionDate_Type))
+    {
+      PruPruductionDataCnt = 0;
+      PruClusterLabelInfoComSequency = 0;
+      mPru_Require.dlc = 8;
+      mPru_Require.byte(0) = 0x1D;
+      mPru_Require.byte(1) = getValue(evProductionDate_Type);  
+      mPru_Require.byte(2) = 0x00;
+      output(mPru_Require);
+    }
+    else
+    {
+      PruPruductionDataCnt = 0;
+      PruClusterLabelInfoComSequency = 0;
+      mPru_Require.dlc = 8;
+      mPru_Require.byte(0) = 0x1D;
+      mPru_Require.byte(1) = getValue(evProductionDate_Type);    
+      output(mPru_Require);      
+    }
+  }  
+}
+
+
+
+
+
+

@@ -1,0 +1,260 @@
+VERSION ""
+
+
+NS_ : 
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_:
+VAL_TABLE_ vt_ProductionDataType 21 "ProNum_Max" 20 "ProNum_StressTestTime" 19 "ProNum_StressTestFlag" 18 "ProNum_ProDownload" 17 "ProNum_StatusPQC" 16 "ProNum_StatusEOL" 15 "ProNum_StatusAOI" 14 "ProNum_statusStress" 13 "ProNum_StatusPointer" 12 "ProNum_StatusFCT" 11 "ProNum_StatusICT" 10 "ProNum_StatusCombi" 9 "ProNum_StatusPCB" 8 "ProNum_CombiInfo" 7 "ProNum_ClusterProdYear" 6 "ProNum_ClusterProdMonth" 5 "ProNum_ClusterProdDay" 4 "ProNum_SWRelease" 3 "ProNum_HWRelease" 2 "ProNum_PCBPartNo" 1 "ProNum_ClusterTypeNo" 0 "ProNum_ClusterLabelInfo" ;
+VAL_TABLE_ vt_YesOrNo 1 "YES" 0 "NO" ;
+VAL_TABLE_ vt_GaugeNum 5 "RR Motor" 4 "FR Motor" 32 "NULL" 3 "Temp Motor" 2 "Fuel Motor" 1 "Tacho Motor" 0 "Speed Motor" ;
+VAL_TABLE_ vt_LCDState 4 "Label Display" 3 "Vertical Display" 2 "Horizontal Display" 1 "All Display" ;
+
+
+BO_ 1714 Pru_Respond: 8 Vector__XXX
+ SG_ Sig_Pru_Res : 7|16@0+ (1,0) [0|0] "" Vector__XXX
+
+BO_ 1712 Pru_Require: 8 Vector__XXX
+
+
+
+EV_ evStressTestExit: 0 [0|0] "" 0 1 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evAudioChecksum: 0 [0|0] "" 0 2 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evHMIChecksum: 0 [0|0] "" 0 3 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evFuelGaugeCalibration: 0 [0|0] "" 0 4 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evProductionDate_Lenth: 0 [0|0] "" 0 5 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evProductionDate_Read: 0 [0|0] "" 0 6 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evProductionDate_Write: 0 [0|0] "" 0 7 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evProductionDate_Type: 0 [0|0] "" 21 8 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evProductionReadandWritex_Data: 0 [0|0] "byte" 0 9 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evManufactureTime: 0 [0|0] "" 0 10 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evReadManufaturingDate: 0 [0|0] "" 0 11 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evEEPROMVertion: 0 [0|0] "" 0 12 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evReadEEPROMVertion: 0 [0|0] "" 0 13 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evMotorFastPoint: 0 [0|1] "" 0 14 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evEnsureChengeWorkTime: 0 [0|0] "" 0 15 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evChangeWorkTime: 0 [0|0] "" 0 16 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evFlashChecksum: 0 [0|0] "" 0 17 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evSlaveMCUChecksum: 0 [0|0] "" 0 18 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evMainMCUChecksum: 0 [0|0] "" 0 19 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evReadChecksum: 0 [0|0] "" 0 20 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evFuelEepStore: 0 [0|0] "" 0 21 DUMMY_NODE_VECTOR1 Vector__XXX;
+
+EV_ evResCalNext: 0 [0|0] "" 0 22 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evInputRes: 1 [0|0] "" 0 23 DUMMY_NODE_VECTOR1 Vector__XXX;
+
+EV_ evTestCurrent: 0 [0|0] "" 0 24 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evTestGaugeNumdata: 0 [0|0] "" 0 25 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evCalibrationGaugeNumStep: 0 [0|0] "" 0 26 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evTestGaugeNumPass: 0 [0|0] "" 0 27 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evCalibrationGaugeNumPass: 0 [0|0] "" 0 28 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evStartReadyCorrect: 0 [0|0] "" 0 29 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evIsReadyCorrect: 0 [0|0] "" 0 30 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evTestGaugeNum: 0 [0|0] "" 255 31 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evOutPutFre: 0 [0|0] "" 0 32 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evReadPinData: 0 [0|0] "" 0 33 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evReadPin: 0 [0|0] "" 0 34 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evReadillData: 0 [0|0] "" 0 35 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evReadill: 0 [0|0] "" 0 36 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evCopyEepResq: 0 [0|0] "" 0 37 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evSwitchClose: 0 [0|0] "" 0 38 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evSwitchOpen: 0 [0|0] "" 0 39 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evLCDStateClr: 0 [0|0] "" 0 40 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evLCDStateSet: 0 [0|0] "" 0 41 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evLCDState: 0 [1|5] "" 1 42 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evMotorZeroReset: 0 [0|0] "" 0 43 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evMotorPinOutDataSet: 0 [0|0] "" 0 44 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evMotorPinOutData: 0 [0|0] "" 0 45 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evMotorPinContral: 0 [0|0] "" 0 46 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evStepNumSet: 0 [0|0] "" 0 47 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evGaugeValueSet: 0 [0|0] "" 0 48 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evGaugeValue: 0 [0|0] "" 0 49 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evStepNum: 0 [0|0] "" 0 50 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evCalibrationGaugeNum: 0 [0|0] "" 255 51 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evChangeODOdata: 0 [0|0] "" 0 52 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evCopyROMToEEp: 0 [0|0] "" 0 53 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evChangeODO: 0 [0|0] "" 0 54 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evReadFuelResistance: 0 [0|0] "" 0 55 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evReadPowerVoltageData: 0 [0|0] "" 0 56 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evReadFuelResistanceData: 0 [0|0] "" 0 57 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evReadSWReleasedDate: 0 [0|0] "" 0 58 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evCheckOpenOrShortResult: 0 [0|0] "" 0 59 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evCheckOpenOrShort: 0 [0|0] "" 0 60 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evFactoryReset: 0 [0|0] "" 0 61 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evStressTest_time: 0 [0|0] "" 0 62 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evStressTest: 0 [0|1] "" 0 63 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evTestTFTtype: 0 [0|0] "" 0 64 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evTestTFT: 0 [0|0] "" 0 65 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evRxK3: 0 [0|0] "" 0 66 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evRxK2: 0 [0|0] "" 0 67 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evRxK1: 0 [0|0] "" 0 68 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evRxK0: 0 [0|0] "" 0 69 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evKeyTest: 0 [0|0] "" 0 70 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evBeepNum: 0 [0|0] "" 0 71 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evUnbeep: 0 [0|0] "" 0 72 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evBeep: 0 [0|0] "" 0 73 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evLEDNum: 0 [0|0] "" 0 74 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evUnlightLED: 0 [0|0] "" 0 75 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evLightLED: 0 [0|0] "" 0 76 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evReadPowerVoltage: 0 [0|0] "" 0 77 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evWriteEEpData: 0 [0|0] "" 0 78 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evWriteEEpEnsure: 0 [0|0] "" 0 79 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evWriteEEpLen: 0 [0|0] "" 0 80 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evWriteEEpAdd: 0 [0|0] "" 0 81 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evReadEEpRxData: 0 [0|0] "byte" 0 82 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evReadEEpEnsure: 0 [0|0] "" 0 83 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evReadEEpLen: 0 [0|0] "" 0 84 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evReadEEpAdd: 0 [0|0] "" 0 85 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evFlash_CheckSum: 0 [0|0] "" 0 86 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evSoftVertion: 0 [0|0] "" 0 87 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evSW_Time: 0 [0|0] "" 0 88 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evHardVertion: 0 [0|0] "" 0 89 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evReadVertion: 0 [0|0] "" 0 90 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evResetECU: 0 [0|0] "" 0 91 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evEnterSecretKey1: 0 [0|0] "" 0 92 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ evEnterSecretKey2: 0 [0|0] "" 0 93 DUMMY_NODE_VECTOR1 Vector__XXX;
+ENVVAR_DATA_ evProductionReadandWritex_Data: 255;
+ENVVAR_DATA_ evReadPinData: 0;
+ENVVAR_DATA_ evMotorPinOutData: 4;
+ENVVAR_DATA_ evWriteEEpData: 255;
+ENVVAR_DATA_ evReadEEpRxData: 255;
+
+BA_DEF_  "BusType" STRING ;
+BA_DEF_ BU_  "NodeLayerModules" STRING ;
+BA_DEF_ BU_  "ECU" STRING ;
+BA_DEF_ BU_  "CANoeJitterMax" INT 0 0;
+BA_DEF_ BU_  "CANoeJitterMin" INT 0 0;
+BA_DEF_ BU_  "CANoeDrift" INT 0 0;
+BA_DEF_ BU_  "CANoeStartDelay" INT 0 0;
+BA_DEF_DEF_  "BusType" "";
+BA_DEF_DEF_  "NodeLayerModules" "";
+BA_DEF_DEF_  "ECU" "";
+BA_DEF_DEF_  "CANoeJitterMax" 0;
+BA_DEF_DEF_  "CANoeJitterMin" 0;
+BA_DEF_DEF_  "CANoeDrift" 0;
+BA_DEF_DEF_  "CANoeStartDelay" 0;
+VAL_ evProductionDate_Type 21 "ProNum_Max" 20 "ProNum_StressTestTime" 19 "ProNum_StressTestFlag" 18 "ProNum_ProDownload" 17 "ProNum_StatusPQC" 16 "ProNum_StatusEOL" 15 "ProNum_StatusAOI" 14 "ProNum_statusStress" 13 "ProNum_StatusPointer" 12 "ProNum_StatusFCT" 11 "ProNum_StatusICT" 10 "ProNum_StatusCombi" 9 "ProNum_StatusPCB" 8 "ProNum_CombiInfo" 7 "ProNum_ClusterProdYear" 6 "ProNum_ClusterProdMonth" 5 "ProNum_ClusterProdDay" 4 "ProNum_SWRelease" 3 "ProNum_HWRelease" 2 "ProNum_PCBPartNo" 1 "ProNum_ClusterTypeNo" 0 "ProNum_ClusterLabelInfo" ;
+VAL_ evIsReadyCorrect 1 "YES" 0 "NO" ;
+VAL_ evTestGaugeNum 255 "NULL" 5 "SOC Motor" 4 "Power Motor" 3 "Temp Motor" 2 "Fuel Motor" 1 "Tacho Motor" 0 "Speed Motor" ;
+VAL_ evCalibrationGaugeNum 255 "NULL" 5 "SOC Motor" 4 "Power Motor" 3 "Temp Motor" 2 "Fuel Motor" 1 "Tacho Motor" 0 "Speed Motor" ;
+VAL_ evBeepNum 3 "Speaker_2500Hz" 2 "Speaker_1000Hz" 1 "Speaker_400Hz" 0 "Speaker_Off" ;
+

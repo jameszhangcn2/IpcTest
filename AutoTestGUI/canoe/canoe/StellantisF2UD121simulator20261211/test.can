@@ -1,0 +1,106 @@
+/*@!Encoding:936*/
+/*
+ * CAPL 脚本：KEY_POS 信号循环切换发送（含 E2E 校验）
+ * 功能：KEY_POS 在 1 和 0 之间循环切换，每 10 秒翻转一次
+ * 校验：E2E nibble sum 校验和（初始值 0xA，最终值 = 0xF - (ck & 0xF)）
+ * 报文周期：100ms（按需调整）
+ * 切换周期：10 秒（按需调整）
+ */
+
+variables
+{
+  
+  message SC_INFO_BCCM_442H msg442;
+  // ========== 定时器 ==========
+  msTimer t442;              // 报文周期发送定时器
+  msTimer gKeyPosTimer;      // KEY_POS 切换定时器
+  
+  // ========== 报文相关 ==========
+  byte cnt = 0;              // 滚动计数器 CPT_PROCESS_4B_442
+  int  gKeyPosValue = 1;     // KEY_POS 当前值（启动默认 = 1）
+  
+  int count = 0;
+  
+  // ========== 切换周期配置 ==========
+  // 每 10 秒翻转一次，单位毫秒，按需修改
+  const dword KEY_POS_SWITCH_INTERVAL = 10000;
+}
+
+/* 仿真启动 */
+on start
+{
+  // 启动报文周期发送（100ms 一帧）
+  setTimer(t442, 100);
+  
+  // 启动 KEY_POS 切换定时器
+  setTimer(gKeyPosTimer, KEY_POS_SWITCH_INTERVAL);
+  
+  write("仿真启动：KEY_POS = 1，每 %dms 循环切换一次", KEY_POS_SWITCH_INTERVAL);
+}
+
+/* ========== 报文周期发送定时器 ========== */
+on timer t442
+{
+  byte i;
+  word ck;
+  
+  // E2E 校验和初始常量 = 0xA
+  ck = 0xa;
+  
+  // 设置 DLC
+  msg442.dlc = 8;
+  
+  // ===== 信号填充 =====
+  msg442.CPT_PROCESS_4B_442 = cnt++;
+  msg442.CHKSUM_TRAME_4B_442 = 0;
+  msg442.KEY_POS = gKeyPosValue;
+ 
+  msg442.BCM_MASTER_WARNING_LIGHT = 1;
+  msg442.ODO_BCM_FBK_RESET = 0;
+  msg442.TYPE_DIR = 1;
+  msg442.DOOR_AUTOLOCK_STATUS = 0;
+  msg442.FRONT_FLAP_STATE = 0;
+  
+  // 其他信号按需补充：
+  // msg442.BCM_MASTER_WARNING_LIGHT = 0;
+  // msg442.ODO_BCM_FBK_RESET = 0;
+  // msg442.TYPE_DIR = 0;
+  // msg442.DOOR_AUTOLOCK_STATUS = 0;
+  // msg442.FRONT_FLAP_STATE = 0;
+  
+  // ===== E2E 校验和计算 =====
+  for (i = 0; i < 8; i++)
+  {
+    ck += msg442.byte(i) & 0x0f;
+    ck += (msg442.byte(i) & 0xf0) >> 4;
+  }
+  
+  msg442.CHKSUM_TRAME_4B_442 = 0xf - (ck & 0xf);
+  
+  // ===== 发送报文 =====
+  output(msg442);
+  
+  // 重启周期定时器
+  setTimer(t442, 100);
+}
+
+/* ========== KEY_POS 循环切换定时器 ========== */
+on timer gKeyPosTimer
+{
+  // 翻转：1 → 0，0 → 1
+  gKeyPosValue = !gKeyPosValue;
+  
+  write("KEY_POS 切换为 %d", gKeyPosValue);
+  write("次数 %d", count++);
+  
+  // 重启定时器，实现循环
+  setTimer(gKeyPosTimer, KEY_POS_SWITCH_INTERVAL);
+}
+
+/* ========== 仿真停止，清理定时器 ========== */
+on stopMeasurement
+{
+  cancelTimer(t442);
+  cancelTimer(gKeyPosTimer);
+  write("仿真停止，定时器已清理");
+}

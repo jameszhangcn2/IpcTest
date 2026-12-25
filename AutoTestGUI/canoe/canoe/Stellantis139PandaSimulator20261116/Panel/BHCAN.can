@@ -1,0 +1,129 @@
+/*@!Encoding:936*/
+includes
+{
+  
+}
+
+variables
+{
+    //msTimer timer10;
+    //msTimer timer50;
+    //msTimer timer100;
+    msTimer timer250;
+    //msTimer timer500;
+    msTimer timer1000;
+  
+    message EXTERNAL_LIGHTS msg354;
+    message SWC msg2EE;
+    message STATUS_LIN msg5B6;
+
+
+}
+
+on start
+{
+  @Sysv_Indication::msg354_enable = 1;
+  @Sysv_SWC::msg5B6_enable = 1;
+  
+  //setTimerCyclic(timer10,10);
+  //setTimerCyclic(timer50,50);
+  //setTimerCyclic(timer100,100);
+  setTimerCyclic(timer250,250);
+  //setTimerCyclic(timer500,500);
+  setTimerCyclic(timer1000,1000);
+}
+
+
+on timer timer250
+{
+  msg354.RHTurnSignalSts = @Sysv_Indication::Sysv_RHTurnSignalSts;
+  msg354.AHBFeature = @Sysv_Indication::Sysv_AHBFeature;
+  msg354.FrontFogLightSts = @Sysv_Indication::Sysv_FrontFogLightSts;
+  msg354.HighBeamSts = @Sysv_Indication::Sysv_HighBeamSts;
+  msg354.LHParkingLightSts = @Sysv_Indication::Sysv_LHParkingLightSts;
+  msg354.RHParkingLightSts = @Sysv_Indication::Sysv_RHParkingLightSts;
+  msg354.LHTurnSignalSts = @Sysv_Indication::Sysv_LHTurnSignalSts;
+  msg354.RearFogLightSts = @Sysv_Indication::Sysv_RearFogLightSts;
+  msg354.LowBeamSts = @Sysv_Indication::Sysv_LowBeamSts;
+  
+  if(1 == @Sysv_Indication::msg354_enable)
+  output(msg354);  
+}
+
+on sysvar Sysv_SWC::Sysv_SWC_OK
+{
+  if(@this==1)
+   {
+    msg2EE.Command_11Sts=1;
+    output(msg2EE);
+   }
+    else
+  {
+   msg2EE.Command_11Sts = 0; 
+   output(msg2EE);
+  }
+}
+
+on sysvar Sysv_SWC::Sysv_SWC_UP
+{
+  if(@this==1)
+  {
+    msg2EE.Command_12Sts = 1;
+    output(msg2EE); 
+  }
+  else
+  {
+   msg2EE.Command_12Sts = 0; 
+   output(msg2EE);
+  }
+}
+
+on sysvar Sysv_SWC::Sysv_SWC_DOWN
+{
+    if(@this==1)
+  {
+   msg2EE.Command_13Sts = 1;
+   output(msg2EE);  
+  }
+    else
+  {
+   msg2EE.Command_13Sts = 0; 
+   output(msg2EE);
+  }
+}
+
+on sysvar Sysv_SWC::Sysv_SWC_RIGHT
+{
+  if(@this==1)
+  {
+    msg2EE.Command_14Sts = 1;
+    output(msg2EE);
+  }
+    else
+  {
+   msg2EE.Command_14Sts = 0; 
+   output(msg2EE);
+  }
+}
+
+on sysvar Sysv_SWC::Sysv_SWC_LEFT
+{
+  if(@this==1)
+  {
+   msg2EE.Command_15Sts = 1;
+  output(msg2EE); 
+  }
+    else
+  {
+   msg2EE.Command_15Sts = 0; 
+   output(msg2EE);
+  }
+}
+
+on timer timer1000
+{
+  msg5B6.SWSError= @Sysv_SWC::Sysv_SWSError;
+  
+  if(1 == @Sysv_SWC::msg5B6_enable)
+  output(msg5B6); 
+}  

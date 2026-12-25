@@ -1,0 +1,1084 @@
+<?xml version="1.0"?>
+<Panel Type="Vector.CANalyzer.Panels.PanelSerializer, Vector.CANalyzer.Panels.Serializer, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null">
+  <Object Type="Vector.CANalyzer.Panels.Runtime.Panel, Vector.CANalyzer.Panels.Common, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="Panel" Children="Controls" ControlName="ProductionCheck">
+    <Object Type="Vector.CANalyzer.Panels.Design.GroupBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="GroupBoxControl4" Children="Controls" ControlName="Group Box 4">
+      <Object Type="Vector.CANalyzer.Panels.Design.GroupBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="GroupBoxControl10" Children="Controls" ControlName="Group Box 10">
+        <Object Type="Vector.CANalyzer.Panels.Design.StaticTextControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="StaticTextControl8" Children="Controls" ControlName="Static Text 7">
+          <Property Name="Name">StaticTextControl8</Property>
+          <Property Name="Size">146, 20</Property>
+          <Property Name="Location">128, 22</Property>
+          <Property Name="Text">电机快速指示状态标志位</Property>
+        </Object>
+        <Object Type="Vector.CANalyzer.Panels.Design.SwitchControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="SwitchControl1" ControlName="Switch/Indicator">
+          <Property Name="Name">SwitchControl1</Property>
+          <Property Name="Size">23, 30</Property>
+          <Property Name="Location">280, 13</Property>
+          <Property Name="StateCnt">2</Property>
+          <Property Name="Activation">Left</Property>
+          <Property Name="SwitchValues">1;2;0;1</Property>
+          <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evMotorFastPoint;1;;;-1</Property>
+          <Property Name="TabIndex">22</Property>
+        </Object>
+        <Object Type="Vector.CANalyzer.Panels.Design.StaticTextControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="StaticTextControl7" Children="Controls" ControlName="Static Text 4">
+          <Property Name="Name">StaticTextControl7</Property>
+          <Property Name="Size">43, 13</Property>
+          <Property Name="Location">165, 80</Property>
+          <Property Name="Text">实际值</Property>
+        </Object>
+        <Object Type="Vector.CANalyzer.Panels.Design.NumericUpDownControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="NumericUpDownControl2" Children="Controls" ControlName="Numeric Up/Down">
+          <Property Name="Name">NumericUpDownControl2</Property>
+          <Property Name="Size">62, 21</Property>
+          <Property Name="Location">225, 77</Property>
+          <Property Name="Maximum">65530</Property>
+          <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evTestGaugeNumdata;1;;;-1</Property>
+          <Property Name="TabIndex">12</Property>
+        </Object>
+        <Object Type="Vector.CANalyzer.Panels.Design.ComboBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ComboBoxControl3" Children="Controls" ControlName="Combo Box 2">
+          <Property Name="Name">ComboBoxControl3</Property>
+          <Property Name="Size">88, 18</Property>
+          <Property Name="Location">76, 78</Property>
+          <Property Name="DropDownWidth">67</Property>
+          <Property Name="BackColor">Window</Property>
+          <Property Name="ForeColor">WindowText</Property>
+          <Property Name="DisplayLabel">Hide</Property>
+          <Property Name="DescriptionSize">0, 0</Property>
+          <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evTestGaugeNum;1;;;-1</Property>
+          <Property Name="TabIndex">13</Property>
+        </Object>
+        <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl32" Children="Controls" ControlName="Button 19">
+          <Property Name="Name">ButtonControl32</Property>
+          <Property Name="Size">49, 23</Property>
+          <Property Name="Location">293, 77</Property>
+          <Property Name="Text">通过</Property>
+          <Property Name="UseTransparentColor">False</Property>
+          <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evTestGaugeNumPass;1;;;-1</Property>
+          <Property Name="TabIndex">11</Property>
+        </Object>
+        <Object Type="Vector.CANalyzer.Panels.Design.StaticTextControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="StaticTextControl6" Children="Controls" ControlName="Static Text 6">
+          <Property Name="Name">StaticTextControl6</Property>
+          <Property Name="Size">67, 13</Property>
+          <Property Name="Location">10, 81</Property>
+          <Property Name="Text">实际值验证</Property>
+        </Object>
+        <Object Type="Vector.CANalyzer.Panels.Design.StaticTextControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="StaticTextControl5" Children="Controls" ControlName="Static Text 5">
+          <Property Name="Name">StaticTextControl5</Property>
+          <Property Name="Size">55, 13</Property>
+          <Property Name="Location">12, 58</Property>
+          <Property Name="Text">电机校准</Property>
+        </Object>
+        <Object Type="Vector.CANalyzer.Panels.Design.HexEditorControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="HexEditorControl" Children="Controls" ControlName="Hex/Text Editor 2">
+          <Property Name="Name">HexEditorControl</Property>
+          <Property Name="Size">111, 20</Property>
+          <Property Name="Location">105, 117</Property>
+          <Property Name="ColumnCount">4</Property>
+          <Property Name="ViewLayout">OnlyHexfield</Property>
+          <Property Name="SymbolDataType">ByteArray</Property>
+          <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evMotorPinOutData;8;;;-1</Property>
+          <Property Name="TabIndex">4</Property>
+        </Object>
+        <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl27" Children="Controls" ControlName="Button 21">
+          <Property Name="Name">ButtonControl27</Property>
+          <Property Name="Size">92, 23</Property>
+          <Property Name="Location">7, 20</Property>
+          <Property Name="Text">所有电机归零</Property>
+          <Property Name="UseTransparentColor">False</Property>
+          <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evMotorZeroReset;1;;;-1</Property>
+          <Property Name="TabIndex">6</Property>
+        </Object>
+        <Object Type="Vector.CANalyzer.Panels.Design.StaticTextControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="StaticTextControl4" Children="Controls" ControlName="Static Text 4">
+          <Property Name="Name">StaticTextControl4</Property>
+          <Property Name="Size">59, 13</Property>
+          <Property Name="Location">165, 56</Property>
+          <Property Name="Text">步数(dec)</Property>
+        </Object>
+        <Object Type="Vector.CANalyzer.Panels.Design.NumericUpDownControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="NumericUpDownControl1" Children="Controls" ControlName="Numeric Up/Down">
+          <Property Name="Name">NumericUpDownControl1</Property>
+          <Property Name="Size">62, 21</Property>
+          <Property Name="Location">225, 53</Property>
+          <Property Name="Maximum">65535</Property>
+          <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evCalibrationGaugeNumStep;1;;;-1</Property>
+          <Property Name="TabIndex">2</Property>
+        </Object>
+        <Object Type="Vector.CANalyzer.Panels.Design.ComboBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ComboBoxControl2" Children="Controls" ControlName="Combo Box 2">
+          <Property Name="Name">ComboBoxControl2</Property>
+          <Property Name="Size">89, 18</Property>
+          <Property Name="Location">76, 54</Property>
+          <Property Name="DropDownWidth">89</Property>
+          <Property Name="BackColor">Window</Property>
+          <Property Name="ForeColor">WindowText</Property>
+          <Property Name="DisplayLabel">Hide</Property>
+          <Property Name="DescriptionSize">0, 0</Property>
+          <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evCalibrationGaugeNum;1;;;-1</Property>
+          <Property Name="TabIndex">7</Property>
+        </Object>
+        <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl26" Children="Controls" ControlName="Button 20">
+          <Property Name="Name">ButtonControl26</Property>
+          <Property Name="Size">64, 23</Property>
+          <Property Name="Location">218, 115</Property>
+          <Property Name="Text">确定输出</Property>
+          <Property Name="UseTransparentColor">False</Property>
+          <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evMotorPinOutDataSet;1;;;-1</Property>
+          <Property Name="TabIndex">4</Property>
+        </Object>
+        <Object Type="Vector.CANalyzer.Panels.Design.CheckBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="CheckBoxControl1" Children="Controls" ControlName="Check Box">
+          <Property Name="Name">CheckBoxControl1</Property>
+          <Property Name="Size">74, 20</Property>
+          <Property Name="Location">12, 117</Property>
+          <Property Name="Text">Pin受控</Property>
+          <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evMotorPinContral;1;;;-1</Property>
+          <Property Name="TabIndex">3</Property>
+        </Object>
+        <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl14" Children="Controls" ControlName="Button 19">
+          <Property Name="Name">ButtonControl14</Property>
+          <Property Name="Size">49, 23</Property>
+          <Property Name="Location">293, 52</Property>
+          <Property Name="Text">通过</Property>
+          <Property Name="UseTransparentColor">False</Property>
+          <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evCalibrationGaugeNumPass;1;;;-1</Property>
+          <Property Name="TabIndex">2</Property>
+        </Object>
+        <Property Name="Name">GroupBoxControl10</Property>
+        <Property Name="Size">354, 161</Property>
+        <Property Name="Location">266, 14</Property>
+        <Property Name="Text">电机控制</Property>
+        <Property Name="TabIndex">6</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.GroupBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="GroupBoxControl12" Children="Controls" ControlName="Group Box 6">
+        <Object Type="Vector.CANalyzer.Panels.Design.TextBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="TextBoxControl24" Children="Controls" ControlName="Input/Output Box 20">
+          <Property Name="Name">TextBoxControl24</Property>
+          <Property Name="Size">82, 21</Property>
+          <Property Name="Location">9, 22</Property>
+          <Property Name="AlarmUpperTextColor">WindowText</Property>
+          <Property Name="ValueDecimalPlaces">0</Property>
+          <Property Name="AlarmLowerBkgColor">Salmon</Property>
+          <Property Name="ValueDisplay">Decimal</Property>
+          <Property Name="AlarmUpperBkgColor">IndianRed</Property>
+          <Property Name="AlarmLowerTextColor">WindowText</Property>
+          <Property Name="AlarmGeneralSettings">1;2;1;4</Property>
+          <Property Name="DisplayLabel">Left</Property>
+          <Property Name="DescriptionText">状态</Property>
+          <Property Name="DescriptionSize">29, 23</Property>
+          <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evLCDState;1;;;-1</Property>
+          <Property Name="TabIndex">18</Property>
+        </Object>
+        <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl23" Children="Controls" ControlName="Button 8">
+          <Property Name="Name">ButtonControl23</Property>
+          <Property Name="Size">47, 23</Property>
+          <Property Name="Location">103, 20</Property>
+          <Property Name="Text">点亮</Property>
+          <Property Name="UseTransparentColor">False</Property>
+          <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evLCDStateSet;1;;;-1</Property>
+          <Property Name="TabIndex">13</Property>
+        </Object>
+        <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl24" Children="Controls" ControlName="Button 9">
+          <Property Name="Name">ButtonControl24</Property>
+          <Property Name="Size">54, 23</Property>
+          <Property Name="Location">156, 20</Property>
+          <Property Name="Text">熄灭</Property>
+          <Property Name="UseTransparentColor">False</Property>
+          <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evLCDStateClr;1;;;-1</Property>
+          <Property Name="TabIndex">16</Property>
+        </Object>
+        <Property Name="Name">GroupBoxControl12</Property>
+        <Property Name="Size">245, 56</Property>
+        <Property Name="Location">15, 119</Property>
+        <Property Name="Text">LCD测量</Property>
+        <Property Name="TabIndex">5</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.GroupBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="GroupBoxControl6" Children="Controls" ControlName="Group Box 6">
+        <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl8" Children="Controls" ControlName="Button 8">
+          <Property Name="Name">ButtonControl8</Property>
+          <Property Name="Size">63, 23</Property>
+          <Property Name="Location">103, 15</Property>
+          <Property Name="Text">点亮</Property>
+          <Property Name="UseTransparentColor">False</Property>
+          <Property Name="SymbolConfiguration">4;1;CCPrudectdiag;;;evLightLED;1;;;-1</Property>
+          <Property Name="TabIndex">13</Property>
+        </Object>
+        <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl9" Children="Controls" ControlName="Button 9">
+          <Property Name="Name">ButtonControl9</Property>
+          <Property Name="Size">63, 23</Property>
+          <Property Name="Location">172, 15</Property>
+          <Property Name="Text">熄灭</Property>
+          <Property Name="UseTransparentColor">False</Property>
+          <Property Name="SymbolConfiguration">4;1;CCPrudectdiag;;;evUnlightLED;1;;;-1</Property>
+          <Property Name="TabIndex">16</Property>
+        </Object>
+        <Object Type="Vector.CANalyzer.Panels.Design.TextBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="TextBoxControl12" Children="Controls" ControlName="Input/Output Box 12">
+          <Property Name="Name">TextBoxControl12</Property>
+          <Property Name="Size">91, 21</Property>
+          <Property Name="Location">6, 14</Property>
+          <Property Name="AlarmUpperTextColor">WindowText</Property>
+          <Property Name="ValueDecimalPlaces">0</Property>
+          <Property Name="AlarmLowerBkgColor">Salmon</Property>
+          <Property Name="ValueDisplay">Hexadecimal</Property>
+          <Property Name="AlarmUpperBkgColor">IndianRed</Property>
+          <Property Name="AlarmLowerTextColor">WindowText</Property>
+          <Property Name="AlarmGeneralSettings">1;0;0;0</Property>
+          <Property Name="DisplayLabel">Left</Property>
+          <Property Name="DescriptionText">灯(hex)</Property>
+          <Property Name="DescriptionSize">48, 23</Property>
+          <Property Name="SymbolConfiguration">4;1;CCPrudectdiag;;;evLEDNum;1;;;-1</Property>
+          <Property Name="TabIndex">14</Property>
+        </Object>
+        <Property Name="Name">GroupBoxControl6</Property>
+        <Property Name="Size">245, 43</Property>
+        <Property Name="Location">15, 14</Property>
+        <Property Name="Text">LED测量</Property>
+        <Property Name="TabIndex">5</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.GroupBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="GroupBoxControl9" Children="Controls" ControlName="Group Box 9">
+        <Object Type="Vector.CANalyzer.Panels.Design.TextBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="TextBoxControl18" Children="Controls" ControlName="Input/Output Box 18">
+          <Property Name="Name">TextBoxControl18</Property>
+          <Property Name="Size">131, 21</Property>
+          <Property Name="Location">99, 23</Property>
+          <Property Name="AlarmUpperTextColor">WindowText</Property>
+          <Property Name="ValueDecimalPlaces">0</Property>
+          <Property Name="AlarmLowerBkgColor">Salmon</Property>
+          <Property Name="ValueDisplay">Decimal</Property>
+          <Property Name="AlarmUpperBkgColor">IndianRed</Property>
+          <Property Name="AlarmLowerTextColor">WindowText</Property>
+          <Property Name="AlarmGeneralSettings">1;0;0;0</Property>
+          <Property Name="DisplayLabel">Left</Property>
+          <Property Name="DescriptionText">测量类型：</Property>
+          <Property Name="DescriptionSize">66, 23</Property>
+          <Property Name="SymbolConfiguration">4;1;CCPrudectdiag;;;evTestTFTtype;1;;;-1</Property>
+          <Property Name="TabIndex">1</Property>
+        </Object>
+        <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl13" Children="Controls" ControlName="Button 13">
+          <Property Name="Name">ButtonControl13</Property>
+          <Property Name="Size">75, 23</Property>
+          <Property Name="Location">15, 23</Property>
+          <Property Name="Text">开始测量</Property>
+          <Property Name="UseTransparentColor">False</Property>
+          <Property Name="SymbolConfiguration">4;1;CCPrudectdiag;;;evTestTFT;1;;;-1</Property>
+          <Property Name="TabIndex">0</Property>
+        </Object>
+        <Property Name="Name">GroupBoxControl9</Property>
+        <Property Name="Size">245, 54</Property>
+        <Property Name="Location">15, 63</Property>
+        <Property Name="Text">TFT测量</Property>
+        <Property Name="TabIndex">2</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.GroupBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="GroupBoxControl11" Children="Controls" ControlName="Group Box 11">
+        <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl25" Children="Controls" ControlName="Button 15">
+          <Property Name="Name">ButtonControl25</Property>
+          <Property Name="Size">56, 23</Property>
+          <Property Name="Location">72, 16</Property>
+          <Property Name="Text">关</Property>
+          <Property Name="UseTransparentColor">False</Property>
+          <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evSwitchClose;1;;;-1</Property>
+          <Property Name="TabIndex">0</Property>
+        </Object>
+        <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl16" Children="Controls" ControlName="Button 15">
+          <Property Name="Name">ButtonControl16</Property>
+          <Property Name="Size">51, 23</Property>
+          <Property Name="Location">15, 16</Property>
+          <Property Name="Text">开</Property>
+          <Property Name="UseTransparentColor">False</Property>
+          <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evSwitchOpen;1;;;-1</Property>
+          <Property Name="TabIndex">0</Property>
+        </Object>
+        <Property Name="Name">GroupBoxControl11</Property>
+        <Property Name="Size">134, 46</Property>
+        <Property Name="Location">626, 13</Property>
+        <Property Name="Text">传感器开关控制</Property>
+        <Property Name="TabIndex">0</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.GroupBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="GroupBoxControl8" Children="Controls" ControlName="Group Box 8">
+        <Object Type="Vector.CANalyzer.Panels.Design.TextBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="TextBoxControl15" Children="Controls" ControlName="Input/Output Box 15">
+          <Property Name="Name">TextBoxControl15</Property>
+          <Property Name="Size">55, 21</Property>
+          <Property Name="Location">68, 38</Property>
+          <Property Name="AlarmUpperTextColor">WindowText</Property>
+          <Property Name="ValueDecimalPlaces">0</Property>
+          <Property Name="AlarmLowerBkgColor">Salmon</Property>
+          <Property Name="ValueDisplay">Decimal</Property>
+          <Property Name="AlarmUpperBkgColor">IndianRed</Property>
+          <Property Name="AlarmLowerTextColor">WindowText</Property>
+          <Property Name="AlarmGeneralSettings">1;0;0;0</Property>
+          <Property Name="DisplayLabel">Left</Property>
+          <Property Name="DescriptionText">K1</Property>
+          <Property Name="DescriptionSize">17, 23</Property>
+          <Property Name="SymbolConfiguration">4;1;CCPrudectdiag;;;evRxK1;1;;;-1</Property>
+          <Property Name="TabIndex">2</Property>
+          <Property Name="ReadOnlyControl">True</Property>
+        </Object>
+        <Object Type="Vector.CANalyzer.Panels.Design.TextBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="TextBoxControl14" Children="Controls" ControlName="Input/Output Box 14">
+          <Property Name="Name">TextBoxControl14</Property>
+          <Property Name="Size">55, 21</Property>
+          <Property Name="Location">68, 17</Property>
+          <Property Name="AlarmUpperTextColor">WindowText</Property>
+          <Property Name="ValueDecimalPlaces">0</Property>
+          <Property Name="AlarmLowerBkgColor">Salmon</Property>
+          <Property Name="ValueDisplay">Decimal</Property>
+          <Property Name="AlarmUpperBkgColor">IndianRed</Property>
+          <Property Name="AlarmLowerTextColor">WindowText</Property>
+          <Property Name="AlarmGeneralSettings">1;0;0;0</Property>
+          <Property Name="DisplayLabel">Left</Property>
+          <Property Name="DescriptionText">K0</Property>
+          <Property Name="DescriptionSize">17, 23</Property>
+          <Property Name="SymbolConfiguration">4;1;CCPrudectdiag;;;evRxK0;1;;;-1</Property>
+          <Property Name="TabIndex">1</Property>
+          <Property Name="ReadOnlyControl">True</Property>
+        </Object>
+        <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl12" Children="Controls" ControlName="Button 12">
+          <Property Name="Name">ButtonControl12</Property>
+          <Property Name="Size">48, 23</Property>
+          <Property Name="Location">9, 26</Property>
+          <Property Name="Text">测试按键</Property>
+          <Property Name="UseTransparentColor">False</Property>
+          <Property Name="SymbolConfiguration">4;1;CCPrudectdiag;;;evKeyTest;1;;;-1</Property>
+          <Property Name="TabIndex">0</Property>
+        </Object>
+        <Property Name="Name">GroupBoxControl8</Property>
+        <Property Name="Size">130, 69</Property>
+        <Property Name="Location">626, 106</Property>
+        <Property Name="Text">按键测试</Property>
+        <Property Name="TabIndex">3</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.GroupBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="GroupBoxControl7" Children="Controls" ControlName="Group Box 7">
+        <Object Type="Vector.CANalyzer.Panels.Design.ComboBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ComboBoxControl4" Children="Controls" ControlName="Combo Box 3">
+          <Property Name="Name">ComboBoxControl4</Property>
+          <Property Name="Size">110, 18</Property>
+          <Property Name="Location">12, 17</Property>
+          <Property Name="DropDownWidth">110</Property>
+          <Property Name="BackColor">Window</Property>
+          <Property Name="ForeColor">WindowText</Property>
+          <Property Name="DisplayLabel">Hide</Property>
+          <Property Name="DescriptionSize">0, 0</Property>
+          <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evBeepNum;1;;;-1</Property>
+          <Property Name="TabIndex">0</Property>
+        </Object>
+        <Property Name="Name">GroupBoxControl7</Property>
+        <Property Name="Size">134, 48</Property>
+        <Property Name="Location">626, 58</Property>
+        <Property Name="Text">蜂鸣测量</Property>
+        <Property Name="TabIndex">4</Property>
+      </Object>
+      <Property Name="Name">GroupBoxControl4</Property>
+      <Property Name="Size">766, 186</Property>
+      <Property Name="Location">10, 420</Property>
+      <Property Name="Text">外围控制</Property>
+      <Property Name="TabIndex">12</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.GroupBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="GroupBoxControl5" Children="Controls" ControlName="Group Box 5">
+      <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl40" Children="Controls" ControlName="Button 29">
+        <Property Name="Name">ButtonControl40</Property>
+        <Property Name="Size">75, 23</Property>
+        <Property Name="Location">6, 20</Property>
+        <Property Name="Text">燃油表校准</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evFuelGaugeCalibration;1;;;-1</Property>
+        <Property Name="TabIndex">23</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl35" Children="Controls" ControlName="Button 28">
+        <Property Name="Name">ButtonControl35</Property>
+        <Property Name="Size">213, 23</Property>
+        <Property Name="Location">6, 74</Property>
+        <Property Name="Text">确认存储阻值并校准下个阻值</Property>
+        <Property Name="UseTransparentColor">False</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evResCalNext;1;;;-1</Property>
+        <Property Name="TabIndex">22</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl31" Children="Controls" ControlName="Button 24">
+        <Property Name="Name">ButtonControl31</Property>
+        <Property Name="Size">75, 23</Property>
+        <Property Name="Location">670, 78</Property>
+        <Property Name="Text">输出10KHZ</Property>
+        <Property Name="UseTransparentColor">False</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evOutPutFre;1;;;-1</Property>
+        <Property Name="TabIndex">19</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.HexEditorControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="HexEditorControl3" Children="Controls" ControlName="Hex/Text Editor 3">
+        <Property Name="Name">HexEditorControl3</Property>
+        <Property Name="Size">94, 21</Property>
+        <Property Name="Location">551, 78</Property>
+        <Property Name="ColumnCount">3</Property>
+        <Property Name="ViewLayout">OnlyHexfield</Property>
+        <Property Name="SymbolDataType">ByteArray</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evReadPinData;8;;;-1</Property>
+        <Property Name="TabIndex">18</Property>
+        <Property Name="ReadOnlyControl">True</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl30" Children="Controls" ControlName="Button 23">
+        <Property Name="Name">ButtonControl30</Property>
+        <Property Name="Size">84, 23</Property>
+        <Property Name="Location">458, 76</Property>
+        <Property Name="Text">读取PIN信息</Property>
+        <Property Name="UseTransparentColor">False</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evReadPin;1;;;-1</Property>
+        <Property Name="TabIndex">17</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.TextBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="TextBoxControl13" Children="Controls" ControlName="Input/Output Box 13">
+        <Property Name="Name">TextBoxControl13</Property>
+        <Property Name="Size">111, 21</Property>
+        <Property Name="Location">579, 20</Property>
+        <Property Name="AlarmUpperTextColor">WindowText</Property>
+        <Property Name="ValueDecimalPlaces">0</Property>
+        <Property Name="AlarmLowerBkgColor">Salmon</Property>
+        <Property Name="ValueDisplay">Decimal</Property>
+        <Property Name="AlarmUpperBkgColor">IndianRed</Property>
+        <Property Name="AlarmLowerTextColor">WindowText</Property>
+        <Property Name="AlarmGeneralSettings">1;0;0;0</Property>
+        <Property Name="DisplayLabel">Left</Property>
+        <Property Name="DescriptionText">占空比(dec):</Property>
+        <Property Name="DescriptionSize">79, 23</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evReadillData;1;;;-1</Property>
+        <Property Name="TabIndex">16</Property>
+        <Property Name="ReadOnlyControl">True</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl29" Children="Controls" ControlName="Button 22">
+        <Property Name="Name">ButtonControl29</Property>
+        <Property Name="Size">101, 23</Property>
+        <Property Name="Location">458, 20</Property>
+        <Property Name="Text">读取背光输入值</Property>
+        <Property Name="UseTransparentColor">False</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evReadill;1;;;-1</Property>
+        <Property Name="TabIndex">15</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.TextBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="TextBoxControl4" Children="Controls" ControlName="Input/Output Box 4">
+        <Property Name="Name">TextBoxControl4</Property>
+        <Property Name="Size">118, 21</Property>
+        <Property Name="Location">579, 49</Property>
+        <Property Name="AlarmUpperTextColor">WindowText</Property>
+        <Property Name="ValueDecimalPlaces">0</Property>
+        <Property Name="AlarmLowerBkgColor">Salmon</Property>
+        <Property Name="ValueDisplay">Decimal</Property>
+        <Property Name="AlarmUpperBkgColor">IndianRed</Property>
+        <Property Name="AlarmLowerTextColor">WindowText</Property>
+        <Property Name="AlarmGeneralSettings">1;0;0;0</Property>
+        <Property Name="DisplayLabel">Left</Property>
+        <Property Name="DescriptionText">电压值(DEC)</Property>
+        <Property Name="DescriptionSize">72, 23</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evReadPowerVoltageData;1;;;-1</Property>
+        <Property Name="TabIndex">14</Property>
+        <Property Name="ReadOnlyControl">True</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl18" Children="Controls" ControlName="Button 16">
+        <Property Name="Name">ButtonControl18</Property>
+        <Property Name="Size">97, 23</Property>
+        <Property Name="Location">458, 49</Property>
+        <Property Name="Text">读取电源电压</Property>
+        <Property Name="UseTransparentColor">False</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evReadPowerVoltage;1;;;-1</Property>
+        <Property Name="TabIndex">13</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl6" Children="Controls" ControlName="Button 6">
+        <Property Name="Name">ButtonControl6</Property>
+        <Property Name="Size">75, 23</Property>
+        <Property Name="Location">6, 47</Property>
+        <Property Name="Text">读取阻值</Property>
+        <Property Name="UseTransparentColor">False</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evReadFuelResistance;1;;;-1</Property>
+        <Property Name="TabIndex">12</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.TextBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="TextBoxControl16" Children="Controls" ControlName="Input/Output Box 11">
+        <Property Name="Name">TextBoxControl16</Property>
+        <Property Name="Size">132, 21</Property>
+        <Property Name="Location">87, 22</Property>
+        <Property Name="AlarmUpperTextColor">WindowText</Property>
+        <Property Name="ValueDecimalPlaces">0</Property>
+        <Property Name="AlarmLowerBkgColor">Salmon</Property>
+        <Property Name="ValueDisplay">Decimal</Property>
+        <Property Name="AlarmUpperBkgColor">IndianRed</Property>
+        <Property Name="AlarmLowerTextColor">WindowText</Property>
+        <Property Name="AlarmGeneralSettings">1;0;0;0</Property>
+        <Property Name="DisplayLabel">Left</Property>
+        <Property Name="DescriptionText">EEPROM原阻值:</Property>
+        <Property Name="DescriptionSize">85, 23</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evFuelEepStore;1;;;-1</Property>
+        <Property Name="TabIndex">11</Property>
+        <Property Name="ReadOnlyControl">True</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.TextBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="TextBoxControl11" Children="Controls" ControlName="Input/Output Box 11">
+        <Property Name="Name">TextBoxControl11</Property>
+        <Property Name="Size">132, 21</Property>
+        <Property Name="Location">88, 48</Property>
+        <Property Name="AlarmUpperTextColor">WindowText</Property>
+        <Property Name="ValueDecimalPlaces">0</Property>
+        <Property Name="AlarmLowerBkgColor">Salmon</Property>
+        <Property Name="ValueDisplay">Decimal</Property>
+        <Property Name="AlarmUpperBkgColor">IndianRed</Property>
+        <Property Name="AlarmLowerTextColor">WindowText</Property>
+        <Property Name="AlarmGeneralSettings">1;0;0;0</Property>
+        <Property Name="DisplayLabel">Left</Property>
+        <Property Name="DescriptionText">实际读取阻值:</Property>
+        <Property Name="DescriptionSize">85, 23</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evReadFuelResistanceData;1;;;-1</Property>
+        <Property Name="TabIndex">11</Property>
+        <Property Name="ReadOnlyControl">True</Property>
+      </Object>
+      <Property Name="Name">GroupBoxControl5</Property>
+      <Property Name="Size">768, 105</Property>
+      <Property Name="Location">8, 170</Property>
+      <Property Name="Text">读取模拟信号值</Property>
+      <Property Name="TabIndex">6</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.StaticTextControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="StaticTextControl1" Children="Controls" ControlName="Static Text">
+      <Property Name="Name">StaticTextControl1</Property>
+      <Property Name="Size">222, 54</Property>
+      <Property Name="Location">6, 10</Property>
+      <Property Name="Font">Microsoft Sans Serif, 35.25pt</Property>
+      <Property Name="Text">生产诊断</Property>
+      <Property Name="ForeColor">Red</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.GroupBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="GroupBoxControl3" Children="Controls" ControlName="Group Box 3">
+      <Object Type="Vector.CANalyzer.Panels.Design.TextBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="TextBoxControl26" Children="Controls" ControlName="Input/Output Box 7">
+        <Property Name="Name">TextBoxControl26</Property>
+        <Property Name="Size">57, 21</Property>
+        <Property Name="Location">704, 102</Property>
+        <Property Name="AlarmUpperTextColor">WindowText</Property>
+        <Property Name="ValueDecimalPlaces">0</Property>
+        <Property Name="AlarmLowerBkgColor">Salmon</Property>
+        <Property Name="ValueDisplay">Decimal</Property>
+        <Property Name="AlarmUpperBkgColor">IndianRed</Property>
+        <Property Name="AlarmLowerTextColor">WindowText</Property>
+        <Property Name="AlarmGeneralSettings">1;0;0;0</Property>
+        <Property Name="DisplayLabel">Left</Property>
+        <Property Name="DescriptionText">Len</Property>
+        <Property Name="DescriptionSize">23, 23</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evProductionDate_Lenth;1;;;-1</Property>
+        <Property Name="TabIndex">29</Property>
+        <Property Name="ReadOnlyControl">True</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl39" Children="Controls" ControlName="Button 25">
+        <Property Name="Name">ButtonControl39</Property>
+        <Property Name="Size">40, 23</Property>
+        <Property Name="Location">658, 102</Property>
+        <Property Name="Text">写入</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evProductionDate_Write;1;;;-1</Property>
+        <Property Name="TabIndex">26</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl22" Children="Controls" ControlName="Button 25">
+        <Property Name="Name">ButtonControl22</Property>
+        <Property Name="Size">38, 23</Property>
+        <Property Name="Location">614, 102</Property>
+        <Property Name="Text">读取</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evProductionDate_Read;1;;;-1</Property>
+        <Property Name="TabIndex">25</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.HexEditorControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="HexEditorControl4" Children="Controls" ControlName="Hex/Text Editor 4">
+        <Property Name="Name">HexEditorControl4</Property>
+        <Property Name="Size">136, 51</Property>
+        <Property Name="Location">616, 43</Property>
+        <Property Name="ColumnCount">5</Property>
+        <Property Name="ViewLayout">OnlyHexfield</Property>
+        <Property Name="SymbolDataType">ByteArray</Property>
+        <Property Name="SymbolConfiguration">5;1;PruductionCheckdbc;;;evProductionReadandWritex_Data;8;;;-1;;;</Property>
+        <Property Name="TabIndex">24</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.ComboBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ComboBoxControl1" Children="Controls" ControlName="Combo Box">
+        <Property Name="Name">ComboBoxControl1</Property>
+        <Property Name="Size">144, 18</Property>
+        <Property Name="Location">614, 14</Property>
+        <Property Name="DropDownWidth">144</Property>
+        <Property Name="BackColor">Window</Property>
+        <Property Name="ForeColor">WindowText</Property>
+        <Property Name="DisplayLabel">Hide</Property>
+        <Property Name="DescriptionSize">0, 0</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evProductionDate_Type;1;;;-1</Property>
+        <Property Name="TabIndex">23</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.TextBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="TextBoxControl23" Children="Controls" ControlName="Input/Output Box 19">
+        <Property Name="Name">TextBoxControl23</Property>
+        <Property Name="Size">149, 21</Property>
+        <Property Name="Location">138, 78</Property>
+        <Property Name="AlarmUpperTextColor">WindowText</Property>
+        <Property Name="ValueDecimalPlaces">0</Property>
+        <Property Name="AlarmLowerBkgColor">Salmon</Property>
+        <Property Name="ValueDisplay">Decimal</Property>
+        <Property Name="AlarmUpperBkgColor">IndianRed</Property>
+        <Property Name="AlarmLowerTextColor">WindowText</Property>
+        <Property Name="AlarmGeneralSettings">1;0;0;0</Property>
+        <Property Name="DisplayLabel">Left</Property>
+        <Property Name="DescriptionText">输入时间(Min,dec)</Property>
+        <Property Name="DescriptionSize">110, 23</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evChangeWorkTime;1;;;-1</Property>
+        <Property Name="TabIndex">20</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl28" Children="Controls" ControlName="Button 18">
+        <Property Name="Name">ButtonControl28</Property>
+        <Property Name="Size">67, 23</Property>
+        <Property Name="Location">470, 72</Property>
+        <Property Name="Text">请求复制</Property>
+        <Property Name="UseTransparentColor">False</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evCopyEepResq;1;;;-1</Property>
+        <Property Name="TabIndex">17</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl21" Children="Controls" ControlName="Button 18">
+        <Property Name="Name">ButtonControl21</Property>
+        <Property Name="Size">138, 23</Property>
+        <Property Name="Location">470, 102</Property>
+        <Property Name="Text">复制ROM到EEprom</Property>
+        <Property Name="UseTransparentColor">False</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evCopyROMToEEp;1;;;-1</Property>
+        <Property Name="TabIndex">17</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl10" Children="Controls" ControlName="Button 17">
+        <Property Name="Name">ButtonControl10</Property>
+        <Property Name="Size">75, 23</Property>
+        <Property Name="Location">390, 102</Property>
+        <Property Name="Text">退出煲机</Property>
+        <Property Name="UseTransparentColor">False</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evStressTestExit;1;;;-1</Property>
+        <Property Name="TabIndex">16</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl20" Children="Controls" ControlName="Button 17">
+        <Property Name="Name">ButtonControl20</Property>
+        <Property Name="Size">75, 23</Property>
+        <Property Name="Location">292, 102</Property>
+        <Property Name="Text">开始煲机</Property>
+        <Property Name="UseTransparentColor">False</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evStressTest;1;;;-1</Property>
+        <Property Name="TabIndex">16</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.TextBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="TextBoxControl20" Children="Controls" ControlName="Input/Output Box 10">
+        <Property Name="Name">TextBoxControl20</Property>
+        <Property Name="Size">172, 21</Property>
+        <Property Name="Location">292, 78</Property>
+        <Property Name="AlarmUpperTextColor">WindowText</Property>
+        <Property Name="ValueDecimalPlaces">0</Property>
+        <Property Name="AlarmLowerBkgColor">Salmon</Property>
+        <Property Name="ValueDisplay">Decimal</Property>
+        <Property Name="AlarmUpperBkgColor">IndianRed</Property>
+        <Property Name="AlarmLowerTextColor">WindowText</Property>
+        <Property Name="AlarmGeneralSettings">1;0;0;0</Property>
+        <Property Name="DisplayLabel">Left</Property>
+        <Property Name="DescriptionText">煲机时间(s,dec)</Property>
+        <Property Name="DescriptionSize">97, 23</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evStressTest_time;1;;;-1</Property>
+        <Property Name="TabIndex">15</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl36" Children="Controls" ControlName="Button 17">
+        <Property Name="Name">ButtonControl36</Property>
+        <Property Name="Size">73, 23</Property>
+        <Property Name="Location">138, 102</Property>
+        <Property Name="Text">确定更改</Property>
+        <Property Name="UseTransparentColor">False</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evEnsureChengeWorkTime;1;;;-1</Property>
+        <Property Name="TabIndex">16</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl15" Children="Controls" ControlName="Button 14">
+        <Property Name="Name">ButtonControl15</Property>
+        <Property Name="Size">67, 24</Property>
+        <Property Name="Location">541, 70</Property>
+        <Property Name="Text">出厂设置</Property>
+        <Property Name="UseTransparentColor">False</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evFactoryReset;1;;;-1</Property>
+        <Property Name="TabIndex">14</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl19" Children="Controls" ControlName="Button 17">
+        <Property Name="Name">ButtonControl19</Property>
+        <Property Name="Size">73, 23</Property>
+        <Property Name="Location">2, 101</Property>
+        <Property Name="Text">确定更改</Property>
+        <Property Name="UseTransparentColor">False</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evChangeODO;1;;;-1</Property>
+        <Property Name="TabIndex">16</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.TextBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="TextBoxControl19" Children="Controls" ControlName="Input/Output Box 10">
+        <Property Name="Name">TextBoxControl19</Property>
+        <Property Name="Size">129, 21</Property>
+        <Property Name="Location">3, 78</Property>
+        <Property Name="AlarmUpperTextColor">WindowText</Property>
+        <Property Name="ValueDecimalPlaces">0</Property>
+        <Property Name="AlarmLowerBkgColor">Salmon</Property>
+        <Property Name="ValueDisplay">Decimal</Property>
+        <Property Name="AlarmUpperBkgColor">IndianRed</Property>
+        <Property Name="AlarmLowerTextColor">WindowText</Property>
+        <Property Name="AlarmGeneralSettings">1;0;0;0</Property>
+        <Property Name="DisplayLabel">Left</Property>
+        <Property Name="DescriptionText">输入里程(dec):</Property>
+        <Property Name="DescriptionSize">91, 23</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evChangeODOdata;1;;;-1</Property>
+        <Property Name="TabIndex">15</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.HexEditorControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="HexEditorControl2" Children="Controls" ControlName="Hex/Text Editor 2">
+        <Property Name="Name">HexEditorControl2</Property>
+        <Property Name="Size">105, 20</Property>
+        <Property Name="Location">361, 47</Property>
+        <Property Name="ColumnCount">4</Property>
+        <Property Name="ViewLayout">OnlyHexfield</Property>
+        <Property Name="SymbolDataType">ByteArray</Property>
+        <Property Name="SymbolConfiguration">4;1;CCPrudectdiag;;;evWriteEEpData;8;;;-1</Property>
+        <Property Name="TabIndex">4</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.StaticTextControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="StaticTextControl3" Children="Controls" ControlName="Static Text 3">
+        <Property Name="Name">StaticTextControl3</Property>
+        <Property Name="Size">96, 17</Property>
+        <Property Name="Location">258, 49</Property>
+        <Property Name="Font">Microsoft Sans Serif, 10.25pt</Property>
+        <Property Name="Text">写入数据(hex)</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.StaticTextControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="StaticTextControl2" Children="Controls" ControlName="Static Text 2">
+        <Property Name="Name">StaticTextControl2</Property>
+        <Property Name="Size">96, 17</Property>
+        <Property Name="Location">258, 20</Property>
+        <Property Name="Font">Microsoft Sans Serif, 10.25pt</Property>
+        <Property Name="Text">读到数据(hex)</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl5" Children="Controls" ControlName="Button 5">
+        <Property Name="Name">ButtonControl5</Property>
+        <Property Name="Size">67, 23</Property>
+        <Property Name="Location">470, 44</Property>
+        <Property Name="Text">确认写入</Property>
+        <Property Name="UseTransparentColor">False</Property>
+        <Property Name="SymbolConfiguration">4;1;CCPrudectdiag;;;evWriteEEpEnsure;1;;;-1</Property>
+        <Property Name="TabIndex">3</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.HexEditorControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="HexEditorControl1" Children="Controls" ControlName="Hex/Text Editor">
+        <Property Name="Name">HexEditorControl1</Property>
+        <Property Name="Size">105, 21</Property>
+        <Property Name="Location">361, 16</Property>
+        <Property Name="ColumnCount">7</Property>
+        <Property Name="ViewLayout">OnlyHexfield</Property>
+        <Property Name="SymbolDataType">ByteArray</Property>
+        <Property Name="SymbolConfiguration">4;1;CCPrudectdiag;;;evReadEEpRxData;8;;;-1</Property>
+        <Property Name="TabIndex">2</Property>
+        <Property Name="ReadOnlyControl">True</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.TextBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="TextBoxControl9" Children="Controls" ControlName="Input/Output Box 9">
+        <Property Name="Name">TextBoxControl9</Property>
+        <Property Name="Size">121, 21</Property>
+        <Property Name="Location">131, 47</Property>
+        <Property Name="AlarmUpperTextColor">WindowText</Property>
+        <Property Name="ValueDecimalPlaces">0</Property>
+        <Property Name="AlarmLowerBkgColor">Salmon</Property>
+        <Property Name="ValueDisplay">Decimal</Property>
+        <Property Name="AlarmUpperBkgColor">IndianRed</Property>
+        <Property Name="AlarmLowerTextColor">WindowText</Property>
+        <Property Name="AlarmGeneralSettings">1;0;0;0</Property>
+        <Property Name="DisplayLabel">Left</Property>
+        <Property Name="DescriptionText">数据长度(dec)：</Property>
+        <Property Name="DescriptionSize">97, 23</Property>
+        <Property Name="SymbolConfiguration">4;1;CCPrudectdiag;;;evWriteEEpLen;1;;;-1</Property>
+        <Property Name="TabIndex">1</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl4" Children="Controls" ControlName="Button 4">
+        <Property Name="Name">ButtonControl4</Property>
+        <Property Name="Size">67, 23</Property>
+        <Property Name="Location">470, 14</Property>
+        <Property Name="Text">确认读取</Property>
+        <Property Name="UseTransparentColor">False</Property>
+        <Property Name="SymbolConfiguration">4;1;CCPrudectdiag;;;evReadEEpEnsure;1;;;-1</Property>
+        <Property Name="TabIndex">2</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.TextBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="TextBoxControl8" Children="Controls" ControlName="Input/Output Box 8">
+        <Property Name="Name">TextBoxControl8</Property>
+        <Property Name="Size">116, 21</Property>
+        <Property Name="Location">9, 46</Property>
+        <Property Name="AlarmUpperTextColor">WindowText</Property>
+        <Property Name="ValueDecimalPlaces">0</Property>
+        <Property Name="AlarmLowerBkgColor">Salmon</Property>
+        <Property Name="ValueDisplay">Hexadecimal</Property>
+        <Property Name="AlarmUpperBkgColor">IndianRed</Property>
+        <Property Name="AlarmLowerTextColor">WindowText</Property>
+        <Property Name="AlarmGeneralSettings">1;0;0;0</Property>
+        <Property Name="DisplayLabel">Left</Property>
+        <Property Name="DescriptionText">地址(hex)：</Property>
+        <Property Name="DescriptionSize">72, 23</Property>
+        <Property Name="SymbolConfiguration">4;1;CCPrudectdiag;;;evWriteEEpAdd;1;;;-1</Property>
+        <Property Name="TabIndex">0</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.TextBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="TextBoxControl6" Children="Controls" ControlName="Input/Output Box 6">
+        <Property Name="Name">TextBoxControl6</Property>
+        <Property Name="Size">121, 21</Property>
+        <Property Name="Location">131, 20</Property>
+        <Property Name="AlarmUpperTextColor">WindowText</Property>
+        <Property Name="ValueDecimalPlaces">0</Property>
+        <Property Name="AlarmLowerBkgColor">Salmon</Property>
+        <Property Name="ValueDisplay">Decimal</Property>
+        <Property Name="AlarmUpperBkgColor">IndianRed</Property>
+        <Property Name="AlarmLowerTextColor">WindowText</Property>
+        <Property Name="AlarmGeneralSettings">1;0;0;0</Property>
+        <Property Name="DisplayLabel">Left</Property>
+        <Property Name="DescriptionText">数据长度(dec)：</Property>
+        <Property Name="DescriptionSize">97, 23</Property>
+        <Property Name="SymbolConfiguration">4;1;CCPrudectdiag;;;evReadEEpLen;1;;;-1</Property>
+        <Property Name="TabIndex">1</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.TextBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="TextBoxControl5" Children="Controls" ControlName="Input/Output Box 5">
+        <Property Name="Name">TextBoxControl5</Property>
+        <Property Name="Size">116, 21</Property>
+        <Property Name="Location">9, 20</Property>
+        <Property Name="AlarmUpperTextColor">WindowText</Property>
+        <Property Name="ValueDecimalPlaces">0</Property>
+        <Property Name="AlarmLowerBkgColor">Salmon</Property>
+        <Property Name="ValueDisplay">Hexadecimal</Property>
+        <Property Name="AlarmUpperBkgColor">IndianRed</Property>
+        <Property Name="AlarmLowerTextColor">WindowText</Property>
+        <Property Name="AlarmGeneralSettings">1;0;0;0</Property>
+        <Property Name="DisplayLabel">Left</Property>
+        <Property Name="DescriptionText">地址(hex)：</Property>
+        <Property Name="DescriptionSize">72, 23</Property>
+        <Property Name="SymbolConfiguration">4;1;CCPrudectdiag;;;evReadEEpAdd;1;;;-1</Property>
+        <Property Name="TabIndex">0</Property>
+      </Object>
+      <Property Name="Name">GroupBoxControl3</Property>
+      <Property Name="Size">768, 129</Property>
+      <Property Name="Location">8, 277</Property>
+      <Property Name="Text">EEp操作</Property>
+      <Property Name="TabIndex">9</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.GroupBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="GroupBoxControl2" Children="Controls" ControlName="Group Box 2">
+      <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl42" Children="Controls" ControlName="Button 31">
+        <Property Name="Name">ButtonControl42</Property>
+        <Property Name="Size">111, 23</Property>
+        <Property Name="Location">524, 39</Property>
+        <Property Name="Text">Audio CheckSUM</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evAudioChecksum;1;;;-1</Property>
+        <Property Name="TabIndex">12</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl41" Children="Controls" ControlName="Button 30">
+        <Property Name="Name">ButtonControl41</Property>
+        <Property Name="Size">111, 23</Property>
+        <Property Name="Location">524, 64</Property>
+        <Property Name="Text">HMI CheckSUM</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evHMIChecksum;1;;;-1</Property>
+        <Property Name="TabIndex">11</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl38" Children="Controls" ControlName="Button">
+        <Property Name="Name">ButtonControl38</Property>
+        <Property Name="Size">75, 23</Property>
+        <Property Name="Location">270, 63</Property>
+        <Property Name="Text">生产日期</Property>
+        <Property Name="UseTransparentColor">False</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evReadManufaturingDate;1;;;-1</Property>
+        <Property Name="TabIndex">10</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl37" Children="Controls" ControlName="Button">
+        <Property Name="Name">ButtonControl37</Property>
+        <Property Name="Size">75, 23</Property>
+        <Property Name="Location">269, 40</Property>
+        <Property Name="Text">读取EEP</Property>
+        <Property Name="UseTransparentColor">False</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evReadEEPROMVertion;1;;;-1</Property>
+        <Property Name="TabIndex">10</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.TextBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="TextBoxControl25" Children="Controls" ControlName="Input/Output Box 2">
+        <Property Name="Name">TextBoxControl25</Property>
+        <Property Name="Size">97, 21</Property>
+        <Property Name="Location">349, 65</Property>
+        <Property Name="AlarmUpperTextColor">WindowText</Property>
+        <Property Name="ValueDecimalPlaces">0</Property>
+        <Property Name="AlarmLowerBkgColor">Salmon</Property>
+        <Property Name="ValueDisplay">Hexadecimal</Property>
+        <Property Name="AlarmUpperBkgColor">IndianRed</Property>
+        <Property Name="AlarmLowerTextColor">WindowText</Property>
+        <Property Name="AlarmGeneralSettings">1;0;0;0</Property>
+        <Property Name="DisplayLabel">Left</Property>
+        <Property Name="DescriptionText">日期：</Property>
+        <Property Name="DescriptionSize">42, 23</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evManufactureTime;1;;;-1</Property>
+        <Property Name="TabIndex">9</Property>
+        <Property Name="ReadOnlyControl">True</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.TextBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="TextBoxControl10" Children="Controls" ControlName="Input/Output Box 2">
+        <Property Name="Name">TextBoxControl10</Property>
+        <Property Name="Size">97, 21</Property>
+        <Property Name="Location">349, 42</Property>
+        <Property Name="AlarmUpperTextColor">WindowText</Property>
+        <Property Name="ValueDecimalPlaces">0</Property>
+        <Property Name="AlarmLowerBkgColor">Salmon</Property>
+        <Property Name="ValueDisplay">Hexadecimal</Property>
+        <Property Name="AlarmUpperBkgColor">IndianRed</Property>
+        <Property Name="AlarmLowerTextColor">WindowText</Property>
+        <Property Name="AlarmGeneralSettings">1;0;0;0</Property>
+        <Property Name="DisplayLabel">Left</Property>
+        <Property Name="DescriptionText">版本：</Property>
+        <Property Name="DescriptionSize">42, 23</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evEEPROMVertion;1;;;-1</Property>
+        <Property Name="TabIndex">9</Property>
+        <Property Name="ReadOnlyControl">True</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.TextBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="TextBoxControl21" Children="Controls" ControlName="Input/Output Box 17">
+        <Property Name="Name">TextBoxControl21</Property>
+        <Property Name="Size">85, 21</Property>
+        <Property Name="Location">643, 39</Property>
+        <Property Name="AlarmUpperTextColor">WindowText</Property>
+        <Property Name="ValueDecimalPlaces">0</Property>
+        <Property Name="AlarmLowerBkgColor">Salmon</Property>
+        <Property Name="ValueDisplay">Hexadecimal</Property>
+        <Property Name="AlarmUpperBkgColor">IndianRed</Property>
+        <Property Name="AlarmLowerTextColor">WindowText</Property>
+        <Property Name="AlarmGeneralSettings">1;0;0;0</Property>
+        <Property Name="DisplayLabel">Hide</Property>
+        <Property Name="DescriptionText">
+        </Property>
+        <Property Name="DescriptionSize">0, 0</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evSlaveMCUChecksum;1;;;-1</Property>
+        <Property Name="TabIndex">8</Property>
+        <Property Name="ReadOnlyControl">True</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.TextBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="TextBoxControl22" Children="Controls" ControlName="Input/Output Box 17">
+        <Property Name="Name">TextBoxControl22</Property>
+        <Property Name="Size">85, 21</Property>
+        <Property Name="Location">643, 64</Property>
+        <Property Name="AlarmUpperTextColor">WindowText</Property>
+        <Property Name="ValueDecimalPlaces">0</Property>
+        <Property Name="AlarmLowerBkgColor">Salmon</Property>
+        <Property Name="ValueDisplay">Hexadecimal</Property>
+        <Property Name="AlarmUpperBkgColor">IndianRed</Property>
+        <Property Name="AlarmLowerTextColor">WindowText</Property>
+        <Property Name="AlarmGeneralSettings">1;0;0;0</Property>
+        <Property Name="DisplayLabel">Hide</Property>
+        <Property Name="DescriptionText">
+        </Property>
+        <Property Name="DescriptionSize">0, 0</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evFlash_CheckSum;1;;;-1</Property>
+        <Property Name="TabIndex">8</Property>
+        <Property Name="ReadOnlyControl">True</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.TextBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="TextBoxControl17" Children="Controls" ControlName="Input/Output Box 17">
+        <Property Name="Name">TextBoxControl17</Property>
+        <Property Name="Size">85, 21</Property>
+        <Property Name="Location">643, 14</Property>
+        <Property Name="AlarmUpperTextColor">WindowText</Property>
+        <Property Name="ValueDecimalPlaces">0</Property>
+        <Property Name="AlarmLowerBkgColor">Salmon</Property>
+        <Property Name="ValueDisplay">Hexadecimal</Property>
+        <Property Name="AlarmUpperBkgColor">IndianRed</Property>
+        <Property Name="AlarmLowerTextColor">WindowText</Property>
+        <Property Name="AlarmGeneralSettings">1;0;0;0</Property>
+        <Property Name="DisplayLabel">Hide</Property>
+        <Property Name="DescriptionText">
+        </Property>
+        <Property Name="DescriptionSize">0, 0</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evMainMCUChecksum;1;;;-1</Property>
+        <Property Name="TabIndex">8</Property>
+        <Property Name="ReadOnlyControl">True</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl34" Children="Controls" ControlName="Button 27">
+        <Property Name="Name">ButtonControl34</Property>
+        <Property Name="Size">111, 23</Property>
+        <Property Name="Location">524, 14</Property>
+        <Property Name="Text">MCU CheckSUM</Property>
+        <Property Name="UseTransparentColor">False</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evReadChecksum;1;;;-1</Property>
+        <Property Name="TabIndex">7</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl17" Children="Controls" ControlName="Button">
+        <Property Name="Name">ButtonControl17</Property>
+        <Property Name="Size">75, 23</Property>
+        <Property Name="Location">270, 16</Property>
+        <Property Name="Text">读取日期</Property>
+        <Property Name="UseTransparentColor">False</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evReadSWReleasedDate;1;;;-1</Property>
+        <Property Name="TabIndex">6</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl3" Children="Controls" ControlName="Button 3">
+        <Property Name="Name">ButtonControl3</Property>
+        <Property Name="Size">75, 23</Property>
+        <Property Name="Location">9, 38</Property>
+        <Property Name="Text">读取版本</Property>
+        <Property Name="UseTransparentColor">False</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evReadVertion;1;;;-1</Property>
+        <Property Name="TabIndex">2</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.TextBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="TextBoxControl1" Children="Controls" ControlName="Input/Output Box">
+        <Property Name="Name">TextBoxControl1</Property>
+        <Property Name="Size">112, 21</Property>
+        <Property Name="Location">94, 52</Property>
+        <Property Name="AlarmUpperTextColor">WindowText</Property>
+        <Property Name="ValueDecimalPlaces">0</Property>
+        <Property Name="AlarmLowerBkgColor">Salmon</Property>
+        <Property Name="ValueDisplay">Hexadecimal</Property>
+        <Property Name="AlarmUpperBkgColor">IndianRed</Property>
+        <Property Name="AlarmLowerTextColor">WindowText</Property>
+        <Property Name="AlarmGeneralSettings">1;0;0;0</Property>
+        <Property Name="DisplayLabel">Left</Property>
+        <Property Name="DescriptionText">软件版本：</Property>
+        <Property Name="DescriptionSize">66, 23</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evSoftVertion;1;;;-1</Property>
+        <Property Name="TabIndex">3</Property>
+        <Property Name="ReadOnlyControl">True</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.TextBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="TextBoxControl2" Children="Controls" ControlName="Input/Output Box 2">
+        <Property Name="Name">TextBoxControl2</Property>
+        <Property Name="Size">97, 21</Property>
+        <Property Name="Location">349, 18</Property>
+        <Property Name="AlarmUpperTextColor">WindowText</Property>
+        <Property Name="ValueDecimalPlaces">0</Property>
+        <Property Name="AlarmLowerBkgColor">Salmon</Property>
+        <Property Name="ValueDisplay">Hexadecimal</Property>
+        <Property Name="AlarmUpperBkgColor">IndianRed</Property>
+        <Property Name="AlarmLowerTextColor">WindowText</Property>
+        <Property Name="AlarmGeneralSettings">1;0;0;0</Property>
+        <Property Name="DisplayLabel">Left</Property>
+        <Property Name="DescriptionText">日期：</Property>
+        <Property Name="DescriptionSize">42, 23</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evSW_Time;1;;;-1</Property>
+        <Property Name="TabIndex">4</Property>
+        <Property Name="ReadOnlyControl">True</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.TextBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="TextBoxControl3" Children="Controls" ControlName="Input/Output Box 3">
+        <Property Name="Name">TextBoxControl3</Property>
+        <Property Name="Size">112, 21</Property>
+        <Property Name="Location">94, 28</Property>
+        <Property Name="AlarmUpperTextColor">WindowText</Property>
+        <Property Name="ValueDecimalPlaces">0</Property>
+        <Property Name="AlarmLowerBkgColor">Salmon</Property>
+        <Property Name="ValueDisplay">Hexadecimal</Property>
+        <Property Name="AlarmUpperBkgColor">IndianRed</Property>
+        <Property Name="AlarmLowerTextColor">WindowText</Property>
+        <Property Name="AlarmGeneralSettings">1;0;0;0</Property>
+        <Property Name="DisplayLabel">Left</Property>
+        <Property Name="DescriptionText">硬件版本：</Property>
+        <Property Name="DescriptionSize">66, 23</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evHardVertion;1;;;-1</Property>
+        <Property Name="TabIndex">5</Property>
+        <Property Name="ReadOnlyControl">True</Property>
+      </Object>
+      <Property Name="Name">GroupBoxControl2</Property>
+      <Property Name="Size">768, 91</Property>
+      <Property Name="Location">8, 73</Property>
+      <Property Name="Text">版本操作</Property>
+      <Property Name="TabIndex">10</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.GroupBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="GroupBoxControl1" Children="Controls" ControlName="Group Box">
+      <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl33" Children="Controls" ControlName="Button 26">
+        <Property Name="Name">ButtonControl33</Property>
+        <Property Name="Size">85, 34</Property>
+        <Property Name="Location">332, 18</Property>
+        <Property Name="Text">测静态电流</Property>
+        <Property Name="UseTransparentColor">False</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evTestCurrent;1;;;-1</Property>
+        <Property Name="TabIndex">14</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl7" Children="Controls" ControlName="Button 7">
+        <Property Name="Name">ButtonControl7</Property>
+        <Property Name="Size">79, 34</Property>
+        <Property Name="Location">423, 18</Property>
+        <Property Name="Text">ECU复位</Property>
+        <Property Name="UseTransparentColor">False</Property>
+        <Property Name="SymbolConfiguration">4;1;CCPrudectdiag;;;evResetECU;1;;;-1</Property>
+        <Property Name="TabIndex">13</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl1" Children="Controls" ControlName="Button 2">
+        <Property Name="Name">ButtonControl1</Property>
+        <Property Name="Size">86, 34</Property>
+        <Property Name="Location">109, 18</Property>
+        <Property Name="Text">输入密码2</Property>
+        <Property Name="UseTransparentColor">False</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evEnterSecretKey2;1;;;-1</Property>
+        <Property Name="TabIndex">1</Property>
+      </Object>
+      <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=10.0.63.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl2" Children="Controls" ControlName="Button 2">
+        <Property Name="Name">ButtonControl2</Property>
+        <Property Name="Size">89, 34</Property>
+        <Property Name="Location">6, 18</Property>
+        <Property Name="Text">输入密码1</Property>
+        <Property Name="UseTransparentColor">False</Property>
+        <Property Name="SymbolConfiguration">4;1;PruductionCheckdbc;;;evEnterSecretKey1;1;;;-1</Property>
+        <Property Name="TabIndex">1</Property>
+      </Object>
+      <Property Name="Name">GroupBoxControl1</Property>
+      <Property Name="Size">540, 60</Property>
+      <Property Name="Location">236, 6</Property>
+      <Property Name="Text">建立通信</Property>
+      <Property Name="TabIndex">11</Property>
+    </Object>
+    <Property Name="Name">Panel</Property>
+    <Property Name="Size">785, 621</Property>
+  </Object>
+</Panel>
