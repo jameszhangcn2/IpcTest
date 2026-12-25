@@ -1,8 +1,7 @@
-# build.spec
+# -*- mode: python ; coding: utf-8 -*-
+block_cipher = None
 import sys
 from PyInstaller.utils.hooks import collect_data_files, collect_submodules
-
-block_cipher = None
 
 hiddenimports = [
     "pytest",
@@ -22,9 +21,12 @@ hiddenimports = [
 ] + collect_submodules("skimage") + collect_submodules("serial")
 
 a = Analysis(
-    ["main_window.py"],   # 你的GUI入口脚本
+    ["main_window.py"],
     pathex=[],
     binaries=[],
+    datas=[
+        ("conftest.py", "."),
+    ],
     hiddenimports=hiddenimports,
     hookspath=[],
     hooksconfig={},
@@ -47,8 +49,8 @@ exe = EXE(
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
-    upx=False,
-    console=True,          # 建议开发打包打开控制台，方便看报错；正式发布可以改为False（无黑框）
+    upx=True,
+    console=True,
     disable_windowed_traceback=False,
     argv_emulation=False,
     target_arch=None,
@@ -62,39 +64,7 @@ coll = COLLECT(
     a.zipfiles,
     a.datas,
     strip=False,
-    upx=False,
+    upx=True,
     upx_exclude=[],
     name="AutoTestGUI",
 )
-
-
-import shutil
-from pathlib import Path
-
-def copy_folder(src: Path, dst: Path):
-    if not src.exists():
-        print(f"[WARN] 源目录不存在，跳过：{src}")
-        return
-    if dst.exists():
-        shutil.rmtree(dst)
-    shutil.copytree(src, dst)
-    print(f"[OK] copied folder: {src} -> {dst}")
-
-def copy_file(src: Path, dst: Path):
-    if not src.exists():
-        print(f"[WARN] 源文件不存在，跳过：{src}")
-        return
-    dst.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(src, dst)
-    print(f"[OK] copied file: {src} -> {dst}")
-
-
-out_root = Path("dist") / "AutoTestGUI"
-
-# 文件夹列表
-folders = ["config", "canoe", "testcases", "utils", "captures", "i18n"]
-for name in folders:
-    copy_folder(Path(name), out_root / name)
-
-# 单独文件
-copy_file(Path("conftest.py"), out_root / "conftest.py")
